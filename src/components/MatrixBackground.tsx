@@ -79,14 +79,12 @@ export const MatrixBackground: React.FC = () => {
       brightRgb: [number, number, number];
     }
 
-    // Cycle Matrix rain colors every 5 seconds: Blue -> White -> Yellow -> Green -> Cyan -> Magenta -> repeat
+    // Cycle Matrix rain colors every 2 seconds: White -> Yellow -> Light Blue -> Green -> repeat
     const colorCycle: MatrixPalette[] = [
-      { baseRgb: [56, 189, 248], brightRgb: [224, 242, 254] },   // 0–5s: Electric Blue
-      { baseRgb: [241, 245, 249], brightRgb: [255, 255, 255] },  // 5–10s: Crisp White
-      { baseRgb: [250, 204, 21], brightRgb: [254, 249, 195] },   // 10–15s: Neon Yellow
-      { baseRgb: [0, 255, 102], brightRgb: [236, 253, 245] },    // 15–20s: Matrix Green
-      { baseRgb: [34, 211, 238], brightRgb: [207, 250, 254] },   // 20–25s: Cyber Cyan
-      { baseRgb: [244, 114, 182], brightRgb: [252, 231, 243] }   // 25–30s: Neon Magenta
+      { baseRgb: [241, 245, 249], brightRgb: [255, 255, 255] },  // 0–2s: Crisp White
+      { baseRgb: [250, 204, 21], brightRgb: [254, 249, 195] },   // 2–4s: Yellow
+      { baseRgb: [125, 211, 252], brightRgb: [224, 242, 254] },  // 4–6s: Light Blue
+      { baseRgb: [0, 255, 102], brightRgb: [236, 253, 245] }     // 6–8s: Matrix Green
     ];
 
     const lerpChannel = (a: number, b: number, t: number) => Math.round(a + (b - a) * t);
@@ -95,8 +93,8 @@ export const MatrixBackground: React.FC = () => {
 
     const cycleStart = performance.now();
     let lastTime = cycleStart;
-    const colorIntervalMs = 5000;
-    const blendDurationMs = 450;
+    const colorIntervalMs = 2000;
+    const blendDurationMs = 300;
 
     const draw = (now: number) => {
       animationFrameId = requestAnimationFrame(draw);

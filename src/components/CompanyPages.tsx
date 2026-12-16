@@ -187,8 +187,8 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
             <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
               <div className="lg:col-span-6 relative min-h-[280px] sm:min-h-[340px] bg-slate-900">
                 <img
-                  src={EDITORIAL_IMAGES.authorAvatar}
-                  alt="Naveed Afzal — Founder, Software Engineer & Technical Writer in fixpdf studio office"
+                  src="/assets/aistudio/Portrait_professionnel_au_bureau_parisien_2e8850fa.png"
+                  alt="Naveed Afzal — Founder, Software Engineer & Technical Writer in Paris studio office"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-top"
                 />
@@ -672,7 +672,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
             </div>
             <h2 className="text-base font-bold text-slate-900 dark:text-white">1. General Information &amp; Technical Accuracy</h2>
             <p>
-              All 108 tools, compression benchmarks, format converters, and 163 educational engineering guides published on <strong>fixpdf (https://fixpdf.org/)</strong> are authored and verified in good faith for general productivity, education, and software troubleshooting. Because HTML5 Canvas, AVIF/WebP encoders, and WebAssembly memory limits depend on the visitor&apos;s operating system, browser engine, and hardware RAM, exact output sizes and render speeds may vary slightly between Chrome, Safari, Firefox, and mobile browsers.
+              All 108 tools, compression benchmarks, format converters, and 178 educational engineering guides published on <strong>fixpdf (https://fixpdf.org/)</strong> are authored and verified in good faith for general productivity, education, and software troubleshooting. Because HTML5 Canvas, AVIF/WebP encoders, and WebAssembly memory limits depend on the visitor&apos;s operating system, browser engine, and hardware RAM, exact output sizes and render speeds may vary slightly between Chrome, Safari, Firefox, and mobile browsers.
             </p>
             <h2 className="text-base font-bold text-slate-900 dark:text-white">2. Estimates vs. Measured Conversion Outputs</h2>
             <p>

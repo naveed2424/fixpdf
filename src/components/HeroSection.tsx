@@ -127,7 +127,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <strong className="text-slate-900 dark:text-white">fixpdf</strong> is a zero-upload browser workspace offering <strong className="text-slate-900 dark:text-white">108 free image, PDF, OCR, SVG, and developer tools</strong> that run locally in device memory with no sign-up or watermarks — <span className={hasUiDict ? 'notranslate' : ''} translate={hasUiDict ? 'no' : 'yes'}>{t('subTagline')}</span>
       </p>
       <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mb-7">
-        Maintained by <strong className="text-slate-700 dark:text-slate-200">Naveed Afzal</strong> · Updated <time dateTime="2026-12-07">2026-12-07</time> · Chrome, Safari, Firefox &amp; Edge
+        Maintained by <strong className="text-slate-700 dark:text-slate-200">Naveed Afzal</strong> · Updated <time dateTime="2026-12-16">2026-12-16</time> · Chrome, Safari, Firefox &amp; Edge
       </p>
 
       {/* Primary Dropzone */}

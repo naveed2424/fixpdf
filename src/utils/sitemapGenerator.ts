@@ -261,6 +261,9 @@ function collectBaseSitemapPaths(options: {
   const founderPhotoUrl = includeImages
     ? resolveAbsoluteMediaUrl('/assets/aistudio/naveed_office_7ddf5c42.png', baseUrl)
     : undefined;
+  const aboutPortraitUrl = includeImages
+    ? resolveAbsoluteMediaUrl('/assets/aistudio/Portrait_professionnel_au_bureau_parisien_2e8850fa.png', baseUrl)
+    : undefined;
 
   const companyRoutes: Array<{ path: string; label: string; priority: string; image?: SitemapImageMeta }> = [
     {
@@ -283,12 +286,12 @@ function collectBaseSitemapPaths(options: {
       path: '/about',
       label: 'About fixpdf',
       priority: '0.70',
-      ...(founderPhotoUrl
+      ...(aboutPortraitUrl
         ? {
             image: {
-              loc: founderPhotoUrl,
+              loc: aboutPortraitUrl,
               title: 'About fixpdf & Founder Naveed Afzal',
-              caption: 'Naveed Afzal studio portrait at fixpdf workstation'
+              caption: 'Naveed Afzal professional portrait in Paris office at fixpdf workstation'
             }
           }
         : {})
@@ -326,7 +329,7 @@ export function generateDynamicSitemap(options: SitemapOptions = {}): GeneratedS
   const includeLastMod = options.includeLastMod !== false;
   const includeHreflang = options.includeHreflang !== false;
   const includeImages = options.includeImages !== false;
-  const fallbackDate = parseDateToIso(options.defaultLastMod) || '2026-12-07';
+  const fallbackDate = parseDateToIso(options.defaultLastMod) || '2026-12-16';
 
   const baseEntries = collectBaseSitemapPaths({
     baseUrl,
@@ -394,7 +397,7 @@ export function generateDynamicSitemap(options: SitemapOptions = {}): GeneratedS
  */
 export function generateMultiLocaleSitemaps(options: Omit<SitemapOptions, 'locale'> = {}): MultiLocaleSitemapBundle {
   const baseUrl = normalizeBaseUrl(options.baseUrl);
-  const fallbackDate = parseDateToIso(options.defaultLastMod) || '2026-12-07';
+  const fallbackDate = parseDateToIso(options.defaultLastMod) || '2026-12-16';
   const includeLastMod = options.includeLastMod !== false;
 
   const locales: LocaleSitemapBundle[] = SUPPORTED_LANGUAGES.map((lang) => {
@@ -456,14 +459,14 @@ export function generateLlmsFullTxt(rawBaseUrl?: string): string {
   }).join('\n');
 
   const guideLines = PRE_SEEDED_BLOG_POSTS.map((post) => {
-    const updated = post.publishedDate > '2026-12-07' ? post.publishedDate : '2026-12-07';
+    const updated = post.publishedDate > '2026-12-16' ? post.publishedDate : '2026-12-16';
     return `- [${post.title}](${baseUrl}/blog/${post.slug}) | Updated: ${updated} | Primary Keyword: ${post.primaryKeyword} | Tool: ${baseUrl}${post.ctaLink} | Summary: ${post.metaDescription}`;
   }).join('\n');
 
   return `# fixpdf Complete Tool & Technical Guide Catalog (${baseUrl}/)
 
 > Direct Answer: fixpdf (${baseUrl}/) provides ${TOOLS_DATA.length} browser-local PDF, image, OCR, SVG, GIF, privacy, and developer utilities plus ${PRE_SEEDED_BLOG_POSTS.length} authoritative technical guides written by Naveed Afzal. Core processing runs locally in client RAM with zero file uploads, zero watermarks, and zero accounts.
-> Last Updated: 2026-12-07 | Author & Founder: Naveed Afzal (${baseUrl}/portfolio)
+> Last Updated: 2026-12-16 | Author & Founder: Naveed Afzal (${baseUrl}/portfolio)
 > Direct Intent Search Router: ${baseUrl}/?q={keywords}
 
 ## Categories (${TOOL_CATEGORIES.filter((c) => c.id !== 'all').length})

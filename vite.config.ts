@@ -132,6 +132,25 @@ function fixpdfDynamicSitemapPlugin(): Plugin {
         if (req.method !== 'GET' && req.method !== 'HEAD') {
           return next();
         }
+        if (pathname === '/__download-master-prompt.pdf') {
+          const pdfPath = path.resolve(
+            __dirname,
+            '.aistudio/artifacts/brain/26eb1c36-6923-484e-a182-645a56f92dec/fixpdf_master_blog_prompt_playbook.pdf'
+          );
+          if (fs.existsSync(pdfPath)) {
+            const pdfBuf = fs.readFileSync(pdfPath);
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'application/pdf');
+            res.setHeader(
+              'Content-Disposition',
+              'attachment; filename="fixpdf_master_blog_prompt_playbook.pdf"'
+            );
+            res.setHeader('Content-Length', String(pdfBuf.length));
+            res.setHeader('Cache-Control', 'no-store');
+            res.end(req.method === 'HEAD' ? undefined : pdfBuf);
+            return;
+          }
+        }
         const localeCode = matchLocaleSitemapPath(pathname);
         if (pathname !== '/sitemap.xml' && pathname !== '/llms-full.txt' && !localeCode) {
           return next();

@@ -528,7 +528,7 @@ export function getToolDeepGuide(tool: ToolDefinition): ToolDeepGuide {
     const existing = TOOL_DEEP_GUIDES[tool.id];
     return {
       ...existing,
-      updatedDate: '2026-12-07',
+      updatedDate: '2026-12-16',
       longTailKeywords: buildEnrichedLongTailKeywords(tool, existing.longTailKeywords)
     };
   }
@@ -714,8 +714,8 @@ export function getToolDeepGuide(tool: ToolDefinition): ToolDeepGuide {
     ],
     editorialTitle: `Complete Technical Guide to ${tool.name} (${tool.fromFormat} to ${tool.toFormat})`,
     publishedDate: '2026-11-18',
-    updatedDate: '2026-12-07',
-    reviewerNote: `Technically verified by Naveed Afzal against fixpdf ${arch.engineTitle} across Chrome, Safari, Firefox, and Edge (Updated 2026-12-07).`,
+    updatedDate: '2026-12-16',
+    reviewerNote: `Technically verified by Naveed Afzal against fixpdf ${arch.engineTitle} across Chrome, Safari, Firefox, and Edge (Updated 2026-12-16).`,
     content,
     relatedBlogSlugs: []
   };
