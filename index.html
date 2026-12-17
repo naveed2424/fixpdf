@@ -102,6 +102,44 @@
     <meta name="theme-color" content="#050807" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="https://fixpdf.org/" />
+    <script>
+      (function() {
+        try {
+          var p = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+          var low = p.toLowerCase();
+          var directs = {
+            '/tool/smart-assistant': '/smart-assistant',
+            '/tool/website-image-audit': '/website-image-audit',
+            '/tool/optimization-studio': '/optimization-studio',
+            '/tool/compress-image-to-100kb': '/compress-image-to-100kb',
+            '/tool/heic-to-jpg': '/heic-to-jpg',
+            '/tool/bulk-image-converter': '/bulk-image-converter',
+            '/tool/remove-image-metadata': '/remove-image-metadata',
+            '/tool/resize-image-for-instagram': '/resize-image-for-instagram',
+            '/tool/pdf-to-jpg': '/pdf-to-jpg',
+            '/tool/merge-pdf': '/merge-pdf',
+            '/tools': '/',
+            '/articles': '/blog',
+            '/guides': '/blog',
+            '/feedback': '/methodology',
+            '/diagnostics': '/methodology',
+            '/about-us': '/about',
+            '/privacy-policy': '/privacy',
+            '/terms-of-service': '/terms',
+            '/cookie-policy': '/cookies',
+            '/contact-us': '/contact'
+          };
+          var canonPath = directs[low] || (low.indexOf('/tools/') === 0 ? '/tool/' + low.slice(7) : low);
+          var params = new URLSearchParams(window.location.search);
+          var lang = (params.get('lang') || '').trim().toLowerCase();
+          var full = 'https://fixpdf.org' + canonPath + (lang && lang !== 'en' ? '?lang=' + encodeURIComponent(lang) : '');
+          var link = document.querySelector('link[rel="canonical"]');
+          if (link) link.setAttribute('href', full);
+          var og = document.querySelector('meta[property="og:url"]');
+          if (og) og.setAttribute('content', full);
+        } catch (e) {}
+      })();
+    </script>
     <link rel="search" type="application/opensearchdescription+xml" title="fixpdf Tools Search" href="https://fixpdf.org/opensearch.xml" />
     <link rel="alternate" type="text/plain" title="fixpdf LLM Tool Directory (llms.txt)" href="https://fixpdf.org/llms.txt" />
     <link rel="alternate" type="text/plain" title="fixpdf Complete LLM Catalog (llms-full.txt)" href="https://fixpdf.org/llms-full.txt" />
@@ -141,7 +179,7 @@
           "description": "Free Online File & Image Tools — 108 browser-local PDF, image, OCR, and developer converters by Naveed Afzal.",
           "potentialAction": {
             "@type": "SearchAction",
-            "target": "https://fixpdf.org/tools?q={search_term_string}",
+            "target": "https://fixpdf.org/?q={search_term_string}",
             "query-input": "required name=search_term_string"
           }
         },
@@ -165,7 +203,7 @@
           "url": "https://fixpdf.org/",
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "All",
-          "dateModified": "2026-12-16",
+          "dateModified": "2026-12-17",
           "browserRequirements": "Requires modern web browser with HTML5 Canvas and JavaScript enabled.",
           "description": "Browser-local workspace offering 108 free PDF, image, OCR, SVG, icon, and metadata tools that process files inside local device memory with zero uploads.",
           "offers": {
@@ -191,7 +229,7 @@
               "name": "How many free browser tools and technical guides are included on fixpdf.org?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "fixpdf provides 108 individual file, PDF, image, OCR, SVG, and privacy utilities alongside 178 technical guides with format benchmarks, comparison tables, and step-by-step walkthroughs."
+                "text": "fixpdf provides 108 individual file, PDF, image, OCR, SVG, and privacy utilities alongside 183 technical guides with format benchmarks, comparison tables, and step-by-step walkthroughs."
               }
             },
             {
@@ -224,7 +262,7 @@
           </p>
         </section>
         <section class="space-y-3">
-          <h2 class="text-xl font-bold text-white">178 Engineering Guides &amp; Reproducible Browser Benchmarks</h2>
+          <h2 class="text-xl font-bold text-white">183 Engineering Guides &amp; Reproducible Browser Benchmarks</h2>
           <p class="text-sm text-slate-300 leading-relaxed">
             Every converter is backed by long-form editorial documentation explaining codec trade-offs, DPI print sizing, Core Web Vitals optimization, and reproducible byte-reduction benchmarks across Chrome, Firefox, Safari, and Edge. Measured browser tests confirm lossless BMP-to-PNG savings up to 85%, WebP payload savings between 35% and 70%, and PNG or JPEG to AVIF reductions between 50% and 85%.
           </p>
@@ -235,7 +273,7 @@
             <strong>Does fixpdf upload my PDF or image files to external servers?</strong> No. Core PDF editing, image compression, format conversion, EXIF scrubbing, QR generation, and structured data transforms run locally inside your browser sandbox with zero file uploads. Only tools clearly labeled Network Fetch (Website Image Audit for live public URLs) or Local + CDN (Tesseract OCR language packs) initiate external requests when explicitly triggered.
           </p>
           <p class="text-sm text-slate-300 leading-relaxed">
-            <strong>Is fixpdf free without registration or watermarks?</strong> Yes. All 108 browser tools and 178 technical guides are completely free to use with no account walls, email sign-ups, daily caps, or output watermarks.
+            <strong>Is fixpdf free without registration or watermarks?</strong> Yes. All 108 browser tools and 183 technical guides are completely free to use with no account walls, email sign-ups, daily caps, or output watermarks.
           </p>
         </section>
       </main>

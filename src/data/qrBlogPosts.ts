@@ -369,7 +369,7 @@ export const SIX_QR_CODE_BLOG_POSTS: BlogPost[] = [
       },
       {
         anchor: 'Strip EXIF Metadata Before Sharing Photos Online',
-        url: '/tool/remove-image-metadata',
+        url: '/remove-image-metadata',
         description: 'Pair private QR workflows with local GPS and camera tag removal.'
       }
     ],
@@ -878,8 +878,8 @@ END:VCARD</div>
 
       <h2>4. Pre-Print 4-Step Website &amp; QR Readiness Workflow</h2>
       <ol>
-        <li><strong>Audit Destination Images First:</strong> Paste your live landing page URL into fixpdf’s <a href="/tool/website-image-audit" class="text-sky-400 underline font-semibold">Website Image Audit</a> to flag oversized images, legacy formats, and missing ALT attributes before printing packaging.</li>
-        <li><strong>Convert &amp; Resize Visual Assets:</strong> Drag bloated photos into the <a href="/tool/optimization-studio" class="text-sky-400 underline font-semibold">Image Optimization Studio</a> or <a href="/tool/compress-image-to-100kb" class="text-sky-400 underline font-semibold">Exact Target Compressor</a> to keep above-the-fold images fast under 100–200 KB in WebP/AVIF.</li>
+        <li><strong>Audit Destination Images First:</strong> Paste your live landing page URL into fixpdf’s <a href="/website-image-audit" class="text-sky-400 underline font-semibold">Website Image Audit</a> to flag oversized images, legacy formats, and missing ALT attributes before printing packaging.</li>
+        <li><strong>Convert &amp; Resize Visual Assets:</strong> Drag bloated photos into the <a href="/optimization-studio" class="text-sky-400 underline font-semibold">Image Optimization Studio</a> or <a href="/compress-image-to-100kb" class="text-sky-400 underline font-semibold">Exact Target Compressor</a> to keep above-the-fold images fast under 100–200 KB in WebP/AVIF.</li>
         <li><strong>Encode Canonical URL Locally:</strong> Paste your final verified HTTPS URL into <a href="/tool/qr-code-generator" class="text-sky-400 underline font-semibold">fixpdf QR Code Generator</a> and download the Vector SVG for print.</li>
         <li><strong>Test on Throttled Mobile Signal:</strong> Switch a test phone off Wi-Fi inside your venue and verify both scan focus time and webpage paint speed end to end.</li>
       </ol>
@@ -887,12 +887,12 @@ END:VCARD</div>
     internalLinks: [
       {
         anchor: 'Audit Your QR Landing Page Images Before Printing',
-        url: '/tool/website-image-audit',
+        url: '/website-image-audit',
         description: 'Inspect oversized assets, unoptimized formats, and missing ALT attributes on any public URL.'
       },
       {
         anchor: 'Compress & Convert Landing Page Photos in Optimization Studio',
-        url: '/tool/optimization-studio',
+        url: '/optimization-studio',
         description: 'Resize, compress, convert to WebP/AVIF, and strip EXIF metadata in a single batch workflow.'
       },
       {
@@ -942,7 +942,7 @@ END:VCARD</div>
       }
     ],
     ctaText: 'Audit Your QR Destination & Generate Vector QR Artwork on fixpdf',
-    ctaLink: '/tool/website-image-audit'
+    ctaLink: '/website-image-audit'
   },
 
   // =========================================================================
@@ -1092,7 +1092,7 @@ END:VCARD</div>
       },
       {
         anchor: 'Check File Signatures First with Smart File Assistant',
-        url: '/tool/smart-assistant',
+        url: '/smart-assistant',
         description: 'Verify genuine binary file signatures before opening or converting unknown assets.'
       }
     ],

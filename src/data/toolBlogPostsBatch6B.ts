@@ -109,7 +109,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
       <p>Combine HTML rendering seamlessly with fixpdf’s surrounding document toolkit across <strong>fixpdf.org</strong>:</p>
       <ul>
         <li><strong>Authoring Docs in Markdown?</strong> Skip HTML boilerplate and convert technical documentation straight via <a href="/tool/markdown-to-pdf">Markdown to PDF</a> (see our <a href="/blog/markdown-to-pdf-converter-technical-docs-readme-resume-guide">Markdown to PDF technical guide</a>) or generate portable markup with <a href="/tool/markdown-to-html">Markdown to HTML5</a>.</li>
-        <li><strong>Extracting &amp; Merging Packets:</strong> Combine generated HTML invoice PDFs with scanned receipts using <a href="/tool/merge-pdf">Merge PDF</a> or flatten annotations cleanly using <a href="/tool/pdf-flatten">Flatten PDF Forms</a>.</li>
+        <li><strong>Extracting &amp; Merging Packets:</strong> Combine generated HTML invoice PDFs with scanned receipts using <a href="/merge-pdf">Merge PDF</a> or flatten annotations cleanly using <a href="/tool/pdf-flatten">Flatten PDF Forms</a>.</li>
         <li><strong>Reverse Web Extraction:</strong> Need to turn an existing static PDF flyer back into editable web code? Use <a href="/tool/pdf-to-html">PDF to HTML5</a>.</li>
       </ul>
 
@@ -132,7 +132,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
       },
       {
         anchor: 'Merge Generated PDF Invoices With Receipts',
-        url: '/tool/merge-pdf',
+        url: '/merge-pdf',
         description: 'Combine HTML-generated cover sheets and financial packets cleanly.'
       }
     ],
@@ -423,7 +423,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
       <ul>
         <li><strong>Add Court &amp; Audit Tracking IDs:</strong> Append sequential Exhibit identifiers (e.g., <code>SOC2-2026-0001</code>) directly onto your exported PDF pages via <a href="/tool/pdf-page-numberer">PDF Page &amp; Bates Numbering</a> (covered in our <a href="/blog/pdf-page-numberer-bates-stamping-discovery-exhibits-browser-guide">legal Bates stamping guide</a>).</li>
         <li><strong>Transform Format Schemas Before Printing:</strong> Need XML tag trees instead? Serialize first with <a href="/tool/json-to-xml">JSON to XML</a> or parse static audit PDFs back into JSON with <a href="/tool/pdf-to-json">PDF to JSON</a>.</li>
-        <li><strong>Combine Narrative Memos &amp; Appendices:</strong> Author incident writeups in <a href="/tool/markdown-to-pdf">Markdown to PDF</a> and merge them seamlessly with JSON evidence appendices using <a href="/tool/merge-pdf">Merge PDF</a>.</li>
+        <li><strong>Combine Narrative Memos &amp; Appendices:</strong> Author incident writeups in <a href="/tool/markdown-to-pdf">Markdown to PDF</a> and merge them seamlessly with JSON evidence appendices using <a href="/merge-pdf">Merge PDF</a>.</li>
       </ul>
 
       <h2>5. Troubleshooting Very Long Unbroken Strings (JWTs &amp; Base64)</h2>
@@ -580,7 +580,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
       <p>Designers and developer advocates pair <a href="/tool/gif-compressor">GIF Compressor</a> across multiple complementary tools on <strong>fixpdf.org</strong>:</p>
       <ul>
         <li><strong>Need a Crisp Static Poster Thumbnail?</strong> Extract the sharpest individual still frame cleanly via <a href="/tool/gif-to-png">GIF to PNG Frame Extractor</a> (see our <a href="/blog/gif-to-png-frame-extractor-still-frames-alpha-guide">GIF frame extraction guide</a>) or compress finished animations in <a href="/blog/how-to-compress-a-large-gif-under-8mb-for-discord-or-slack">our GIF size optimization guide</a>.</li>
-        <li><strong>Compressing Static Screenshots Alongside Your GIF?</strong> Shrink companion screenshots under strict portal rules using <a href="/tool/compress-image-to-100kb">Compress Image to 100KB</a> or upgrade still assets to <a href="/tool/webp-to-avif">WebP to AVIF</a>.</li>
+        <li><strong>Compressing Static Screenshots Alongside Your GIF?</strong> Shrink companion screenshots under strict portal rules using <a href="/compress-image-to-100kb">Compress Image to 100KB</a> or upgrade still assets to <a href="/tool/webp-to-avif">WebP to AVIF</a>.</li>
       </ul>
 
       <h2>5. Troubleshooting Dithering Speckle on Flat UI Gradients</h2>

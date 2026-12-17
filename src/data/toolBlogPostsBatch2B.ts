@@ -127,7 +127,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
         <li><strong>Do Not Block Icon Assets in robots.txt:</strong> Disallowing asset folders or <code>/icons/</code> prevents Google’s Favicon User-Agent from crawling your PNGs.</li>
         <li><strong>Use Exact Square Multiples of 48 px:</strong> Never upload non-square 60×40 emblems or rely purely on 16×16 pixels. Include explicit 48×48 or 96×96 PNG links alongside <code>favicon.ico</code>.</li>
         <li><strong>Stable URLs Across Builds:</strong> Avoid random cache-busting query strings or temporary session tokens on your declared icon URL so search indexers cache one permanent location cleanly.</li>
-        <li><strong>Keep High Contrast on Light &amp; Dark Cards:</strong> Run any live domain through <a href="/tool/website-image-audit">Website Image Audit</a> to inspect how your public page exposes image tags and media metadata across search engines.</li>
+        <li><strong>Keep High Contrast on Light &amp; Dark Cards:</strong> Run any live domain through <a href="/website-image-audit">Website Image Audit</a> to inspect how your public page exposes image tags and media metadata across search engines.</li>
       </ul>
 
       <h2>6. Maskable PWA Icons &amp; Dark-Mode Tab Contrast</h2>
@@ -458,7 +458,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
       <p>Email marketing workflows also carry a crucial nuance: major desktop and webmail clients (including Gmail Web and Microsoft Outlook) aggressively strip or block inline <code>&lt;img src="data:image/..."&gt;</code> payloads to curb tracking and rendering glitches! Use <a href="/tool/image-to-base64">Image-to-Base64</a> freely for internal web app UI icons, standalone offline HTML documentation, or JSON webhook mocks—while sticking to hosted lightweight assets exported from <a href="/tool/svg-to-png">SVG to PNG</a> whenever sending public email newsletters.</p>
 
       <h2>7. Optimize &amp; Audit Assets Before Copying Base64 Strings</h2>
-      <p>Because every 1 KB shaved off your source file removes roughly 1.33 KB of Base64 text payload, optimizing images cleanly beforehand pays compounding dividends. Minify vector XML clutter first in <a href="/tool/svg-optimizer">SVG Optimizer</a> (see our <a href="/blog/svg-optimizer-security-sanitizer-remove-xss-script-bloat-guide">SVG XSS sanitization guide</a>), compress raster assets in <a href="/tool/optimization-studio">Image Optimization Studio</a>, resize oversized UI badges in <a href="/tool/image-resize">Image Resizer</a>, shrink exact email header targets via <a href="/tool/compress-image-to-100kb">Exact Target-KB Compressor</a>, and inspect any live URL’s Largest Contentful Paint candidates anytime using <a href="/tool/website-image-audit">Website Image Audit</a>.</p>
+      <p>Because every 1 KB shaved off your source file removes roughly 1.33 KB of Base64 text payload, optimizing images cleanly beforehand pays compounding dividends. Minify vector XML clutter first in <a href="/tool/svg-optimizer">SVG Optimizer</a> (see our <a href="/blog/svg-optimizer-security-sanitizer-remove-xss-script-bloat-guide">SVG XSS sanitization guide</a>), compress raster assets in <a href="/optimization-studio">Image Optimization Studio</a>, resize oversized UI badges in <a href="/tool/image-resize">Image Resizer</a>, shrink exact email header targets via <a href="/compress-image-to-100kb">Exact Target-KB Compressor</a>, and inspect any live URL’s Largest Contentful Paint candidates anytime using <a href="/website-image-audit">Website Image Audit</a>.</p>
     `,
     internalLinks: [
       {
@@ -473,7 +473,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
       },
       {
         anchor: 'Website Image Audit',
-        url: '/tool/website-image-audit',
+        url: '/website-image-audit',
         description: 'Spot oversized inline assets and optimize live webpage images for LCP speed.'
       },
       {
@@ -602,7 +602,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
       <h2>4. How Common Document Creators Accidentally Inflate PDF Size</h2>
       <p>Understanding why a crisp 6-page report swelled to 24 MB helps prevent bloat upstream as well as shrinking files cleanly downstream:</p>
       <ul>
-        <li><strong>Uncompressed 48-Megapixel Smartphone Scans Embedded Verbatim:</strong> Taking five camera photos on default phone settings and pasting them into Word before exporting PDF embeds five giant raw images. Shrinking source photos down to 1200–1600 px width beforehand via <a href="/tool/image-resize">Image Resizer</a> or <a href="/tool/compress-image-to-100kb">Target-KB Compressor</a> produces crisp, ultra-lean documents straight inside <a href="/tool/image-to-pdf">Images to PDF</a>.</li>
+        <li><strong>Uncompressed 48-Megapixel Smartphone Scans Embedded Verbatim:</strong> Taking five camera photos on default phone settings and pasting them into Word before exporting PDF embeds five giant raw images. Shrinking source photos down to 1200–1600 px width beforehand via <a href="/tool/image-resize">Image Resizer</a> or <a href="/compress-image-to-100kb">Target-KB Compressor</a> produces crisp, ultra-lean documents straight inside <a href="/tool/image-to-pdf">Images to PDF</a>.</li>
         <li><strong>Embedded Print Bleeds &amp; Unused Subset Font Caches:</strong> Desktop publishing exports accumulate dead incremental revision blocks across dozens of edits. Rebuilding the object tree cleanly in <a href="/tool/pdf-compress">PDF Compressor (Lossless Stream mode)</a> trims stale cross-reference baggage without degrading a single character.</li>
         <li><strong>Multiple Color ICC Profiles &amp; Heavy Alpha Shadows:</strong> Flattening layered vector annotations via <a href="/tool/pdf-flatten">PDF Form &amp; Annotation Flattener</a> eliminates redundant transparent layer states before final delivery.</li>
       </ul>
@@ -618,7 +618,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
       </ul>
 
       <h2>7. Keeping Compressed Financial, Legal &amp; Identity Packets Private</h2>
-      <p>Mortgage packets, signed leases, tax filings, and medical records hit portal byte caps constantly—and represent the exact confidential records that should never pass through ad-supported conversion farms. fixpdf rebuilds and compresses PDFs completely inside your browser tab memory and reports real original-vs-compressed percentages transparently before you save cleanly to disk. Need to combine multiple compact attachments into one clean submission afterward? Join documents seamlessly in <a href="/tool/merge-pdf">Merge PDF</a> or inspect complete optimization tradeoffs in our <a href="/blog/merge-and-split-pdf-files-online-guide">Merge &amp; Split PDF workflow guide</a>.</p>
+      <p>Mortgage packets, signed leases, tax filings, and medical records hit portal byte caps constantly—and represent the exact confidential records that should never pass through ad-supported conversion farms. fixpdf rebuilds and compresses PDFs completely inside your browser tab memory and reports real original-vs-compressed percentages transparently before you save cleanly to disk. Need to combine multiple compact attachments into one clean submission afterward? Join documents seamlessly in <a href="/merge-pdf">Merge PDF</a> or inspect complete optimization tradeoffs in our <a href="/blog/merge-and-split-pdf-files-online-guide">Merge &amp; Split PDF workflow guide</a>.</p>
     `,
     internalLinks: [
       {
@@ -760,7 +760,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
       <p>Keep exported PNGs strictly for active design edits, transparent keynote layers, and legacy desktop software compatibility—not raw unoptimized multi-megabyte web uploads. Whenever you need smaller traditional compatibility on flat photography without alpha cutouts, run <a href="/tool/avif-to-jpg">AVIF to JPG Converter</a> instead.</p>
 
       <h2>4. Batch Unblocking Downloaded Web Graphics &amp; Checking File Signatures</h2>
-      <p>Occasionally a server sends a next-generation AVIF or WebP byte stream disguised under a misleading <code>.jpg</code> or <code>.png</code> extension—causing desktop graphic suites to throw vague <em>"Could not complete your request because an unknown or invalid JPEG marker was found"</em> errors even though the file previewed fine inside Chrome. Dropping any suspicious download into fixpdf’s <a href="/tool/smart-assistant">Smart File Assistant</a> inspects actual binary header magic bytes locally in milliseconds rather than trusting filename suffixes blindly, routing you straight to <a href="/tool/avif-to-png">AVIF to PNG</a>, <a href="/tool/avif-to-jpg">AVIF to JPG</a>, or <a href="/tool/webp-to-jpg">WebP to JPG</a> automatically.</p>
+      <p>Occasionally a server sends a next-generation AVIF or WebP byte stream disguised under a misleading <code>.jpg</code> or <code>.png</code> extension—causing desktop graphic suites to throw vague <em>"Could not complete your request because an unknown or invalid JPEG marker was found"</em> errors even though the file previewed fine inside Chrome. Dropping any suspicious download into fixpdf’s <a href="/smart-assistant">Smart File Assistant</a> inspects actual binary header magic bytes locally in milliseconds rather than trusting filename suffixes blindly, routing you straight to <a href="/tool/avif-to-png">AVIF to PNG</a>, <a href="/tool/avif-to-jpg">AVIF to JPG</a>, or <a href="/tool/webp-to-jpg">WebP to JPG</a> automatically.</p>
 
       <h2>5. Preserving Color Fidelity &amp; Transparent Stickers for Print &amp; Slides</h2>
       <p>Presenters building Keynote or PowerPoint pitch decks frequently grab transparent brand badges or UI illustrations straight from SaaS landing pages—only to discover PowerPoint refuses to import raw <code>.avif</code> files cleanly. Converting them locally via <a href="/tool/avif-to-png">AVIF to PNG</a> retains soft drop shadows, rounded corners, and crisp icon contours without solid white boxes obstructing colored slide templates. If you later need to resize those exported badges or assemble multi-slide print handouts, pair effortlessly with <a href="/tool/image-resize">Image Resizer</a>, <a href="/tool/image-watermark-overlay">Watermark Overlay</a>, or <a href="/tool/image-to-pdf">Images to PDF</a>.</p>
@@ -770,7 +770,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
       <p>Keep one color-profile detail in mind on specialized HDR assets: 10-bit wide-gamut HDR AVIF frames tone-map cleanly into standard 8-bit sRGB PNG outputs across browser Canvas pipelines, giving consistent predictable colors across printers, PowerPoint projectors, and Windows laptops without washed-out gamma shifts.</p>
 
       <h2>7. Re-Optimizing Edited Assets Back Into Next-Gen Web Formats</h2>
-      <p>Finished modifying an exported PNG icon or hero illustration inside desktop software and ready to redeploy fast pages onto your own storefront or blog? Strip camera headers via <a href="/tool/remove-image-metadata">EXIF Metadata Remover</a>, convert edited PNG masters straight back to next-gen Core Web Vitals speeds using <a href="/tool/png-to-avif">PNG to AVIF</a>, <a href="/tool/jpg-to-avif">JPG to AVIF</a>, or <a href="/tool/png-to-webp">PNG to WebP</a> (benchmark tradeoffs in our <a href="/blog/avif-vs-webp-vs-png-2026-benchmark">AVIF vs WebP vs PNG guide</a>), or batch-process entire launch folders cleanly inside fixpdf’s <a href="/tool/optimization-studio">Image Optimization Studio</a>—all inside local browser RAM with zero external server uploads.</p>
+      <p>Finished modifying an exported PNG icon or hero illustration inside desktop software and ready to redeploy fast pages onto your own storefront or blog? Strip camera headers via <a href="/remove-image-metadata">EXIF Metadata Remover</a>, convert edited PNG masters straight back to next-gen Core Web Vitals speeds using <a href="/tool/png-to-avif">PNG to AVIF</a>, <a href="/tool/jpg-to-avif">JPG to AVIF</a>, or <a href="/tool/png-to-webp">PNG to WebP</a> (benchmark tradeoffs in our <a href="/blog/avif-vs-webp-vs-png-2026-benchmark">AVIF vs WebP vs PNG guide</a>), or batch-process entire launch folders cleanly inside fixpdf’s <a href="/optimization-studio">Image Optimization Studio</a>—all inside local browser RAM with zero external server uploads.</p>
     `,
     internalLinks: [
       {
@@ -790,7 +790,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
       },
       {
         anchor: 'Image Optimization Studio',
-        url: '/tool/optimization-studio',
+        url: '/optimization-studio',
         description: 'Batch resize, optimize WebP/AVIF, strip EXIF & download clean ZIP bundles.'
       }
     ],

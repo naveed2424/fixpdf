@@ -132,9 +132,11 @@ import { WORKFLOW_LONGTAIL_BLOG_POSTS_12 } from './toolBlogPostsBatch12';
 import { WORKFLOW_LONGTAIL_BLOG_POSTS_13 } from './toolBlogPostsBatch13';
 import { WORKFLOW_LONGTAIL_BLOG_POSTS_14 } from './toolBlogPostsBatch14';
 import { WORKFLOW_LONGTAIL_BLOG_POSTS_15 } from './toolBlogPostsBatch15';
+import { WORKFLOW_LONGTAIL_BLOG_POSTS_16 } from './toolBlogPostsBatch16';
 import { PNG_TO_ICO_TARGETED_BLOG_POST } from './pngToIcoSeoPost';
 
 export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
+  ...WORKFLOW_LONGTAIL_BLOG_POSTS_16,
   ...WORKFLOW_LONGTAIL_BLOG_POSTS_15,
   ...WORKFLOW_LONGTAIL_BLOG_POSTS_14,
   ...WORKFLOW_LONGTAIL_BLOG_POSTS_13,
@@ -1038,7 +1040,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       },
       {
         anchor: 'Merge PDF Files',
-        url: '/tool/merge-pdf',
+        url: '/merge-pdf',
         description: 'Combine signed agreements with exhibits and attachments into a single file.'
       }
     ],
@@ -1381,7 +1383,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         When combining separate PDF files, sequence is everything. A client will not read your proposal if the pricing page appears before the executive summary.
       </p>
       <p>
-        Using our dedicated <a href="/tool/merge-pdf" class="text-sky-400 font-bold hover:underline">Merge PDF Files tool</a>:
+        Using our dedicated <a href="/merge-pdf" class="text-sky-400 font-bold hover:underline">Merge PDF Files tool</a>:
       </p>
       <ol>
         <li><strong>Upload All Files at Once:</strong> Select 2, 5, or 20 PDF documents simultaneously.</li>
@@ -1422,7 +1424,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     internalLinks: [
       {
         anchor: 'Merge PDF Files Tool',
-        url: '/tool/merge-pdf',
+        url: '/merge-pdf',
         description: 'Unlimited client-side PDF merger with visual reordering.'
       },
       {
@@ -1458,7 +1460,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       }
     ],
     ctaText: 'Merge or Split Your PDF Files Free Now',
-    ctaLink: '/tool/merge-pdf'
+    ctaLink: '/merge-pdf'
   },
 
   // 9. Dedicated: Merge PDF Files
@@ -1547,7 +1549,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         <li><strong>Resource Dictionaries:</strong> Embedded font subsets (TrueType, OpenType, Type 1) and color spaces.</li>
       </ul>
       <p>
-        When you use fixpdf's <a href="/tool/merge-pdf" class="text-sky-400 font-bold hover:underline">Merge PDF Files tool</a>, our <code>pdf-lib</code> WebAssembly engine reads the binary ArrayBuffer of each source document directly inside your browser. It creates a new master catalog, clones the page dictionaries and content streams, recalculates object references to prevent identifier collisions, and compiles the unified document in device memory.
+        When you use fixpdf's <a href="/merge-pdf" class="text-sky-400 font-bold hover:underline">Merge PDF Files tool</a>, our <code>pdf-lib</code> WebAssembly engine reads the binary ArrayBuffer of each source document directly inside your browser. It creates a new master catalog, clones the page dictionaries and content streams, recalculates object references to prevent identifier collisions, and compiles the unified document in device memory.
       </p>
       <p>
         Because this computation happens locally on your computer's CPU, there is <strong>zero upload delay</strong>, <strong>no file count ceiling</strong>, and <strong>zero risk of external eavesdropping</strong>.
@@ -1559,7 +1561,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       </p>
       <ol>
         <li>
-          <strong>Select or Drag Your PDF Files:</strong> Navigate to the <a href="/tool/merge-pdf" class="text-sky-400 font-bold hover:underline">Merge PDF Files tool</a>. Drag all the files you want to combine directly into the upload area, or click "Click to select PDF files" to batch-select documents from your folder.
+          <strong>Select or Drag Your PDF Files:</strong> Navigate to the <a href="/merge-pdf" class="text-sky-400 font-bold hover:underline">Merge PDF Files tool</a>. Drag all the files you want to combine directly into the upload area, or click "Click to select PDF files" to batch-select documents from your folder.
         </li>
         <li>
           <strong>Reorder Documents into Preferred Sequence:</strong> The visual file queue displays the exact name and file size of each uploaded PDF. Use the intuitive <strong>Up (▲)</strong> and <strong>Down (▼)</strong> arrow buttons to arrange your documents in logical reading order (e.g. Cover Letter first, followed by Resume, then Recommendation Letters). If you accidentally included the wrong file, simply click the red trash icon to remove it.
@@ -1656,7 +1658,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     internalLinks: [
       {
         anchor: 'Merge PDF Files Tool',
-        url: '/tool/merge-pdf',
+        url: '/merge-pdf',
         description: 'Combine unlimited PDF documents with intuitive sequence reordering.'
       },
       {
@@ -1706,7 +1708,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       }
     ],
     ctaText: 'Merge Your PDF Files Free & Privately Now',
-    ctaLink: '/tool/merge-pdf'
+    ctaLink: '/merge-pdf'
   },
 
   // 10. Dedicated: Split & Extract PDF Pages
@@ -1868,7 +1870,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       },
       {
         anchor: 'Merge PDF Files',
-        url: '/tool/merge-pdf',
+        url: '/merge-pdf',
         description: 'Recombine extracted pages with other supporting documents.'
       },
       {
@@ -2365,7 +2367,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       },
       {
         anchor: 'Merge PDF Files',
-        url: '/tool/merge-pdf',
+        url: '/merge-pdf',
         description: 'Combine multiple documents before batch converting assets.'
       }
     ],

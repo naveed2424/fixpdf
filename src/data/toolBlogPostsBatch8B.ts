@@ -197,7 +197,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
       <ol>
         <li><strong>Drop Misoriented Photos:</strong> Load JPEG, PNG, or WebP assets into <a href="/tool/image-rotate">Image Rotate</a> on <a href="https://fixpdf.org/tool/image-rotate">fixpdf.org</a>.</li>
         <li><strong>Lock True Orthogonal Geometry:</strong> Apply crisp right-angle rotation; if photos need horizontal selfie reversal instead, open <a href="/tool/image-flip-mirror">Image Flip &amp; Mirror</a>.</li>
-        <li><strong>Inspect &amp; Strip GPS Safely:</strong> Remove remaining camera coordinates cleanly via <a href="/tool/remove-image-metadata">EXIF Viewer &amp; Remover</a>, or rotate whole PDF packets inside <a href="/tool/rotate-pdf">Rotate PDF</a>.</li>
+        <li><strong>Inspect &amp; Strip GPS Safely:</strong> Remove remaining camera coordinates cleanly via <a href="/remove-image-metadata">EXIF Viewer &amp; Remover</a>, or rotate whole PDF packets inside <a href="/tool/rotate-pdf">Rotate PDF</a>.</li>
       </ol>
 
       <h2>4. Verified Zero-Upload Client Processing</h2>
@@ -206,7 +206,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
     internalLinks: [
       { anchor: 'Image Rotate Tool', url: '/tool/image-rotate', description: 'Rotate sideways or upside-down photos cleanly in browser RAM.' },
       { anchor: 'Image Flip & Mirror', url: '/tool/image-flip-mirror', description: 'Mirror reversed selfies horizontally or flip graphics vertically.' },
-      { anchor: 'EXIF Viewer & Remover', url: '/tool/remove-image-metadata', description: 'Strip GPS coordinates and camera headers after baking orientation.' }
+      { anchor: 'EXIF Viewer & Remover', url: '/remove-image-metadata', description: 'Strip GPS coordinates and camera headers after baking orientation.' }
     ],
     externalSources: [
       { title: 'W3C CSS Images Module Level 3: image-orientation Specification', url: 'https://www.w3.org/TR/css-images-3/#the-image-orientation', authority: 'World Wide Web Consortium (W3C)' },
@@ -417,7 +417,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
       <ol>
         <li><strong>Stage Dark Shots or Scans:</strong> Drag JPG, PNG, or WebP files into <a href="/tool/image-brightness-contrast">Image Brightness &amp; Contrast</a> on <a href="https://fixpdf.org/tool/image-brightness-contrast">fixpdf.org</a>.</li>
         <li><strong>Stack Crisp Edge Definition:</strong> Follow tonal boosting with <a href="/tool/image-sharpen-unsharp">Image Sharpen</a> when shooting whiteboard markers or fine product textures.</li>
-        <li><strong>Compress for Fast Sharing:</strong> Shrink final Web/email size cleanly without losing clarity via <a href="/tool/compress-image-to-100kb">Compress Image to 100 KB</a> or <a href="/tool/optimization-studio">Optimization Studio</a>.</li>
+        <li><strong>Compress for Fast Sharing:</strong> Shrink final Web/email size cleanly without losing clarity via <a href="/compress-image-to-100kb">Compress Image to 100 KB</a> or <a href="/optimization-studio">Optimization Studio</a>.</li>
       </ol>
 
       <h2>4. Privacy &amp; Measurement Transparency</h2>
@@ -527,7 +527,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
       <ol>
         <li><strong>Drop Your Images:</strong> Select JPG, PNG, or WebP shots inside <a href="/tool/image-flip-mirror">Image Flip &amp; Mirror</a> on <a href="https://fixpdf.org/tool/image-flip-mirror">fixpdf.org</a>.</li>
         <li><strong>Verify Print Density When Crafting:</strong> After mirroring sublimation stencils, inspect physical inch scale via <a href="/tool/image-dpi-density-changer">DPI Density Changer</a> or crisp edges via <a href="/tool/png-to-svg">PNG to SVG</a>.</li>
-        <li><strong>Trim Final Compositions:</strong> Tighten portrait margins smoothly with <a href="/tool/image-crop">Image Crop</a> or prepare upright feed tiles via <a href="/tool/resize-image-for-instagram">Social Media Resizer</a>.</li>
+        <li><strong>Trim Final Compositions:</strong> Tighten portrait margins smoothly with <a href="/tool/image-crop">Image Crop</a> or prepare upright feed tiles via <a href="/resize-image-for-instagram">Social Media Resizer</a>.</li>
       </ol>
 
       <h2>4. Exact Pixel Integrity Without Server Uploads</h2>

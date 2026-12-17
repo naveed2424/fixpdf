@@ -116,7 +116,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
       <ul>
         <li><strong>Need Transparency in AVIF Too?</strong> Encode lossless logos or cut-out UI screenshots via <a href="/tool/png-to-avif">PNG to AVIF</a> or transcode existing WebP stacks via <a href="/tool/webp-to-avif">WebP to AVIF</a>.</li>
         <li><strong>Need Reverse Compatibility for Print or Desktop?</strong> Quickly convert AVIF downloads back into standard photos via <a href="/tool/avif-to-jpg">AVIF to JPG</a> or <a href="/tool/avif-to-png">AVIF to PNG</a>.</li>
-        <li><strong>Verify Deployed Site Savings:</strong> Run live production links through <a href="/tool/website-image-audit">Website Image Audit</a> to spot remaining unoptimized banners.</li>
+        <li><strong>Verify Deployed Site Savings:</strong> Run live production links through <a href="/website-image-audit">Website Image Audit</a> to spot remaining unoptimized banners.</li>
       </ul>
 
       <h2>5. Zero-Upload Privacy Verification &amp; Reference Attribution</h2>
@@ -135,7 +135,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
       },
       {
         anchor: 'Audit Live Webpage Images',
-        url: '/tool/website-image-audit',
+        url: '/website-image-audit',
         description: 'Inspect any live URL to measure potential WebP and AVIF byte reductions.'
       }
     ],
@@ -275,8 +275,8 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
       <p>Working across diverse client assets means encountering WebP and HEIC right alongside AVIF:</p>
       <ul>
         <li><strong>Transparency Must Stay Intact?</strong> Route cut-out graphics into <a href="/tool/avif-to-png">AVIF to PNG</a> or convert WebP graphics cleanly via <a href="/tool/webp-to-png">WebP to PNG</a>.</li>
-        <li><strong>Dealing With Apple iPhone Photos Too?</strong> Convert iOS HEIC bursts simultaneously with <a href="/tool/heic-to-jpg">HEIC to JPG</a> or lossless <a href="/tool/heic-to-png">HEIC to PNG</a>.</li>
-        <li><strong>Need Exact Byte Caps for Portals?</strong> Application portals capping JPEGs under 100KB? Tighten file weight cleanly using <a href="/tool/compress-image-to-100kb">Compress Image to 100KB</a>.</li>
+        <li><strong>Dealing With Apple iPhone Photos Too?</strong> Convert iOS HEIC bursts simultaneously with <a href="/heic-to-jpg">HEIC to JPG</a> or lossless <a href="/tool/heic-to-png">HEIC to PNG</a>.</li>
+        <li><strong>Need Exact Byte Caps for Portals?</strong> Application portals capping JPEGs under 100KB? Tighten file weight cleanly using <a href="/compress-image-to-100kb">Compress Image to 100KB</a>.</li>
       </ul>
 
       <h2>5. Zero-Upload Privacy Verification &amp; Attribution</h2>
@@ -440,7 +440,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
       <h2>4. Complementary Privacy &amp; Mobile Photo Utilities</h2>
       <p>Managing mobile photo dumps efficiently often pairs <a href="/tool/heic-to-png">HEIC to PNG</a> with these targeted browser tools:</p>
       <ul>
-        <li><strong>Need Smaller Email Attachments Instead?</strong> If lossless masters weigh too much for casual sharing, switch to <a href="/tool/heic-to-jpg">HEIC to JPG</a> or optimize assets via <a href="/tool/image-compress">Image Compressor</a>.</li>
+        <li><strong>Need Smaller Email Attachments Instead?</strong> If lossless masters weigh too much for casual sharing, switch to <a href="/heic-to-jpg">HEIC to JPG</a> or optimize assets via <a href="/tool/image-compress">Image Compressor</a>.</li>
         <li><strong>Strip Location Coordinates &amp; Redact Faces:</strong> Protect family privacy and client identity before social posting with <a href="/tool/image-exif-stripper">EXIF Metadata Stripper</a> and <a href="/tool/image-blur-redact">Image Blur &amp; Redact</a>.</li>
         <li><strong>Create Clean Product Cutouts:</strong> Shot studio merchandise on your phone? Isolate transparent stickers cleanly in <a href="/tool/image-transparent-png-maker">Transparent PNG Maker</a>.</li>
       </ul>
@@ -456,7 +456,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
       },
       {
         anchor: 'Convert HEIC to Compact JPG',
-        url: '/tool/heic-to-jpg',
+        url: '/heic-to-jpg',
         description: 'Export smaller universal JPEG images when lossless file size is not required.'
       },
       {
@@ -754,7 +754,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
       <ol>
         <li><strong>Drop Your SVG Markup or Vector Export:</strong> Drag SVG illustrations, schematics, QR posters, or logos straight into <a href="/tool/svg-to-pdf">fixpdf.org/tool/svg-to-pdf</a>.</li>
         <li><strong>Clean ViewBox &amp; High-Precision Render:</strong> Browser rendering normalizes SVG coordinate ratios cleanly without clipping outer stroke widths.</li>
-        <li><strong>Save PDF &amp; Merge Multi-Page Packets:</strong> Download individual PDFs or combine multiple exported vector sheets into a unified brand book using <a href="/tool/merge-pdf">Merge PDF</a>.</li>
+        <li><strong>Save PDF &amp; Merge Multi-Page Packets:</strong> Download individual PDFs or combine multiple exported vector sheets into a unified brand book using <a href="/merge-pdf">Merge PDF</a>.</li>
       </ol>
 
       <h2>4. Connecting SVG Workflows Across fixpdf.org</h2>
@@ -781,7 +781,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
       },
       {
         anchor: 'Merge Vector PDF Sheets Into One Deck',
-        url: '/tool/merge-pdf',
+        url: '/merge-pdf',
         description: 'Combine multiple converted SVG PDF pages into a unified brand book or catalog.'
       }
     ],

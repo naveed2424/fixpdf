@@ -22,8 +22,11 @@ import { rescanDomTranslation } from '../services/autoTranslation';
 import { ToolDefinition } from '../types';
 import { searchTools } from '../utils/toolSearch';
 
+import { TOOL_CATEGORIES } from '../data/toolsData';
+
 interface HeroSectionProps {
   currentLang: string;
+  activeCategory?: string;
   searchQuery: string;
   onSearchChange: (q: string) => void;
   onFileDropped: (files: FileList) => void;
@@ -35,6 +38,7 @@ interface HeroSectionProps {
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   currentLang,
+  activeCategory = 'all',
   searchQuery,
   onSearchChange,
   onFileDropped,
@@ -116,18 +120,38 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       data-adsense-exclude="true"
       className="relative pt-10 pb-10 px-4 sm:px-6 lg:px-8 text-center max-w-5xl mx-auto"
     >
-      {/* Main Title */}
-      <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4 leading-tight">
-        Free Image &amp; PDF Tools{' '}
-        <span className="text-blue-600 dark:text-sky-400">That Run in Your Browser</span>
-      </h1>
-
-      {/* Direct Answer Subtitle */}
-      <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl mx-auto mb-3 leading-relaxed">
-        <strong className="text-slate-900 dark:text-white">fixpdf</strong> is a zero-upload browser workspace offering <strong className="text-slate-900 dark:text-white">108 free image, PDF, OCR, SVG, and developer tools</strong> that run locally in device memory with no sign-up or watermarks — <span className={hasUiDict ? 'notranslate' : ''} translate={hasUiDict ? 'no' : 'yes'}>{t('subTagline')}</span>
-      </p>
+      {(() => {
+        const activeCatMeta =
+          activeCategory && activeCategory !== 'all'
+            ? TOOL_CATEGORIES.find((c) => c.id === activeCategory)
+            : null;
+        if (activeCatMeta) {
+          return (
+            <>
+              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4 leading-tight">
+                {activeCatMeta.name}{' '}
+                <span className="text-blue-600 dark:text-sky-400">({activeCatMeta.count} Browser Tools)</span>
+              </h1>
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl mx-auto mb-3 leading-relaxed">
+                Browse <strong className="text-slate-900 dark:text-white">{activeCatMeta.count} zero-upload {activeCatMeta.name.toLowerCase()}</strong> running inside your browser memory with no account walls or watermarks.
+              </p>
+            </>
+          );
+        }
+        return (
+          <>
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4 leading-tight">
+              Free Image &amp; PDF Tools{' '}
+              <span className="text-blue-600 dark:text-sky-400">That Run in Your Browser</span>
+            </h1>
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl mx-auto mb-3 leading-relaxed">
+              <strong className="text-slate-900 dark:text-white">fixpdf</strong> is a zero-upload browser workspace offering <strong className="text-slate-900 dark:text-white">108 free image, PDF, OCR, SVG, and developer tools</strong> that run locally in device memory with no sign-up or watermarks — <span className={hasUiDict ? 'notranslate' : ''} translate={hasUiDict ? 'no' : 'yes'}>{t('subTagline')}</span>
+            </p>
+          </>
+        );
+      })()}
       <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mb-7">
-        Maintained by <strong className="text-slate-700 dark:text-slate-200">Naveed Afzal</strong> · Updated <time dateTime="2026-12-16">2026-12-16</time> · Chrome, Safari, Firefox &amp; Edge
+        Maintained by <strong className="text-slate-700 dark:text-slate-200">Naveed Afzal</strong> · Updated <time dateTime="2026-12-17">2026-12-17</time> · Chrome, Safari, Firefox &amp; Edge
       </p>
 
       {/* Primary Dropzone */}

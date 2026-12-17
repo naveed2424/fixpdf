@@ -3,6 +3,6 @@
   <ShortName>fixpdf Tools</ShortName>
   <Description>Search 100+ free browser-local image, PDF, and document utilities on fixpdf.org</Description>
   <InputEncoding>UTF-8</InputEncoding>
-  <Url type="text/html" method="get" template="https://fixpdf.org/tools?q={searchTerms}" />
+  <Url type="text/html" method="get" template="https://fixpdf.org/?q={searchTerms}" />
   <Query role="example" searchTerms="reverse pdf page order" />
 </OpenSearchDescription>

@@ -227,7 +227,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_9: BlogPost[] = [
 
       <h2>4. How to Convert Images to BMP in Three Steps</h2>
       <ol>
-        <li><strong>Resize First if Needed:</strong> Match exact screen dimensions (e.g. 320×240 or 800×480) via <a href="/tool/resize-image-for-instagram">Image Resizer</a> or drop full-size files directly.</li>
+        <li><strong>Resize First if Needed:</strong> Match exact screen dimensions (e.g. 320×240 or 800×480) via <a href="/resize-image-for-instagram">Image Resizer</a> or drop full-size files directly.</li>
         <li><strong>Queue Files in Image to BMP:</strong> Drop PNG, JPG, or WebP files onto <a href="/tool/image-to-bmp">fixpdf.org/tool/image-to-bmp</a>.</li>
         <li><strong>Download .BMP or ZIP Batch:</strong> Save ready-to-flash 24-bit <code>.bmp</code> bitmaps directly to your SD card or project directory.</li>
       </ol>
@@ -916,7 +916,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_9: BlogPost[] = [
       <ul>
         <li><strong>Industrial Barcode &amp; Thermal Printers:</strong> Load sharp 300 DPI bitmap labels cleanly into legacy warehouse utilities.</li>
         <li><strong>Legacy CAD &amp; Prepress Systems:</strong> Drop raw DIB pixel maps directly into older Windows desktop applications.</li>
-        <li><strong>Need Smaller Compressed Images Instead?</strong> Switch seamlessly to <a href="/tool/pdf-to-png">PDF to PNG</a> or <a href="/tool/pdf-to-jpg">PDF to JPG</a> anytime.</li>
+        <li><strong>Need Smaller Compressed Images Instead?</strong> Switch seamlessly to <a href="/tool/pdf-to-png">PDF to PNG</a> or <a href="/pdf-to-jpg">PDF to JPG</a> anytime.</li>
       </ul>
 
       <h2>4. How to Convert PDF Pages to BMP in Three Steps</h2>
@@ -1146,7 +1146,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_9: BlogPost[] = [
       <h2>3. Where to Use Compressed JPG Exports</h2>
       <ul>
         <li><strong>Insurance Claims &amp; Real Estate Listings:</strong> Submit crisp property inspection scans smoothly over mobile data connections.</li>
-        <li><strong>Government &amp; Visa Photo Forms:</strong> Convert raw BMPs first, then hit exact kilobyte caps via <a href="/tool/compress-image-to-100kb">Compress Image to 100 KB</a>.</li>
+        <li><strong>Government &amp; Visa Photo Forms:</strong> Convert raw BMPs first, then hit exact kilobyte caps via <a href="/compress-image-to-100kb">Compress Image to 100 KB</a>.</li>
         <li><strong>Customer Product Catalogs:</strong> Shrink supplier BMP product images cleanly before uploading to Shopify or WooCommerce.</li>
       </ul>
 
@@ -1162,8 +1162,8 @@ export const DEDICATED_TOOL_BLOG_POSTS_9: BlogPost[] = [
     `,
     internalLinks: [
       { anchor: 'BMP to JPG Converter', url: '/tool/bmp-to-jpg', description: 'Convert oversized Windows BMP images to lightweight JPG photos.' },
-      { anchor: 'Compress Image to 100 KB', url: '/tool/compress-image-to-100kb', description: 'Target strict exact kilobyte sizes (50 KB, 100 KB, 200 KB) cleanly.' },
-      { anchor: 'Remove EXIF & GPS Metadata', url: '/tool/remove-image-metadata', description: 'Scrub camera metadata before submitting final JPG documents.' }
+      { anchor: 'Compress Image to 100 KB', url: '/compress-image-to-100kb', description: 'Target strict exact kilobyte sizes (50 KB, 100 KB, 200 KB) cleanly.' },
+      { anchor: 'Remove EXIF & GPS Metadata', url: '/remove-image-metadata', description: 'Scrub camera metadata before submitting final JPG documents.' }
     ],
     externalSources: [
       { title: 'JPEG (ISO/IEC 10918-1) Standard Overview', url: 'https://jpeg.org/jpeg/', authority: 'Joint Photographic Experts Group' }

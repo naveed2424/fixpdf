@@ -107,7 +107,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5A: BlogPost[] = [
       <ol>
         <li><strong>Drop One or Multiple PNG Files:</strong> Drag Retina desktop screenshots, transparent badge renders, or camera PNGs directly into <a href="/tool/png-to-jpg">fixpdf.org/tool/png-to-jpg</a>.</li>
         <li><strong>Select Background Canvas &amp; JPEG Quality:</strong> Pick White (#FFFFFF) for invoices, marketplaces, and HR portals, or Dark matte for moodboards and dark-UI showcases. Leave quality around 88% for photography or raise it to 95% when small UI fonts are visible.</li>
-        <li><strong>Download Single JPGs or One Clean Batch ZIP:</strong> Save converted files individually or export an entire product shoot in one browser-built ZIP archive. Need the reverse transparency restore or modern CDN speed? Pair seamlessly with <a href="/tool/jpg-to-webp">JPG to WebP</a>, <a href="/tool/png-to-avif">PNG to AVIF</a>, or <a href="/tool/bulk-image-converter">Bulk Image Converter</a>.</li>
+        <li><strong>Download Single JPGs or One Clean Batch ZIP:</strong> Save converted files individually or export an entire product shoot in one browser-built ZIP archive. Need the reverse transparency restore or modern CDN speed? Pair seamlessly with <a href="/tool/jpg-to-webp">JPG to WebP</a>, <a href="/tool/png-to-avif">PNG to AVIF</a>, or <a href="/bulk-image-converter">Bulk Image Converter</a>.</li>
       </ol>
 
       <h2>4. Connecting Print, PDF &amp; Multi-Format Asset Pipelines</h2>
@@ -115,8 +115,8 @@ export const DEDICATED_TOOL_BLOG_POSTS_5A: BlogPost[] = [
       <ul>
         <li><strong>Build Lightweight Document Packets:</strong> Combine dozens of converted JPG receipts, delivery photos, or scanned paper slips inside <a href="/tool/image-to-pdf">Images to PDF</a> (covered in our <a href="/blog/images-to-pdf-combine-photos-receipts-clean-a4-layout-guide">Images to PDF workflow guide</a>) instead of wrapping massive PNG bitmaps that bloat email PDFs past 25 MB gateway rejection ceilings.</li>
         <li><strong>Dial Exact Pixel Dimensions Before Converting:</strong> Oversized 6000px DSLR or smartphone studio exports waste server bandwidth even after converting to JPEG. Run them first through <a href="/tool/image-resize">Image Resizer</a> (see the <a href="/blog/image-resizer-exact-pixel-dimensions-aspect-ratio-without-blur-guide">exact pixel dimensions guide</a>) or stamp subtle copyright attribution using <a href="/tool/image-watermark-overlay">Batch Watermark Studio</a>.</li>
-        <li><strong>Inspect Hidden Magic Bytes &amp; Strip Camera GPS EXIF:</strong> Unsure whether a misnamed <code>.png</code> downloaded from a chat thread is secretly an uncompressed WebP or JPEG underneath? Verify true binary headers in <a href="/tool/smart-assistant">Smart File Assistant</a> (detailed in our <a href="/blog/smart-file-assistant-magic-bytes-fix-wrong-file-extension-guide">Magic Bytes inspection guide</a>) or wipe camera GPS coordinates and lens timestamps using <a href="/tool/remove-image-metadata">Image EXIF Scrubber</a>.</li>
-        <li><strong>Hit Hard 100 KB Portal Caps Effortlessly:</strong> When university applications, immigration forms, or insurance claim portals reject even an 85%-quality JPG, route the converted file directly through <a href="/tool/compress-image-to-100kb">Compress Image to Exact 100KB Target</a> so you never guess slider percentages blindly.</li>
+        <li><strong>Inspect Hidden Magic Bytes &amp; Strip Camera GPS EXIF:</strong> Unsure whether a misnamed <code>.png</code> downloaded from a chat thread is secretly an uncompressed WebP or JPEG underneath? Verify true binary headers in <a href="/smart-assistant">Smart File Assistant</a> (detailed in our <a href="/blog/smart-file-assistant-magic-bytes-fix-wrong-file-extension-guide">Magic Bytes inspection guide</a>) or wipe camera GPS coordinates and lens timestamps using <a href="/remove-image-metadata">Image EXIF Scrubber</a>.</li>
+        <li><strong>Hit Hard 100 KB Portal Caps Effortlessly:</strong> When university applications, immigration forms, or insurance claim portals reject even an 85%-quality JPG, route the converted file directly through <a href="/compress-image-to-100kb">Compress Image to Exact 100KB Target</a> so you never guess slider percentages blindly.</li>
       </ul>
 
       <h2>5. Troubleshooting Chroma Subsampling, Mosquito Noise &amp; sRGB Fidelity</h2>
@@ -134,7 +134,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5A: BlogPost[] = [
       },
       {
         anchor: 'Batch Convert Folders with Bulk Image Converter',
-        url: '/tool/bulk-image-converter',
+        url: '/bulk-image-converter',
         description: 'Transcode entire product directories into consistent JPG, WebP, or AVIF ZIP packs.'
       },
       {
@@ -280,9 +280,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_5A: BlogPost[] = [
       <h2>4. Auditing Site Speed &amp; Chaining Local Media Tools on fixpdf.org</h2>
       <p>Before deploying converted AVIF packages to production object storage, Shopify themes, or edge CDNs, run a holistic check across your page asset pipeline inside browser memory:</p>
       <ol>
-        <li><strong>Crawl Live Image Weight Bottlenecks:</strong> Paste any public landing page URL into <a href="/tool/website-image-audit">Website Image Weight Auditor</a> to locate unoptimized PNGs or oversized WebP thumbnails slowing mobile Lighthouse scores down.</li>
-        <li><strong>Generate Responsive Breakpoint Widths:</strong> Pre-crop desktop hero banners (1600w), tablet cards (1024w), and mobile viewports (640w) inside <a href="/tool/image-resize">Image Resizer</a> or run full automated presets inside <a href="/tool/optimization-studio">Image Optimization Studio</a> before AVIF encoding so mobile browsers never waste cellular data downloading 4K desktop pixels.</li>
-        <li><strong>Inspect Header Signatures &amp; Batch Directories Locally:</strong> Confirm valid <code>ftypavif</code> ISO containers cleanly using <a href="/tool/smart-assistant">Smart File Assistant</a>, or bundle dozens of mixed PNG/JPG/WebP assets into consistent next-gen ZIP packs via <a href="/tool/bulk-image-converter">Bulk Image Converter</a>.</li>
+        <li><strong>Crawl Live Image Weight Bottlenecks:</strong> Paste any public landing page URL into <a href="/website-image-audit">Website Image Weight Auditor</a> to locate unoptimized PNGs or oversized WebP thumbnails slowing mobile Lighthouse scores down.</li>
+        <li><strong>Generate Responsive Breakpoint Widths:</strong> Pre-crop desktop hero banners (1600w), tablet cards (1024w), and mobile viewports (640w) inside <a href="/tool/image-resize">Image Resizer</a> or run full automated presets inside <a href="/optimization-studio">Image Optimization Studio</a> before AVIF encoding so mobile browsers never waste cellular data downloading 4K desktop pixels.</li>
+        <li><strong>Inspect Header Signatures &amp; Batch Directories Locally:</strong> Confirm valid <code>ftypavif</code> ISO containers cleanly using <a href="/smart-assistant">Smart File Assistant</a>, or bundle dozens of mixed PNG/JPG/WebP assets into consistent next-gen ZIP packs via <a href="/bulk-image-converter">Bulk Image Converter</a>.</li>
       </ol>
 
       <h2>5. Decoding Performance, Browser Encoders &amp; Animated Sequence Limits</h2>
@@ -308,7 +308,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5A: BlogPost[] = [
       },
       {
         anchor: 'Audit Live Webpage Image Payloads',
-        url: '/tool/website-image-audit',
+        url: '/website-image-audit',
         description: 'Identify heavy non-AVIF hero images dragging down mobile Lighthouse scores.'
       }
     ],
@@ -441,7 +441,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5A: BlogPost[] = [
       <ol>
         <li><strong>Drop Your <code>.avif</code> Assets Locally:</strong> Drag one or two dozen saved <code>.avif</code> graphics into <a href="/tool/avif-to-webp">fixpdf.org/tool/avif-to-webp</a>.</li>
         <li><strong>Dial Quality (84%–92% Sweet Spot):</strong> Since AVIF sources were already perceptually quantized, picking 86%–92% WebP quality avoids double-compression smudging around hairlines and typography.</li>
-        <li><strong>Download Instant WebP Files or Batch ZIP:</strong> Drop the clean <code>.webp</code> assets straight into CMS media libraries, Slack/Discord, Figma, or Notion without warnings. Need strictly JPG or PNG for an older desktop app? Pair directly with <a href="/tool/png-to-jpg">PNG to JPG</a> or <a href="/tool/bulk-image-converter">Bulk Image Converter</a>.</li>
+        <li><strong>Download Instant WebP Files or Batch ZIP:</strong> Drop the clean <code>.webp</code> assets straight into CMS media libraries, Slack/Discord, Figma, or Notion without warnings. Need strictly JPG or PNG for an older desktop app? Pair directly with <a href="/tool/png-to-jpg">PNG to JPG</a> or <a href="/bulk-image-converter">Bulk Image Converter</a>.</li>
       </ol>
 
       <h2>4. Preserving Alpha Transparency, Animated vs Static Streams &amp; Round Corners</h2>
@@ -454,14 +454,14 @@ export const DEDICATED_TOOL_BLOG_POSTS_5A: BlogPost[] = [
 
       <h2>5. Diagnosing Corrupted Extensions vs True AVIF ISO Containers</h2>
       <p>Occasionally an image CDN serves a clean <code>.jpg</code> URL suffix in HTML markup while silently delivering an AVIF MIME payload via HTTP <code>Accept: image/avif</code> negotiation—or frustrated users simply rename <code>hero.avif</code> to <code>hero.jpg</code> in macOS Finder hoping Microsoft Word or PowerPoint will open it. That manual rename trick invariably breaks because changing filename extensions leaves internal ISO Base Media File Format bytes (<code>ftypavif</code>) untouched, triggering instant "corrupted header" errors when desktop software expects JPEG Start-Of-Image (<code>FF D8 FF</code>) bytes.</p>
-      <p>Drop confusing downloads into <a href="/tool/smart-assistant">Smart File Assistant</a> first to inspect raw magic bytes locally and confirm actual codec identity before re-encoding cleanly inside your browser. Once decoded through HTML5 Canvas and re-serialized into a true VP8/VP8L RIFF WebP container, every compatible CMS, Slack channel, Figma board, and Webflow asset library imports the image cleanly on the first try.</p>
+      <p>Drop confusing downloads into <a href="/smart-assistant">Smart File Assistant</a> first to inspect raw magic bytes locally and confirm actual codec identity before re-encoding cleanly inside your browser. Once decoded through HTML5 Canvas and re-serialized into a true VP8/VP8L RIFF WebP container, every compatible CMS, Slack channel, Figma board, and Webflow asset library imports the image cleanly on the first try.</p>
 
       <h2>6. WordPress, Shopify &amp; Email Client Rollout Checklist</h2>
       <p>Before uploading freshly converted WebP assets across client CMS workspaces or newsletter templates, verify three quick deployment checks to guarantee crisp visuals everywhere:</p>
       <ul>
         <li><strong>Test Older Desktop Outlook Recipients Separately:</strong> Modern Apple Mail, Gmail web, and Thunderbird render WebP cleanly, whereas legacy Windows Outlook desktop versions powered by Word HTML engines still favor progressive JPEGs. When preparing email campaign banners, keep a quick backup pass via <a href="/tool/webp-to-jpg">WebP to JPG</a>.</li>
         <li><strong>Preserve Meaningful Alt Text &amp; Descriptive Filenames:</strong> Converting <code>hero-product.avif</code> cleanly to <code>hero-product.webp</code> preserves SEO filename relevance while ensuring social crawlers parse alt descriptions smoothly.</li>
-        <li><strong>Audit Multi-Image Page Weight Budget:</strong> Check combined gallery size using <a href="/tool/website-image-audit">Website Image Weight Audit</a> so product collections remain crisp under 1.5 MB total transfer.</li>
+        <li><strong>Audit Multi-Image Page Weight Budget:</strong> Check combined gallery size using <a href="/website-image-audit">Website Image Weight Audit</a> so product collections remain crisp under 1.5 MB total transfer.</li>
       </ul>
 
       <h2>7. Zero-Server Privacy &amp; Editorial Citation</h2>
@@ -475,7 +475,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5A: BlogPost[] = [
       },
       {
         anchor: 'Inspect Misnamed Headers with Smart File Assistant',
-        url: '/tool/smart-assistant',
+        url: '/smart-assistant',
         description: 'Check raw file magic bytes locally to verify true AVIF vs WebP vs JPEG payloads.'
       },
       {

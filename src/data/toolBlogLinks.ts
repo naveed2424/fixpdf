@@ -16,7 +16,7 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "ultimate-guide-pdf-to-png-300-dpi",
     "title": "The Ultimate Guide to PDF to PNG Conversion at 300 & 600 DPI: Why Client-Side Vector Extraction Beats Cloud Uploads",
     "readTime": "12 min read (2,450 words)",
-    "guideCount": 24
+    "guideCount": 25
   },
   "pdf-to-svg": {
     "slug": "convert-pdf-to-svg-vector-perfection",
@@ -94,13 +94,13 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "resize-ecommerce-product-photos-to-exact-pixels-for-shopify-etsy-batch",
     "title": "How to Batch Resize Product Photos to Exact Pixel Dimensions for Shopify, Etsy & Amazon (Without Distortion)",
     "readTime": "8 min read",
-    "guideCount": 26
+    "guideCount": 27
   },
   "image-crop": {
     "slug": "crop-headshot-or-id-card-photo-to-exact-aspect-ratio-without-blur",
     "title": "How to Crop a Portrait Headshot or ID Card Photo to Exact Passport & LinkedIn Aspect Ratios (Free, Private)",
     "readTime": "7 min read",
-    "guideCount": 23
+    "guideCount": 24
   },
   "image-grayscale": {
     "slug": "image-grayscale-converter-black-and-white-luminance-guide",
@@ -112,13 +112,13 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "image-rotate-online-fix-upside-down-sideways-photos-guide",
     "title": "Rotate Sideways or Upside-Down Photos Online Free & Bake EXIF Orientation Permanently Into Pixels",
     "readTime": "10 min read",
-    "guideCount": 9
+    "guideCount": 10
   },
   "image-to-bmp": {
     "slug": "image-to-24-bit-bmp-converter-arduino-epaper-guide",
     "title": "Image to BMP Converter Guide: Export Uncompressed 24-Bit DIB Bitmaps for Arduino, E-Paper & Legacy Software",
     "readTime": "9 min read",
-    "guideCount": 2
+    "guideCount": 4
   },
   "fill-and-sign-pdf": {
     "slug": "sign-pdf-contract-on-laptop-or-phone-without-account-or-upload",
@@ -184,7 +184,7 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "how-to-fix-a-pdf-that-wont-open-on-iphone-or-safari",
     "title": "How to Fix a PDF That Won't Open on iPhone, iPad, or Safari (Free, Works in Browser)",
     "readTime": "9 min read",
-    "guideCount": 18
+    "guideCount": 19
   },
   "pdf-grayscale": {
     "slug": "pdf-grayscale-converter-black-and-white-print-ink-saver-guide",
@@ -238,7 +238,7 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "1-bit-binary-black-and-white-stencil-converter-guide",
     "title": "1-Bit Binary Stencil Maker Guide: Convert Photos into Crisp Black & White Silhouettes for Laser Cutters & Cricut",
     "readTime": "9 min read",
-    "guideCount": 8
+    "guideCount": 9
   },
   "image-blur-redact": {
     "slug": "blur-sensitive-text-and-account-numbers-on-screenshots-locally",
@@ -274,7 +274,7 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "image-flip-mirror-horizontal-vertical-selfie-reversal-guide",
     "title": "Flip & Mirror Images Horizontally Online Without Quality Loss: Fix Mirrored Selfies, Signs & Stencils",
     "readTime": "10 min read",
-    "guideCount": 3
+    "guideCount": 4
   },
   "image-color-tint-duotone": {
     "slug": "duotone-matrix-green-tint-photo-generator-guide",
@@ -310,7 +310,7 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "compress-passport-and-visa-photo-under-100kb-without-blur",
     "title": "How to Compress a Passport or Visa Photo Under 100 KB Without Making Your Face Blurry",
     "readTime": "8 min read",
-    "guideCount": 28
+    "guideCount": 30
   },
   "bulk-image-converter": {
     "slug": "bulk-image-converter-convert-hundreds-photos-webp-jpg-png-zip-guide",
@@ -328,7 +328,7 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "remove-hidden-gps-location-from-iphone-android-photos-before-posting",
     "title": "How to Remove Hidden GPS Location & Camera Metadata From iPhone & Android Photos Before Posting",
     "readTime": "8 min read",
-    "guideCount": 28
+    "guideCount": 30
   },
   "heic-to-jpg": {
     "slug": "convert-iphone-heic-photos-to-jpg-for-windows-and-portals-offline",
@@ -340,7 +340,7 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "compress-pdf-for-email-attachment-under-10mb-or-25mb-free",
     "title": "How to Compress a PDF for Email Attachments Under 10 MB or 25 MB Without Cloud Links",
     "readTime": "8 min read",
-    "guideCount": 21
+    "guideCount": 22
   },
   "pdf-organizer": {
     "slug": "how-to-rearrange-rotate-and-delete-pages-in-one-pdf-without-adobe",
@@ -388,7 +388,7 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "image-to-base64-data-uri-when-to-inline-vs-avoid-performance-guide",
     "title": "Image to Base64 Data URI Guide: When Inlining Assets Eliminates Requests—and When It Hurts Core Web Vitals",
     "readTime": "9 min read",
-    "guideCount": 6
+    "guideCount": 7
   },
   "gif-maker": {
     "slug": "how-to-make-an-animated-gif-from-screenshots-without-watermark",
@@ -490,13 +490,13 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "pdf-to-base64-data-uri-encoder-api-testing-guide",
     "title": "PDF to Base64 Data URI Encoder Guide: Encode Confidential PDFs Locally for JSON Webhooks & HTML Embeds",
     "readTime": "9 min read",
-    "guideCount": 3
+    "guideCount": 4
   },
   "pdf-to-bmp": {
     "slug": "convert-multi-page-pdf-to-24-bit-bmp-guide",
     "title": "PDF to BMP Converter Guide: Render Vector PDF Sheets into 24-Bit Uncompressed Bitmaps at 72–300 DPI",
     "readTime": "9 min read",
-    "guideCount": 3
+    "guideCount": 4
   },
   "pdf-2-up-handout": {
     "slug": "pdf-2-up-handout-maker-print-two-pages-per-sheet-guide",
@@ -544,13 +544,13 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "convert-bmp-to-png-lossless-compression-guide",
     "title": "BMP to PNG Converter Guide: Shrink Multi-Megabyte Windows Bitmaps by 80% With Zero Quality Loss",
     "readTime": "8 min read",
-    "guideCount": 4
+    "guideCount": 6
   },
   "bmp-to-jpg": {
     "slug": "batch-convert-windows-bmp-to-lightweight-jpg-guide",
     "title": "BMP to JPG Converter Guide: Slash Multi-MB Bitmap Scans Down to Kilobytes for Email & Web Portals",
     "readTime": "8 min read",
-    "guideCount": 3
+    "guideCount": 6
   },
   "ico-to-png": {
     "slug": "ico-to-png-extractor-unpack-windows-favicons-logos-locally",

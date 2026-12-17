@@ -82,7 +82,7 @@ async function applyToolSeoMetadata(found: ToolDefinition, canonicalToolPath: st
       name: found.name,
       description: found.shortDescription,
       category: found.categoryName,
-      dateModified: '2026-12-16'
+      dateModified: '2026-12-17'
     }
   });
 
@@ -109,13 +109,13 @@ async function applyToolSeoMetadata(found: ToolDefinition, canonicalToolPath: st
       name: found.name,
       description: found.shortDescription,
       category: found.categoryName,
-      dateModified: '2026-12-16'
+      dateModified: '2026-12-17'
     },
     article: {
       headline: deepGuide.editorialTitle,
       description: deepGuide.llmSummary,
       datePublished: deepGuide.publishedDate,
-      dateModified: '2026-12-16',
+      dateModified: '2026-12-17',
       keywords: specs.longTailKeywords
     },
     howTo: {
@@ -203,7 +203,7 @@ function getInitialRouteSnapshot(): InitialRouteSnapshot {
   }
   const rawHash = window.location.hash || '';
   const rawPath = rawHash.startsWith('#/') ? rawHash.slice(1) : window.location.pathname;
-  const pathname = (rawPath || '/').replace(/\/+$/, '') || '/';
+  const pathname = ((rawPath || '/').replace(/\/+$/, '') || '/').toLowerCase();
   const segments = pathname.split('/').filter(Boolean);
 
   if (pathname === '/' || pathname === '/tools') {
@@ -228,7 +228,7 @@ function getInitialRouteSnapshot(): InitialRouteSnapshot {
       return { view: 'tool', category: 'all', tool: found, postSlug: null, companyPage: 'about', isToolsDirectory: false };
     }
   }
-  if (segments[0] === 'tool' && segments[1]) {
+  if ((segments[0] === 'tool' || segments[0] === 'tools') && segments[1]) {
     const found = TOOLS_DATA.find((t) => t.slug === segments[1] || t.id === segments[1]);
     if (found) {
       return { view: 'tool', category: 'all', tool: found, postSlug: null, companyPage: 'about', isToolsDirectory: false };
@@ -320,7 +320,8 @@ export default function App() {
       window.history.replaceState({}, '', cleanPath);
     }
 
-    const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+    const rawPathname = window.location.pathname.replace(/\/+$/, '') || '/';
+    const pathname = rawPathname.toLowerCase();
     const segments = pathname.split('/').filter(Boolean);
 
     setLegalModalType(null);
@@ -393,6 +394,9 @@ export default function App() {
         }
       }
 
+      if (pathname === '/tools') {
+        window.history.replaceState({}, '', `/${window.location.search}`);
+      }
       setActiveView('home');
       setActiveCategory('all');
       setActiveTool(null);
@@ -401,13 +405,13 @@ export default function App() {
         title: 'fixpdf — Free Online File & Image Tools | Private, Fast, No Sign-Up',
         description:
           'fixpdf (fixpdf.org) is a free browser-local workspace offering 108 PDF, image compression, format conversion, EXIF removal, OCR extraction, and developer tools.',
-        canonicalPath: pathname,
+        canonicalPath: '/',
         article: {
           headline: 'fixpdf: 108 Free Browser-Local PDF & Image Utilities and Benchmarks',
           description:
-            'Browser-local media processing suite built by Naveed Afzal executing conversions inside device RAM with zero uploads, zero watermarks, and 178 technical guides.',
+            'Browser-local media processing suite built by Naveed Afzal executing conversions inside device RAM with zero uploads, zero watermarks, and 183 technical guides.',
           datePublished: '2026-10-01',
-          dateModified: '2026-12-16',
+          dateModified: '2026-12-17',
           keywords: [
             'free online pdf and image tools without uploading files',
             'client side webassembly file converter',
@@ -424,7 +428,7 @@ export default function App() {
           {
             question: 'How many free browser tools and guides are on fixpdf.org?',
             answer:
-              'fixpdf provides 108 individual browser-local file tools paired with 178 technical guides featuring format benchmarks, comparison tables, and troubleshooting FAQs.'
+              'fixpdf provides 108 individual browser-local file tools paired with 183 technical guides featuring format benchmarks, comparison tables, and troubleshooting FAQs.'
           },
           {
             question: 'Which formats shrink the fastest for Core Web Vitals on fixpdf?',
@@ -472,24 +476,30 @@ export default function App() {
       }
     }
 
-    // Standard /tool/:slug route (normalizes canonicalPath if tool also has a direct root path)
-    if (segments[0] === 'tool' && segments[1]) {
+    // Standard /tool/:slug or plural /tools/:slug route (normalizes URL & canonicalPath)
+    if ((segments[0] === 'tool' || segments[0] === 'tools') && segments[1]) {
       const slug = segments[1];
       const found = TOOLS_DATA.find((t) => t.slug === slug || t.id === slug);
       if (found) {
         const canonicalToolPath = DIRECT_TOOL_PATHS.has(found.slug)
           ? `/${found.slug}`
           : `/tool/${found.slug}`;
+        if (window.location.pathname !== canonicalToolPath) {
+          window.history.replaceState({}, '', `${canonicalToolPath}${window.location.search}`);
+        }
         setActiveTool(found);
         setActiveView('tool');
         applyToolSeoMetadata(found, canonicalToolPath);
-        trackPageView(pathname);
+        trackPageView(canonicalToolPath);
         return;
       }
     }
 
     // Blog hub
     if (pathname === '/blog' || pathname === '/articles' || pathname === '/guides') {
+      if (window.location.pathname !== '/blog') {
+        window.history.replaceState({}, '', `/blog${window.location.search}`);
+      }
       setActiveView('blog');
       setActiveTool(null);
       setActivePostSlug(null);
@@ -506,6 +516,12 @@ export default function App() {
 
     // Single Blog post (/blog/:slug)
     if (segments[0] === 'blog' && segments[1]) {
+      updatePageSeo({
+        title: 'Technical Guide | fixpdf',
+        description: 'Browser-local PDF, image, OCR, SVG, and privacy workflow engineering guide on fixpdf.',
+        canonicalPath: `/blog/${segments[1]}`,
+        type: 'article'
+      });
       const posts = await loadBlogPostsLazy();
       setBlogPosts(posts);
       const post = posts.find((p) => p.slug === segments[1]);
@@ -533,14 +549,17 @@ export default function App() {
 
     // Diagnostics & Methodology / Feedback
     if (pathname === '/methodology' || pathname === '/feedback' || pathname === '/diagnostics') {
+      if (window.location.pathname !== '/methodology') {
+        window.history.replaceState({}, '', `/methodology${window.location.search}`);
+      }
       setActiveView('methodology');
       setActiveTool(null);
       updatePageSeo({
         title: 'Testing Methodology, Browser Diagnostics & Feedback | fixpdf',
         description: 'Live browser capability probes, verification methodology, and feedback submission for fixpdf.',
-        canonicalPath: pathname
+        canonicalPath: '/methodology'
       });
-      trackPageView(pathname);
+      trackPageView('/methodology');
       return;
     }
 
@@ -553,6 +572,9 @@ export default function App() {
         : undefined;
 
     if (resolvedCompany) {
+      if (window.location.pathname !== `/${resolvedCompany}`) {
+        window.history.replaceState({}, '', `/${resolvedCompany}${window.location.search}`);
+      }
       setCompanyPageType(resolvedCompany);
       setActiveView('company-page');
       setActiveTool(null);
@@ -575,18 +597,18 @@ export default function App() {
             : 'Transparency, privacy policy, cookie preferences, terms, and support information for fixpdf (fixpdf.org).',
         canonicalPath: `/${resolvedCompany}`
       });
-      trackPageView(pathname);
+      trackPageView(`/${resolvedCompany}`);
       return;
     }
 
-    // Fallback 404 (noindex to prevent soft-404 AdSense policy issues)
+    // Fallback 404 (noindex + self-canonical to prevent soft-404 / homepage canonical confusion)
     setActiveView('not-found');
     setActiveTool(null);
     setActivePostSlug(null);
     updatePageSeo({
       title: 'Page Not Found | fixpdf',
       description: 'The requested page could not be found on fixpdf.',
-      canonicalPath: '/',
+      canonicalPath: pathname,
       noindex: true
     });
   }, []);
@@ -784,6 +806,7 @@ export default function App() {
             <>
               <HeroSection
                 currentLang={currentLang}
+                activeCategory={activeCategory}
                 searchQuery={searchQuery}
                 onSearchChange={setSearchQuery}
                 onFileDropped={handleFileDropped}

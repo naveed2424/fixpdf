@@ -203,7 +203,7 @@ export const FOUR_NEW_MASTER_BLOG_POSTS: BlogPost[] = [
       },
       {
         anchor: 'Merge Multiple PDF Files Online',
-        url: '/tool/merge-pdf',
+        url: '/merge-pdf',
         description: 'Combine contracts, reports, and receipts into one continuous PDF.'
       }
     ],

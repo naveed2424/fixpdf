@@ -282,10 +282,10 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
       </div>
 
       <h2>3. Why Converted PNG Files Weigh More Than Original JPEGs</h2>
-      <p>Users frequently ask why a 320 KB smartphone JPG balloons into a 1.8 MB PNG after conversion. Digital camera sensors record tiny organic variations between adjacent sky, skin, and carpet pixels. While JPEG rounds away subtle color deltas across 8x8 blocks, PNG faithfully compresses every distinct RGB value without approximation. That extra file weight reflects preserved fidelity—so avoid publishing uncropped camera PNGs directly on public blog headers! Instead, keep PNG for active design masters, handwritten signature cutouts, and annotated manuals, then convert finished web photography back into modern formats via <a href="/tool/png-to-webp">PNG to WebP</a> or <a href="/tool/compress-image-to-100kb">Smart Image Compressor</a>.</p>
+      <p>Users frequently ask why a 320 KB smartphone JPG balloons into a 1.8 MB PNG after conversion. Digital camera sensors record tiny organic variations between adjacent sky, skin, and carpet pixels. While JPEG rounds away subtle color deltas across 8x8 blocks, PNG faithfully compresses every distinct RGB value without approximation. That extra file weight reflects preserved fidelity—so avoid publishing uncropped camera PNGs directly on public blog headers! Instead, keep PNG for active design masters, handwritten signature cutouts, and annotated manuals, then convert finished web photography back into modern formats via <a href="/tool/png-to-webp">PNG to WebP</a> or <a href="/compress-image-to-100kb">Smart Image Compressor</a>.</p>
 
       <h2>4. Built-In GPS &amp; Camera EXIF Scrubbing Inside Browser Memory</h2>
-      <p>Every iPhone and Android JPEG embeds APP1 metadata headers holding latitude/longitude GPS pins, lens models, camera firmware strings, and shutter timestamps. Because fixpdf decodes pixels inside your tab's sandboxed HTML5 Canvas and outputs a clean PNG stream, personal location markers do not tag along silently into downloaded assets. Whenever you need to keep the JPEG format itself while verifying or stripping metadata tags directly, pair with fixpdf's dedicated <a href="/tool/remove-image-metadata">EXIF Metadata Viewer &amp; Remover</a>.</p>
+      <p>Every iPhone and Android JPEG embeds APP1 metadata headers holding latitude/longitude GPS pins, lens models, camera firmware strings, and shutter timestamps. Because fixpdf decodes pixels inside your tab's sandboxed HTML5 Canvas and outputs a clean PNG stream, personal location markers do not tag along silently into downloaded assets. Whenever you need to keep the JPEG format itself while verifying or stripping metadata tags directly, pair with fixpdf's dedicated <a href="/remove-image-metadata">EXIF Metadata Viewer &amp; Remover</a>.</p>
 
       <h2>5. Practical Companion Workflow for Paper Signatures &amp; Receipts</h2>
       <p>Photographing an ink signature on white paper with a phone yields a warm gray JPEG background. Convert that photo with <a href="/tool/jpg-to-png">JPG to PNG</a> first, lift paper whites subtly if needed, then strip the solid background into clean transparency using our <a href="/tool/image-transparent-png-maker">Transparent PNG Maker</a> so signatures float cleanly over contracts or slide headers.</p>
@@ -303,7 +303,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
       },
       {
         anchor: 'EXIF Metadata Remover',
-        url: '/tool/remove-image-metadata',
+        url: '/remove-image-metadata',
         description: 'Inspect and permanently strip GPS coordinates from camera photos.'
       }
     ],
@@ -600,7 +600,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
       </ul>
 
       <h2>4. Preparing Final Documents After Editing</h2>
-      <p>Once you finish editing your converted <code>.rtf</code> file inside Microsoft Word or Google Docs and save a fresh PDF copy, fixpdf lets you finish document hygiene privately as well—strip hidden author metadata tags via <a href="/tool/pdf-metadata-editor">PDF Metadata Editor</a>, add numbered footers via <a href="/tool/pdf-page-numberer">PDF Page Numbers</a>, or consolidate multi-part attachments with <a href="/tool/merge-pdf">Merge PDF</a>.</p>
+      <p>Once you finish editing your converted <code>.rtf</code> file inside Microsoft Word or Google Docs and save a fresh PDF copy, fixpdf lets you finish document hygiene privately as well—strip hidden author metadata tags via <a href="/tool/pdf-metadata-editor">PDF Metadata Editor</a>, add numbered footers via <a href="/tool/pdf-page-numberer">PDF Page Numbers</a>, or consolidate multi-part attachments with <a href="/merge-pdf">Merge PDF</a>.</p>
     `,
     internalLinks: [
       {
@@ -735,7 +735,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
               <td class="p-3 font-bold text-white">Strict 100 KB / 200 KB Form</td>
               <td class="p-3">Target-KB JPG</td>
               <td class="p-3">Flattened</td>
-              <td class="p-3"><a href="/tool/compress-image-to-100kb" class="text-emerald-400 underline">Compress to 100 KB</a></td>
+              <td class="p-3"><a href="/compress-image-to-100kb" class="text-emerald-400 underline">Compress to 100 KB</a></td>
             </tr>
           </tbody>
         </table>
@@ -760,7 +760,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
       },
       {
         anchor: 'Compress Image to 100 KB',
-        url: '/tool/compress-image-to-100kb',
+        url: '/compress-image-to-100kb',
         description: 'Fit photos neatly inside strict visa, application, and marketplace upload caps.'
       }
     ],
@@ -1167,22 +1167,22 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
       <p>Information theory sets real boundaries. If someone uploads a high-resolution 5000 x 3500 photograph covered in complex leaves or fine printed newspaper lines and enters a custom target of <code>15 KB</code>, no lossless or lossy codec can preserve crisp fine text inside 15,000 bytes. Whenever a requested target size requires heavy quality tradeoffs or optional pixel resizing, fixpdf reports the real achieved byte count transparently—never silently claiming lossless magic.</p>
 
       <h2>4. Essential Privacy for Passport Scans, Driver’s Licenses &amp; IDs</h2>
-      <p>Because strict 100 KB limits occur most frequently on passport applications, tax forms, and identity verification screens, uploading sensitive ID photos to public cloud servers poses major identity theft exposure. fixpdf performs target-KB compression 100% locally in your browser—and strips GPS/EXIF headers automatically during canvas re-encoding. For full storefront optimization across multiple formats with bulk ZIP export, also explore our multi-step <a href="/tool/optimization-studio">Image Optimization Studio</a>.</p>
+      <p>Because strict 100 KB limits occur most frequently on passport applications, tax forms, and identity verification screens, uploading sensitive ID photos to public cloud servers poses major identity theft exposure. fixpdf performs target-KB compression 100% locally in your browser—and strips GPS/EXIF headers automatically during canvas re-encoding. For full storefront optimization across multiple formats with bulk ZIP export, also explore our multi-step <a href="/optimization-studio">Image Optimization Studio</a>.</p>
     `,
     internalLinks: [
       {
         anchor: 'Compress Image to 100 KB / 200 KB / 500 KB',
-        url: '/tool/compress-image-to-100kb',
+        url: '/compress-image-to-100kb',
         description: 'Meet exact upload byte ceilings privately using binary-search browser compression.'
       },
       {
         anchor: 'Image Optimization Studio',
-        url: '/tool/optimization-studio',
+        url: '/optimization-studio',
         description: 'Resize, compress, convert WebP/AVIF, strip EXIF, rename & download bulk ZIPs.'
       },
       {
         anchor: 'EXIF Metadata Remover',
-        url: '/tool/remove-image-metadata',
+        url: '/remove-image-metadata',
         description: 'Inspect and wipe sensitive camera location headers from ID and lifestyle shots.'
       }
     ],
@@ -1213,6 +1213,6 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
       }
     ],
     ctaText: 'Open Exact-KB Image Compressor',
-    ctaLink: '/tool/compress-image-to-100kb'
+    ctaLink: '/compress-image-to-100kb'
   }
 ];

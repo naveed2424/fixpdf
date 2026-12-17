@@ -321,7 +321,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
       <ol>
         <li><strong>Queue Your Mixed-Ratio Images:</strong> Drag any batch of portrait and landscape photos into <a href="/tool/image-aspect-ratio-padder">Image Aspect Ratio Padder</a>.</li>
         <li><strong>Choose Background Matte:</strong> Select crisp pure white for Amazon/Shopify product tiles or transparent PNG before converting icons with <a href="/tool/png-to-ico">PNG to ICO</a>.</li>
-        <li><strong>Polish Size or Orientation:</strong> Fine-tune exact feed dimensions via <a href="/tool/resize-image-for-instagram">Social Media Resizer</a> or shrink file size cleanly using <a href="/tool/compress-image-to-100kb">Compress Image to 100 KB</a>.</li>
+        <li><strong>Polish Size or Orientation:</strong> Fine-tune exact feed dimensions via <a href="/resize-image-for-instagram">Social Media Resizer</a> or shrink file size cleanly using <a href="/compress-image-to-100kb">Compress Image to 100 KB</a>.</li>
       </ol>
 
       <h2>4. Browser-Local Canvas Accuracy</h2>
@@ -329,7 +329,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
     `,
     internalLinks: [
       { anchor: 'Image Aspect Ratio Padder', url: '/tool/image-aspect-ratio-padder', description: 'Center photos inside 1:1 square frames with white or transparent padding.' },
-      { anchor: 'Social Media Resizer', url: '/tool/resize-image-for-instagram', description: 'Match exact Instagram 1080x1080, 1080x1350, and YouTube presets.' },
+      { anchor: 'Social Media Resizer', url: '/resize-image-for-instagram', description: 'Match exact Instagram 1080x1080, 1080x1350, and YouTube presets.' },
       { anchor: 'Polaroid Border Framer', url: '/tool/image-border-polaroid', description: 'Add stylish gallery frames around finished prints.' }
     ],
     externalSources: [

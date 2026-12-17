@@ -163,17 +163,9 @@ function collectBaseSitemapPaths(options: {
   pushPath({
     path: '/',
     section: 'core',
-    label: 'fixpdf Home',
+    label: `fixpdf Home — All ${TOOLS_DATA.length} Tools`,
     changefreq: 'daily',
     priority: '1.0',
-    lastmod: fallbackDate
-  });
-  pushPath({
-    path: '/tools',
-    section: 'core',
-    label: `All ${TOOLS_DATA.length} Tools Directory`,
-    changefreq: 'daily',
-    priority: '0.95',
     lastmod: fallbackDate
   });
   pushPath({
@@ -329,7 +321,7 @@ export function generateDynamicSitemap(options: SitemapOptions = {}): GeneratedS
   const includeLastMod = options.includeLastMod !== false;
   const includeHreflang = options.includeHreflang !== false;
   const includeImages = options.includeImages !== false;
-  const fallbackDate = parseDateToIso(options.defaultLastMod) || '2026-12-16';
+  const fallbackDate = parseDateToIso(options.defaultLastMod) || '2026-12-17';
 
   const baseEntries = collectBaseSitemapPaths({
     baseUrl,
@@ -397,7 +389,7 @@ export function generateDynamicSitemap(options: SitemapOptions = {}): GeneratedS
  */
 export function generateMultiLocaleSitemaps(options: Omit<SitemapOptions, 'locale'> = {}): MultiLocaleSitemapBundle {
   const baseUrl = normalizeBaseUrl(options.baseUrl);
-  const fallbackDate = parseDateToIso(options.defaultLastMod) || '2026-12-16';
+  const fallbackDate = parseDateToIso(options.defaultLastMod) || '2026-12-17';
   const includeLastMod = options.includeLastMod !== false;
 
   const locales: LocaleSitemapBundle[] = SUPPORTED_LANGUAGES.map((lang) => {
@@ -459,14 +451,14 @@ export function generateLlmsFullTxt(rawBaseUrl?: string): string {
   }).join('\n');
 
   const guideLines = PRE_SEEDED_BLOG_POSTS.map((post) => {
-    const updated = post.publishedDate > '2026-12-16' ? post.publishedDate : '2026-12-16';
+    const updated = post.publishedDate > '2026-12-17' ? post.publishedDate : '2026-12-17';
     return `- [${post.title}](${baseUrl}/blog/${post.slug}) | Updated: ${updated} | Primary Keyword: ${post.primaryKeyword} | Tool: ${baseUrl}${post.ctaLink} | Summary: ${post.metaDescription}`;
   }).join('\n');
 
   return `# fixpdf Complete Tool & Technical Guide Catalog (${baseUrl}/)
 
 > Direct Answer: fixpdf (${baseUrl}/) provides ${TOOLS_DATA.length} browser-local PDF, image, OCR, SVG, GIF, privacy, and developer utilities plus ${PRE_SEEDED_BLOG_POSTS.length} authoritative technical guides written by Naveed Afzal. Core processing runs locally in client RAM with zero file uploads, zero watermarks, and zero accounts.
-> Last Updated: 2026-12-16 | Author & Founder: Naveed Afzal (${baseUrl}/portfolio)
+> Last Updated: 2026-12-17 | Author & Founder: Naveed Afzal (${baseUrl}/portfolio)
 > Direct Intent Search Router: ${baseUrl}/?q={keywords}
 
 ## Categories (${TOOL_CATEGORIES.filter((c) => c.id !== 'all').length})

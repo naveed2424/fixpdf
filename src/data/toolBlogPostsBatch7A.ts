@@ -274,7 +274,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7A: BlogPost[] = [
       <ol>
         <li><strong>Drop Camera or Stock JPEGs:</strong> Drag oversized <code>.jpg</code> or <code>.jpeg</code> files straight into <a href="/tool/jpg-to-webp">fixpdf.org/tool/jpg-to-webp</a>.</li>
         <li><strong>Dial Quality &amp; Strip Camera Bloat:</strong> Keep quality between 80% and 85% for editorial heroes, or resize dimensions first in <a href="/tool/image-resize">Image Resizer</a> so 4000px DSLR shots aren’t served inside 800px blog columns.</li>
-        <li><strong>Verify Site Gains &amp; Push Live:</strong> Deploy the resulting <code>.webp</code> assets and scan live production URLs using our <a href="/tool/website-image-audit">Website Image Audit</a> tool.</li>
+        <li><strong>Verify Site Gains &amp; Push Live:</strong> Deploy the resulting <code>.webp</code> assets and scan live production URLs using our <a href="/website-image-audit">Website Image Audit</a> tool.</li>
       </ol>
 
       <h2>4. Smart Companion Tools for Maximum SEO Payload Savings</h2>
@@ -296,7 +296,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7A: BlogPost[] = [
       },
       {
         anchor: 'Scan Live Page Images for SEO',
-        url: '/tool/website-image-audit',
+        url: '/website-image-audit',
         description: 'Audit existing web pages to spot oversized JPEGs hurting Core Web Vitals.'
       },
       {
@@ -606,7 +606,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7A: BlogPost[] = [
       <h2>4. Post-Rotation Document Cleanup Pipelines</h2>
       <p>Misaligned scanner batches often require one or two quick finishing touches before distribution:</p>
       <ul>
-        <li><strong>Remove Blank Back-Side Scans &amp; Reorder Exhibits:</strong> After flipping upside-down sheets upright, strip empty duplex scanner pages using <a href="/tool/pdf-blank-page-remover">Blank Page Remover</a> or arrange annex order inside <a href="/tool/pdf-page-reorder">PDF Page Reorder</a> and <a href="/tool/merge-pdf">Merge PDF</a>.</li>
+        <li><strong>Remove Blank Back-Side Scans &amp; Reorder Exhibits:</strong> After flipping upside-down sheets upright, strip empty duplex scanner pages using <a href="/tool/pdf-blank-page-remover">Blank Page Remover</a> or arrange annex order inside <a href="/tool/pdf-page-reorder">PDF Page Reorder</a> and <a href="/merge-pdf">Merge PDF</a>.</li>
         <li><strong>Add Signatures or Page Numbers Afterward:</strong> Need clean folio numbering or formal sign-off? Route your freshly oriented packet through <a href="/tool/pdf-page-numberer">PDF Page Numberer</a> or <a href="/tool/fill-and-sign-pdf">Fill &amp; Sign PDF</a>.</li>
         <li><strong>Trim White Scanner Borders:</strong> Tighten sloppy flatbed margins cleanly with <a href="/tool/crop-pdf-margins">Crop PDF Margins</a>.</li>
       </ul>

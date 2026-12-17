@@ -6,6 +6,133 @@
   NODE_VERSION = "22"
   NPM_FLAGS = "--legacy-peer-deps"
 
+# 1. Host & HTTPS canonicalization (prevents www vs apex duplicate canonicals)
+[[redirects]]
+  from = "http://fixpdf.org/*"
+  to = "https://fixpdf.org/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.fixpdf.org/*"
+  to = "https://fixpdf.org/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.fixpdf.org/*"
+  to = "https://fixpdf.org/:splat"
+  status = 301
+  force = true
+
+# 2. Direct-tool canonical 301 redirects (eliminates "Alternative page with proper canonical tag")
+[[redirects]]
+  from = "/tool/smart-assistant"
+  to = "/smart-assistant"
+  status = 301
+
+[[redirects]]
+  from = "/tool/website-image-audit"
+  to = "/website-image-audit"
+  status = 301
+
+[[redirects]]
+  from = "/tool/optimization-studio"
+  to = "/optimization-studio"
+  status = 301
+
+[[redirects]]
+  from = "/tool/compress-image-to-100kb"
+  to = "/compress-image-to-100kb"
+  status = 301
+
+[[redirects]]
+  from = "/tool/heic-to-jpg"
+  to = "/heic-to-jpg"
+  status = 301
+
+[[redirects]]
+  from = "/tool/bulk-image-converter"
+  to = "/bulk-image-converter"
+  status = 301
+
+[[redirects]]
+  from = "/tool/remove-image-metadata"
+  to = "/remove-image-metadata"
+  status = 301
+
+[[redirects]]
+  from = "/tool/resize-image-for-instagram"
+  to = "/resize-image-for-instagram"
+  status = 301
+
+[[redirects]]
+  from = "/tool/pdf-to-jpg"
+  to = "/pdf-to-jpg"
+  status = 301
+
+[[redirects]]
+  from = "/tool/merge-pdf"
+  to = "/merge-pdf"
+  status = 301
+
+# 3. Duplicate directory, plural path & alias 301 redirects
+[[redirects]]
+  from = "/tools"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/tools/*"
+  to = "/tool/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/articles"
+  to = "/blog"
+  status = 301
+
+[[redirects]]
+  from = "/guides"
+  to = "/blog"
+  status = 301
+
+[[redirects]]
+  from = "/feedback"
+  to = "/methodology"
+  status = 301
+
+[[redirects]]
+  from = "/diagnostics"
+  to = "/methodology"
+  status = 301
+
+[[redirects]]
+  from = "/about-us"
+  to = "/about"
+  status = 301
+
+[[redirects]]
+  from = "/privacy-policy"
+  to = "/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/terms-of-service"
+  to = "/terms"
+  status = 301
+
+[[redirects]]
+  from = "/cookie-policy"
+  to = "/cookies"
+  status = 301
+
+[[redirects]]
+  from = "/contact-us"
+  to = "/contact"
+  status = 301
+
+# 4. SPA catch-all fallback (must stay last)
 [[redirects]]
   from = "/*"
   to = "/index.html"

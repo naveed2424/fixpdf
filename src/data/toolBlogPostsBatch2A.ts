@@ -67,7 +67,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     content: `
       <h2>1. When PDF to JPG Beats PDF to PNG (and When It Doesn’t)</h2>
       <p>Users frequently hesitate between exporting Portable Document Format (<code>.pdf</code>) pages into JPEG or PNG. Both formats display natively inside modern web pages, email newsletters, online assignment uploaders, real-estate listings, and messaging applications, yet their internal compression architectures behave completely differently on typography versus photography. Understanding that technical distinction saves megabytes of bandwidth while preventing unreadable, blurry receipts or fuzzy contract scans.</p>
-      <p>Whenever a PDF carries rich full-color photography—such as real-estate marketing flyers, product lookbooks, travel itineraries, portfolio magazines, or color-heavy scanned brochures—converting pages with fixpdf’s <a href="/tool/pdf-to-jpg">PDF to JPG Converter</a> cuts exported file weights dramatically by 60% to 80% compared to lossless PNG archives. Conversely, when a document consists primarily of crisp thin dark spreadsheet gridlines, CAD architectural blueprints, barcodes, or legal signature sheets where tiny 8×8 pixel JPEG ringing halos around serif letters become distracting, switching to <a href="/tool/pdf-to-png">PDF to PNG</a> (covered in depth in our <a href="/blog/ultimate-guide-pdf-to-png-300-dpi">300 DPI PDF to PNG guide</a>) preserves pixel-exact edges with zero lossy artifacting.</p>
+      <p>Whenever a PDF carries rich full-color photography—such as real-estate marketing flyers, product lookbooks, travel itineraries, portfolio magazines, or color-heavy scanned brochures—converting pages with fixpdf’s <a href="/pdf-to-jpg">PDF to JPG Converter</a> cuts exported file weights dramatically by 60% to 80% compared to lossless PNG archives. Conversely, when a document consists primarily of crisp thin dark spreadsheet gridlines, CAD architectural blueprints, barcodes, or legal signature sheets where tiny 8×8 pixel JPEG ringing halos around serif letters become distracting, switching to <a href="/tool/pdf-to-png">PDF to PNG</a> (covered in depth in our <a href="/blog/ultimate-guide-pdf-to-png-300-dpi">300 DPI PDF to PNG guide</a>) preserves pixel-exact edges with zero lossy artifacting.</p>
 
       <h2>2. How DPI Scaling Governs Exported JPEG Pixel Dimensions</h2>
       <p>Inside the PDF specification (ISO 32000), text characters and geometric borders are stored mathematically using point coordinates where one standard typographic point equals exactly <code>1/72</code> of an inch. Because vectors carry no fixed bitmap grid, the physical sharpness of your resulting JPEG image depends entirely on the <strong>Dots Per Inch (DPI)</strong> scale multiplier evaluated at rendering time. Inside your browser, fixpdf loads WebAssembly <code>pdfjs-dist</code> locally, computes <code>scale = DPI / 72</code>, and paints every vector path cleanly before encoding standard JPEG bytes:</p>
@@ -114,11 +114,11 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
       <h2>4. Step-by-Step Workflow: Batch Extracting Multi-Page PDFs &amp; Controlling File Size</h2>
       <p>Turning a large PDF packet into portal-ready JPEGs takes three straightforward browser steps:</p>
       <ol>
-        <li><strong>Drop or Browse Your PDF:</strong> Open <a href="/tool/pdf-to-jpg">PDF to JPG Converter</a> and select your PDF document. If you only need specific chapters or want to remove upside-down cover sheets first, inspect and trim pages in <a href="/tool/pdf-organizer">PDF Organizer</a> beforehand to save time.</li>
+        <li><strong>Drop or Browse Your PDF:</strong> Open <a href="/pdf-to-jpg">PDF to JPG Converter</a> and select your PDF document. If you only need specific chapters or want to remove upside-down cover sheets first, inspect and trim pages in <a href="/tool/pdf-organizer">PDF Organizer</a> beforehand to save time.</li>
         <li><strong>Dial In DPI &amp; Quality Sliders:</strong> Set 150 DPI and 90% quality for sharp general readability, or raise density to 300 DPI whenever small legal footnotes or receipts must zoom clearly without blockiness.</li>
         <li><strong>Download Single Frames or Clean ZIP Archive:</strong> Multi-page documents automatically bundle into one sequentially numbered <code>.ZIP</code> download alongside individual page thumbnails.</li>
       </ol>
-      <p>After exporting JPEGs, if an upload portal caps attachments strictly under 100 KB or 200 KB per image, run exported frames straight through <a href="/tool/compress-image-to-100kb">Compress Image to 100 KB / 200 KB</a>—or convert exported web graphics cleanly to modern formats via <a href="/tool/pdf-to-webp">PDF to WebP</a>.</p>
+      <p>After exporting JPEGs, if an upload portal caps attachments strictly under 100 KB or 200 KB per image, run exported frames straight through <a href="/compress-image-to-100kb">Compress Image to 100 KB / 200 KB</a>—or convert exported web graphics cleanly to modern formats via <a href="/tool/pdf-to-webp">PDF to WebP</a>.</p>
 
       <h2>5. Keeping Tax Filings, Bank Statements &amp; Academic Exams Private</h2>
       <p>Users most commonly need PDF-to-image conversion right before submitting sensitive identity paperwork: bank verification letters, lease agreements, university transcripts, medical bills, or tax returns. Relying on ad-heavy cloud converter sites means uploading unencrypted private PDFs to remote servers whose storage retention policies remain opaque.</p>
@@ -127,7 +127,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     internalLinks: [
       {
         anchor: 'PDF to JPG Converter',
-        url: '/tool/pdf-to-jpg',
+        url: '/pdf-to-jpg',
         description: 'Convert multi-page PDF documents into clean white-backed JPEGs locally.'
       },
       {
@@ -142,7 +142,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
       },
       {
         anchor: 'Compress Image to 100 KB',
-        url: '/tool/compress-image-to-100kb',
+        url: '/compress-image-to-100kb',
         description: 'Fit exported JPEGs cleanly beneath strict 100 KB / 200 KB portal limits.'
       }
     ],
@@ -173,7 +173,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
       }
     ],
     ctaText: 'Open Free PDF to JPG Converter',
-    ctaLink: '/tool/pdf-to-jpg'
+    ctaLink: '/pdf-to-jpg'
   },
 
   // =========================================================================
@@ -231,7 +231,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     content: `
       <h2>1. Why iPhones Capture .HEIC Photos (and Why Everyone Else Rejects Them)</h2>
       <p>Since iOS 11, Apple iPhones and iPads default to saving photographs inside the <strong>High Efficiency Image Container (<code>.heic</code>)</strong>, Apple’s implementation of the MPEG ISO/IEC 23008-12 HEIF standard powered by H.265 (HEVC) video frame encoding. Compared against 1990s JPEG compression, HEIC retains wider 10-bit shadow dynamic range, burst sequences, and auxiliary depth maps while cutting camera-roll storage weight roughly in half—allowing phone owners to store twice as many memories locally.</p>
-      <p>Compatibility headaches flare up immediately the moment photos leave Apple devices. Transferring camera folders onto a Windows PC over USB, submitting insurance claim evidence, uploading real-estate product shots into CMS dashboards, or attaching scanned receipts to employer expense portals produces immediate rejections: <em>"Unsupported file format .heic."</em> Running fixpdf’s <a href="/tool/heic-to-jpg">HEIC to JPG / PNG Converter</a> bridges that format barrier quickly without installing questionable desktop trialware.</p>
+      <p>Compatibility headaches flare up immediately the moment photos leave Apple devices. Transferring camera folders onto a Windows PC over USB, submitting insurance claim evidence, uploading real-estate product shots into CMS dashboards, or attaching scanned receipts to employer expense portals produces immediate rejections: <em>"Unsupported file format .heic."</em> Running fixpdf’s <a href="/heic-to-jpg">HEIC to JPG / PNG Converter</a> bridges that format barrier quickly without installing questionable desktop trialware.</p>
 
       <h2>2. Browser Codec Transparency: Safari vs. Chromium / Firefox on Desktop</h2>
       <p>Because H.265/HEVC video coding carries complex hardware patent licensing pools, open-source desktop browsers such as Google Chrome and Mozilla Firefox on Windows and Linux do not ship universal software HEIC decoders natively across every operating system—whereas Apple Safari on macOS and iOS hooks cleanly into Apple’s built-in hardware HEIF pipeline.</p>
@@ -269,14 +269,14 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
         </table>
       </div>
 
-      <p>Honest engineering means never hiding technical limits behind fake loading spinners. fixpdf verifies actual binary file signatures locally via <a href="/tool/smart-assistant">Smart File Assistant</a>, executes zero-upload browser decoding whenever the active browser supports HEIC image decoding (such as macOS/iOS Safari), and displays crystal-clear diagnostic guidance if your Windows or Linux browser lacks native HEVC decoding—never silently uploading private photos behind your back. When you need lossless pixel archival instead of JPEG compression, select our companion <a href="/tool/heic-to-png">HEIC to PNG Converter</a>.</p>
+      <p>Honest engineering means never hiding technical limits behind fake loading spinners. fixpdf verifies actual binary file signatures locally via <a href="/smart-assistant">Smart File Assistant</a>, executes zero-upload browser decoding whenever the active browser supports HEIC image decoding (such as macOS/iOS Safari), and displays crystal-clear diagnostic guidance if your Windows or Linux browser lacks native HEVC decoding—never silently uploading private photos behind your back. When you need lossless pixel archival instead of JPEG compression, select our companion <a href="/tool/heic-to-png">HEIC to PNG Converter</a>.</p>
 
       <h2>3. Permanent iPhone Settings Tip vs. On-Demand Browser Conversion</h2>
-      <p>If you frequently transfer iPhone photos onto corporate Windows workstations, you can also tell iOS to export JPEGs automatically over USB or force capture compatibility inside <em>Settings &rarr; Camera &rarr; Formats &rarr; Most Compatible</em> (or <em>Settings &rarr; Photos &rarr; Transfer to Mac or PC &rarr; Automatic</em>). Keep <em>High Efficiency</em> enabled on your phone if storage space matters and convert selective files on demand via <a href="/tool/heic-to-jpg">fixpdf HEIC Converter</a> whenever portals demand standard formats.</p>
+      <p>If you frequently transfer iPhone photos onto corporate Windows workstations, you can also tell iOS to export JPEGs automatically over USB or force capture compatibility inside <em>Settings &rarr; Camera &rarr; Formats &rarr; Most Compatible</em> (or <em>Settings &rarr; Photos &rarr; Transfer to Mac or PC &rarr; Automatic</em>). Keep <em>High Efficiency</em> enabled on your phone if storage space matters and convert selective files on demand via <a href="/heic-to-jpg">fixpdf HEIC Converter</a> whenever portals demand standard formats.</p>
 
       <h2>4. Protecting Personal Home Locations Embedded in iPhone Camera Rolls</h2>
       <p>Every unaltered iPhone HEIC photograph logs exact GPS latitude, longitude, compass heading, and timestamp metadata accurate down to a few meters. Selling furniture locally on classified sites, posting renovation progress on public forums, or uploading workspace receipts directly exposes home street addresses inside raw metadata tags.</p>
-      <p>Because HTML5 Canvas re-encoding draws decoded bitmap pixels onto a clean graphic buffer without copying camera APP1 TIFF headers, exported JPEGs and PNGs arrive scrubbed of embedded GPS tracking pins automatically. To verify or strip metadata across existing JPEG photo archives on Windows or macOS too, open <a href="/tool/remove-image-metadata">EXIF Metadata Viewer &amp; Remover</a> (see our <a href="/blog/remove-exif-gps-camera-metadata-photos-privacy-audit-guide">EXIF Privacy Audit Guide</a>).</p>
+      <p>Because HTML5 Canvas re-encoding draws decoded bitmap pixels onto a clean graphic buffer without copying camera APP1 TIFF headers, exported JPEGs and PNGs arrive scrubbed of embedded GPS tracking pins automatically. To verify or strip metadata across existing JPEG photo archives on Windows or macOS too, open <a href="/remove-image-metadata">EXIF Metadata Viewer &amp; Remover</a> (see our <a href="/blog/remove-exif-gps-camera-metadata-photos-privacy-audit-guide">EXIF Privacy Audit Guide</a>).</p>
 
       <h2>5. Who Benefits Most From Client-Side HEIC Conversion?</h2>
       <ul>
@@ -286,12 +286,12 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
       </ul>
 
       <h2>6. Fitting Converted iPhone Photos Into Portal Size &amp; Social Limits</h2>
-      <p>A modern 12-megapixel or 48-megapixel iPhone photograph converted to 92% JPEG quality frequently still exceeds tight 100 KB or 200 KB upload limits enforced by scholarship forms and KYC portals. Pass converted JPEGs cleanly straight into <a href="/tool/compress-image-to-100kb">Compress Image to 100 KB / 200 KB</a>, adjust aspect ratios cleanly for Instagram Carousels or YouTube headers in <a href="/tool/resize-image-for-instagram">Social Media Image Resizer</a>, resize oversized 4000-pixel dimensions proportionally in <a href="/tool/image-resize">Image Resizer</a>, or package multi-page evidence folders together cleanly via <a href="/tool/image-to-pdf">Images to PDF</a>. For multi-format storefront batches that also convert screenshots or PNGs into WebP or AVIF, combine your exports inside <a href="/tool/optimization-studio">Image Optimization Studio</a> and verify all assets load fast locally.</p>
+      <p>A modern 12-megapixel or 48-megapixel iPhone photograph converted to 92% JPEG quality frequently still exceeds tight 100 KB or 200 KB upload limits enforced by scholarship forms and KYC portals. Pass converted JPEGs cleanly straight into <a href="/compress-image-to-100kb">Compress Image to 100 KB / 200 KB</a>, adjust aspect ratios cleanly for Instagram Carousels or YouTube headers in <a href="/resize-image-for-instagram">Social Media Image Resizer</a>, resize oversized 4000-pixel dimensions proportionally in <a href="/tool/image-resize">Image Resizer</a>, or package multi-page evidence folders together cleanly via <a href="/tool/image-to-pdf">Images to PDF</a>. For multi-format storefront batches that also convert screenshots or PNGs into WebP or AVIF, combine your exports inside <a href="/optimization-studio">Image Optimization Studio</a> and verify all assets load fast locally.</p>
     `,
     internalLinks: [
       {
         anchor: 'HEIC to JPG Converter',
-        url: '/tool/heic-to-jpg',
+        url: '/heic-to-jpg',
         description: 'Convert Apple .heic photos into universal JPEGs locally where browser codecs decode.'
       },
       {
@@ -301,12 +301,12 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
       },
       {
         anchor: 'Smart File Assistant',
-        url: '/tool/smart-assistant',
+        url: '/smart-assistant',
         description: 'Inspect real binary headers on unknown files and pick safe actions.'
       },
       {
         anchor: 'EXIF Metadata Remover',
-        url: '/tool/remove-image-metadata',
+        url: '/remove-image-metadata',
         description: 'Verify and wipe hidden GPS pins from JPEG camera photos.'
       }
     ],
@@ -337,7 +337,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
       }
     ],
     ctaText: 'Open HEIC to JPG Converter',
-    ctaLink: '/tool/heic-to-jpg'
+    ctaLink: '/heic-to-jpg'
   },
 
   // =========================================================================
@@ -555,7 +555,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     content: `
       <h2>1. Why Uploading Raw Photos to Check Privacy Metadata Defeats the Purpose</h2>
       <p>Think carefully before pasting a family photograph or private property image into an ordinary web-based "EXIF Checker." If you already suspect a JPEG holds your exact home street coordinates, school pickup location, or confidential workplace hardware tags, uploading that un-scrubbed file onto an external website hands the raw GPS telemetry straight to remote server logs just to inspect what is inside.</p>
-      <p>fixpdf’s <a href="/tool/remove-image-metadata">EXIF Metadata Viewer &amp; Remover</a> reads binary JPEG segments exclusively inside your browser tab’s local ArrayBuffer memory. You inspect camera headers, GPS latitude/longitude pins, software fields, and capture dates offline in real time—and wipe them cleanly with zero bytes transmitted externally.</p>
+      <p>fixpdf’s <a href="/remove-image-metadata">EXIF Metadata Viewer &amp; Remover</a> reads binary JPEG segments exclusively inside your browser tab’s local ArrayBuffer memory. You inspect camera headers, GPS latitude/longitude pins, software fields, and capture dates offline in real time—and wipe them cleanly with zero bytes transmitted externally.</p>
 
       <h2>2. What Hidden Information Lives Inside Standard JPEG EXIF Blocks?</h2>
       <p>Standardized by the Camera &amp; Imaging Products Association (CIPA DC-008), <strong>Exchangeable Image File Format (EXIF)</strong> metadata lives inside binary TIFF directories embedded inside JPEG <code>APP1</code> markers. Whenever journalists, ecommerce sellers, remote freelancers, or everyday users share unedited camera captures, these four tag clusters routinely expose unintended details:</p>
@@ -596,7 +596,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
 
       <h2>3. Does Social Media Automatically Protect You? (The "Send as Document" Trap)</h2>
       <p>Many people assume modern apps erase EXIF automatically everywhere. While major public timelines like Instagram and X strip location headers during server-side transcoding, real leaks happen constantly through adjacent sharing channels: attaching original photos via email, uploading product galleries onto independent WordPress/Shopify templates that serve original uploaded files untouched, sharing zipped event archives, or tapping <em>"Send as File / Uncompressed Document"</em> inside WhatsApp, Telegram, or Slack.</p>
-      <p>Auditing files yourself inside <a href="/tool/remove-image-metadata">EXIF Metadata Viewer &amp; Remover</a> guarantees certainty regardless of where a file travels afterward. (Read more real-world scenarios in our <a href="/blog/how-to-remove-gps-camera-metadata-from-photos-exif-privacy-guide">GPS &amp; EXIF stripping playbook</a>.)</p>
+      <p>Auditing files yourself inside <a href="/remove-image-metadata">EXIF Metadata Viewer &amp; Remover</a> guarantees certainty regardless of where a file travels afterward. (Read more real-world scenarios in our <a href="/blog/how-to-remove-gps-camera-metadata-from-photos-exif-privacy-guide">GPS &amp; EXIF stripping playbook</a>.)</p>
 
       <h2>4. The Portrait Rotation Bug When Stripping EXIF Headers</h2>
       <p>Smartphones rarely rotate physical CMOS pixel rows when you tilt your camera upright—instead they save landscape rows and write an <code>Orientation: 6 (Rotate 90 CW)</code> flag inside EXIF. Crude metadata strippers erase the entire APP1 block blindly without baking orientation into pixels first, causing scrubbed vertical portraits to suddenly display sideways across Windows Explorer, Slack, and older browsers.</p>
@@ -620,12 +620,12 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
       </ul>
 
       <h2>7. Combining Metadata Scrubbing With Visual Pixel Redaction</h2>
-      <p>Wiping invisible binary headers protects against forensic coordinates lookup, yet visible background clues inside photographs—car license plates, package shipping labels, street numbers, laptop screens, or bystanders—also reveal identity. Build a quick two-step privacy checklist before publishing online: wipe hidden headers in <a href="/tool/remove-image-metadata">EXIF Metadata Remover</a> (or <a href="/tool/image-exif-stripper">EXIF Stripper</a>), mask sensitive regions with <a href="/tool/image-blur-redact">Privacy Blur &amp; Face Redactor</a>, or process multi-image ecommerce catalogs in bulk inside <a href="/tool/optimization-studio">Image Optimization Studio</a>.</p>
+      <p>Wiping invisible binary headers protects against forensic coordinates lookup, yet visible background clues inside photographs—car license plates, package shipping labels, street numbers, laptop screens, or bystanders—also reveal identity. Build a quick two-step privacy checklist before publishing online: wipe hidden headers in <a href="/remove-image-metadata">EXIF Metadata Remover</a> (or <a href="/tool/image-exif-stripper">EXIF Stripper</a>), mask sensitive regions with <a href="/tool/image-blur-redact">Privacy Blur &amp; Face Redactor</a>, or process multi-image ecommerce catalogs in bulk inside <a href="/optimization-studio">Image Optimization Studio</a>.</p>
     `,
     internalLinks: [
       {
         anchor: 'EXIF Metadata Viewer & Remover',
-        url: '/tool/remove-image-metadata',
+        url: '/remove-image-metadata',
         description: 'Inspect camera EXIF/GPS metadata locally and wipe headers cleanly.'
       },
       {
@@ -635,7 +635,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
       },
       {
         anchor: 'Image Optimization Studio',
-        url: '/tool/optimization-studio',
+        url: '/optimization-studio',
         description: 'Strip EXIF, resize, convert to WebP/AVIF, and export bulk ZIPs.'
       },
       {
@@ -671,7 +671,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
       }
     ],
     ctaText: 'Inspect & Remove EXIF Metadata Now',
-    ctaLink: '/tool/remove-image-metadata'
+    ctaLink: '/remove-image-metadata'
   },
 
   // =========================================================================
@@ -723,7 +723,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     content: `
       <h2>1. Why Auto-Resizing Inside Social Apps Makes Sharp Photos Blurry</h2>
       <p>Every social network enforces strict server-side image transcoding upon upload. When creators upload an unresized 4032 × 3024 pixel camera roll photograph or a multi-megabyte screenshot directly into Instagram, Facebook, TikTok, or LinkedIn, the platform forcibly scales down dimensions on its servers and applies aggressive low-bitrate JPEG compression to slash global CDN delivery bandwidth. Unfortunately, server-side downscaling blurs crisp headline fonts, introduces ringing artifacts around logos, and dulls vibrant gradients.</p>
-      <p>Preparing exact pixel dimensions locally beforehand using fixpdf’s <a href="/tool/resize-image-for-instagram">Social Media Image Resizer</a> hands social feeds exact 1:1 pixel geometry immediately—bypassing crude automatic server resizing while protecting edge crispness and framing control.</p>
+      <p>Preparing exact pixel dimensions locally beforehand using fixpdf’s <a href="/resize-image-for-instagram">Social Media Image Resizer</a> hands social feeds exact 1:1 pixel geometry immediately—bypassing crude automatic server resizing while protecting edge crispness and framing control.</p>
 
       <h2>2. Complete Platform Pixel Reference Chart (Instagram, TikTok, YouTube, LinkedIn, Pinterest)</h2>
       <p>Bookmark these verified aspect ratios and pixel targets before publishing across campaigns:</p>
@@ -780,7 +780,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
       </div>
 
       <h2>3. Cover Crop vs. Contain Padding: Never Stretch Aspect Ratios</h2>
-      <p>The single worst visual mistake in amateur social templates is forcing a wide 16:9 landscape shot or tall 9:16 photo into a 1:1 square by stretching width and height independently—turning faces oval and circular logos elliptical. fixpdf strictly preserves natural aspect ratio inside <a href="/tool/resize-image-for-instagram">Social Media Image Resizer</a> (and <a href="/tool/image-aspect-ratio-padder">Aspect Ratio Padder</a>) through two proportional geometry modes:</p>
+      <p>The single worst visual mistake in amateur social templates is forcing a wide 16:9 landscape shot or tall 9:16 photo into a 1:1 square by stretching width and height independently—turning faces oval and circular logos elliptical. fixpdf strictly preserves natural aspect ratio inside <a href="/resize-image-for-instagram">Social Media Image Resizer</a> (and <a href="/tool/image-aspect-ratio-padder">Aspect Ratio Padder</a>) through two proportional geometry modes:</p>
       <ul>
         <li><strong>Center Cover Crop:</strong> Scales your photograph proportionally until it fills 100% of the target frame height and width, trimming uniform outer margins cleanly with zero stretching distortion.</li>
         <li><strong>Contain Padding (Zero Subject Loss):</strong> Fits the entire original photo uncropped inside the exact platform rectangle using clean white, deep charcoal, or neutral border bars—essential for horizontal screenshots, architectural photography, and infographic posters where cutting off corners loses vital information.</li>
@@ -790,7 +790,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
       <p>Designing for vertical <code>1080 × 1920</code> Stories and Reels carries one extra trap: native app user interfaces place account avatars at the top 220 pixels and captions, like buttons, and comment fields along the bottom 380 pixels and far-right column. Keeping headline titles, product pricing tags, and callout badges centered inside the middle 65% zone guarantees zero UI occlusion across both iOS and Android screens.</p>
 
       <h2>5. Choosing JPG vs. PNG When Uploading Graphics With Bold Typography</h2>
-      <p>Platform visual crispness depends heavily on format pairing alongside exact pixel dimensions. Natural landscape photography, fashion lookbooks, and portrait shots serialize cleanest as 90% quality JPEG without inflating file size unnecessarily. Conversely, minimalist graphic quote cards containing sharp razor-thin typography over saturated neon or red backgrounds frequently show fuzzy color bleed inside heavily chroma-subsampled JPEGs—exporting crisp graphics as lossless PNG before resizing in <a href="/tool/resize-image-for-instagram">Social Media Image Resizer</a> prevents ugly halo artifacts around bold headlines. (Compare compression math in our <a href="/blog/jpg-to-png-stop-generation-loss-editing-guide">JPG vs PNG engineering guide</a>.)</p>
+      <p>Platform visual crispness depends heavily on format pairing alongside exact pixel dimensions. Natural landscape photography, fashion lookbooks, and portrait shots serialize cleanest as 90% quality JPEG without inflating file size unnecessarily. Conversely, minimalist graphic quote cards containing sharp razor-thin typography over saturated neon or red backgrounds frequently show fuzzy color bleed inside heavily chroma-subsampled JPEGs—exporting crisp graphics as lossless PNG before resizing in <a href="/resize-image-for-instagram">Social Media Image Resizer</a> prevents ugly halo artifacts around bold headlines. (Compare compression math in our <a href="/blog/jpg-to-png-stop-generation-loss-editing-guide">JPG vs PNG engineering guide</a>.)</p>
 
       <h2>6. Optimizing Ecommerce Catalog Photos Across Multiple Marketplaces</h2>
       <p>Social resizers also eliminate repetitive cropping headaches for online sellers publishing across Shopify, Etsy, Amazon, and social ads simultaneously. Photograph a product once against a bright clean surface, isolate transparent cutouts when needed with <a href="/tool/image-transparent-png-maker">Transparent PNG Maker</a>, batch-export clean 1:1 square storefront thumbnails alongside 4:5 Instagram showcase variants and 2:3 Pinterest vertical pins in seconds—keeping product proportions 100% consistent without distorting packaging geometry.</p>
@@ -799,12 +799,12 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
       <p>Even a sharp <code>1080 × 1350</code> Instagram portrait still appears cropped down to a centered <code>1:1</code> or <code>4:5</code> tile inside your main profile grid. Previewing the central square focal core before exporting prevents cropped headlines on profile visits. Equally important, verify that crisp graphic overlays keep high text legibility across both dark-mode mobile apps and sunny outdoor screens by checking hex values cleanly with <a href="/tool/color-palette-generator">Color Palette Generator</a> or dialing slight shadow warmth via <a href="/tool/image-brightness-contrast">Exposure &amp; Contrast Enhancer</a>.</p>
 
       <h2>8. Multi-Channel Creator Workflow Inside Your Browser</h2>
-      <p>Once your base asset is framed cleanly, streamline the rest of your publishing stack locally without juggling five paid cloud subscriptions: stamp crisp brand credits across batch carousels in <a href="/tool/image-watermark-overlay">Batch Image Watermark</a>, guarantee YouTube thumbnails clear the strict 2 MB ceiling via <a href="/tool/compress-image-to-100kb">Exact Target-KB Compressor</a>, adjust custom exact dimensions via <a href="/tool/image-resize">Custom Image Resizer</a>, remove camera location coordinates cleanly via <a href="/tool/remove-image-metadata">EXIF Metadata Remover</a>, or turn product launch stills into looping teaser animations locally with <a href="/tool/gif-maker">GIF Maker from Images</a> and <a href="/tool/gif-compressor">GIF Compressor</a>.</p>
+      <p>Once your base asset is framed cleanly, streamline the rest of your publishing stack locally without juggling five paid cloud subscriptions: stamp crisp brand credits across batch carousels in <a href="/tool/image-watermark-overlay">Batch Image Watermark</a>, guarantee YouTube thumbnails clear the strict 2 MB ceiling via <a href="/compress-image-to-100kb">Exact Target-KB Compressor</a>, adjust custom exact dimensions via <a href="/tool/image-resize">Custom Image Resizer</a>, remove camera location coordinates cleanly via <a href="/remove-image-metadata">EXIF Metadata Remover</a>, or turn product launch stills into looping teaser animations locally with <a href="/tool/gif-maker">GIF Maker from Images</a> and <a href="/tool/gif-compressor">GIF Compressor</a>.</p>
     `,
     internalLinks: [
       {
         anchor: 'Social Media Image Resizer',
-        url: '/tool/resize-image-for-instagram',
+        url: '/resize-image-for-instagram',
         description: 'Export exact Instagram, TikTok, YouTube, LinkedIn & Pinterest presets locally.'
       },
       {
@@ -850,6 +850,6 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
       }
     ],
     ctaText: 'Resize for Social Media Now',
-    ctaLink: '/tool/resize-image-for-instagram'
+    ctaLink: '/resize-image-for-instagram'
   }
 ];

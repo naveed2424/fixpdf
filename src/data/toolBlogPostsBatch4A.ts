@@ -112,7 +112,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
       <p>Exporting clean typography from Markdown is rarely the final step in enterprise, academic, or legal distribution. Once your PDF downloads locally, fixpdf keeps the entire downstream workflow strictly inside your browser without uploading drafts to external clouds:</p>
       <ol>
         <li><strong>Number Pages &amp; Stamps Consistently:</strong> Route exported manuals through <a href="/tool/pdf-page-numberer">PDF Page Numberer &amp; Bates Stamper</a> so multi-section packets carry sequential footer indexes.</li>
-        <li><strong>Merge Cover Letters, Appendices, or Spreadsheets:</strong> Combine your Markdown specification with formatted data sheets from <a href="/tool/csv-to-pdf">CSV to PDF</a> or raw architectural notes from <a href="/tool/txt-to-pdf">TXT to PDF</a> inside <a href="/tool/merge-pdf">Merge PDF</a> or <a href="/tool/pdf-organizer">PDF Organizer</a>.</li>
+        <li><strong>Merge Cover Letters, Appendices, or Spreadsheets:</strong> Combine your Markdown specification with formatted data sheets from <a href="/tool/csv-to-pdf">CSV to PDF</a> or raw architectural notes from <a href="/tool/txt-to-pdf">TXT to PDF</a> inside <a href="/merge-pdf">Merge PDF</a> or <a href="/tool/pdf-organizer">PDF Organizer</a>.</li>
         <li><strong>Strip Software Metadata &amp; Shrink Delivery Weight:</strong> Inspect title/author tags with <a href="/tool/pdf-metadata-editor">PDF Metadata Editor</a>, lock static layouts cleanly via <a href="/tool/pdf-flatten">PDF Flattener</a>, or shrink oversized attachments via <a href="/tool/pdf-compress">PDF Compressor</a> before emailing external partners.</li>
       </ol>
 
@@ -232,7 +232,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
     content: `
       <h2>1. The Bottleneck of Mixed-Format Asset Folders in Production Teams</h2>
       <p>Every e-commerce manager, WordPress publisher, UI designer, and real-estate photographer knows the frustration of receiving a cluttered client deliverables folder. Inside one directory sit 42 oversized 4000-pixel PNG exports from Figma, 18 compressed JPEGs pulled from older campaigns, 12 iPhone HEIC shots straight off a smartphone, and a handful of disguised WebP images downloaded from supplier portals. Uploading files individually across single-file web utilities burns valuable hours and introduces uneven compression quality across product galleries.</p>
-      <p>fixpdf’s <a href="/tool/bulk-image-converter">Bulk Image Converter</a> resolves this repetitive grind by turning your browser tab into a multi-file local transcoding queue. Drop an entire folder of heterogeneous photos at once, lock a consistent output codec and quality baseline—such as modern WebP, baseline JPG, crisp lossless PNG, or next-gen AVIF—and package every transcoded file cleanly inside a single downloadable ZIP archive.</p>
+      <p>fixpdf’s <a href="/bulk-image-converter">Bulk Image Converter</a> resolves this repetitive grind by turning your browser tab into a multi-file local transcoding queue. Drop an entire folder of heterogeneous photos at once, lock a consistent output codec and quality baseline—such as modern WebP, baseline JPG, crisp lossless PNG, or next-gen AVIF—and package every transcoded file cleanly inside a single downloadable ZIP archive.</p>
 
       <h2>2. Comparing Output Formats for Batch Standardizing</h2>
       <p>Before running a 100-image batch conversion, choose the destination format deliberately so you never trigger avoidable generation loss or broken transparency masks:</p>
@@ -272,42 +272,42 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
 
       <h2>3. Why Client-Side Batch Transcoding Outperforms Cloud Queues</h2>
       <p>Traditional cloud batch tools charge steep "credits" or impose strict 10-file limits because server CPU time and outbound bandwidth cost money at scale. Even worse, uploading dozens of unreleased seasonal product photos, private wedding portraits, or confidential slide decks to third-party workers exposes raw assets outside your firewall and delays progress while slow upstream uploads crawl across Wi-Fi.</p>
-      <p>With fixpdf, the browser reads every dropped file straight into an isolated local buffer using zero network egress. If you want simultaneous dimension resizing, EXIF metadata removal, and next-gen encoding in a single integrated pass, jump straight to <a href="/tool/optimization-studio">Image Optimization Studio</a> (explained step by step in our <a href="/blog/image-optimization-studio-batch-resize-strip-exif-webp-avif-guide">Batch Studio Guide</a>). Or when your batch starts from mixed iPhone photos or unrecognized files, pre-check unknown files with <a href="/tool/smart-assistant">Smart File Assistant</a> and clean GPS camera tags via <a href="/tool/remove-image-metadata">EXIF Metadata Remover</a>.</p>
+      <p>With fixpdf, the browser reads every dropped file straight into an isolated local buffer using zero network egress. If you want simultaneous dimension resizing, EXIF metadata removal, and next-gen encoding in a single integrated pass, jump straight to <a href="/optimization-studio">Image Optimization Studio</a> (explained step by step in our <a href="/blog/image-optimization-studio-batch-resize-strip-exif-webp-avif-guide">Batch Studio Guide</a>). Or when your batch starts from mixed iPhone photos or unrecognized files, pre-check unknown files with <a href="/smart-assistant">Smart File Assistant</a> and clean GPS camera tags via <a href="/remove-image-metadata">EXIF Metadata Remover</a>.</p>
 
       <h2>4. Production Checklist for Clean Batch Packaging</h2>
       <ul>
         <li><strong>Normalize Filenames Before Compression:</strong> Search crawlers reward descriptive, lowercase kebab-case filenames like <code>ergonomic-chair-emerald-front.webp</code> rather than raw camera counters like <code>IMG_8492.jpg</code>.</li>
         <li><strong>Watch Transparency Flattening on PNG-to-JPG Runs:</strong> Remember that JPEG cannot hold an alpha channel. Transparent PNG badges flattened to JPEG automatically composite onto solid white unless preserved as WebP or PNG.</li>
-        <li><strong>Combine Dimension Caps for Massive Megapixel Photos:</strong> A 24-megapixel camera JPEG converted straight to WebP still contains millions of unnecessary pixels on a 900px blog layout. Run oversized galleries through <a href="/tool/image-resize">Image Resizer</a> or <a href="/tool/compress-image-to-100kb">Exact KB Compressor</a> (<a href="/blog/compress-image-to-exact-100kb-200kb-500kb-guide">read exact target guide</a>) for strict portal limits.</li>
+        <li><strong>Combine Dimension Caps for Massive Megapixel Photos:</strong> A 24-megapixel camera JPEG converted straight to WebP still contains millions of unnecessary pixels on a 900px blog layout. Run oversized galleries through <a href="/tool/image-resize">Image Resizer</a> or <a href="/compress-image-to-100kb">Exact KB Compressor</a> (<a href="/blog/compress-image-to-exact-100kb-200kb-500kb-guide">read exact target guide</a>) for strict portal limits.</li>
         <li><strong>Brand &amp; Protect Client Proofs Fast:</strong> Before sending preview batches in a ZIP, stamp visual ownership using <a href="/tool/image-watermark-overlay">Batch Image Watermark</a> or bundle finished catalog sheets cleanly with <a href="/tool/image-to-pdf">Images to PDF</a>.</li>
       </ul>
 
       <h2>5. Real-World Batch Workflow Scenarios &amp; E-E-A-T Standards</h2>
       <p>Across real client projects, batch conversion rarely operates in isolation. Consider how three common industries structure their zero-upload browser pipeline:</p>
       <ul>
-        <li><strong>Shopify &amp; WooCommerce Store Launches:</strong> Brand suppliers deliver mismatched PNGs and 12MB camera JPEGs shot on phones. Running the entire seasonal drop through <a href="/tool/bulk-image-converter">Bulk Image Converter</a> toward WebP at quality 84 trims a 140 MB product folder under 18 MB before theme upload—cutting collection-page Largest Contentful Paint noticeably on 4G mobile networks.</li>
-        <li><strong>Podcast, Newsletter &amp; Media Editorial Teams:</strong> Guest headshots arrive simultaneously in iPhone <code>.heic</code>, screenshot <code>.png</code>, and <code>.avif</code> downloads. Standardizing every headshot into crisp PNG or square JPEG first, then scrubbing camera locations cleanly via <a href="/tool/remove-image-metadata">EXIF Metadata Remover</a>, protects contributor home locations while keeping layout templates uniform.</li>
-        <li><strong>Client Proof Delivery &amp; Archival Packaging:</strong> Photographers converting raw approved galleries into baseline JPEGs can stamp subtle corner brand marks first in <a href="/tool/image-watermark-overlay">Image Watermark Overlay</a> or check real file headers beforehand inside <a href="/tool/smart-assistant">Smart File Assistant</a> whenever downloaded assets refuse to open.</li>
+        <li><strong>Shopify &amp; WooCommerce Store Launches:</strong> Brand suppliers deliver mismatched PNGs and 12MB camera JPEGs shot on phones. Running the entire seasonal drop through <a href="/bulk-image-converter">Bulk Image Converter</a> toward WebP at quality 84 trims a 140 MB product folder under 18 MB before theme upload—cutting collection-page Largest Contentful Paint noticeably on 4G mobile networks.</li>
+        <li><strong>Podcast, Newsletter &amp; Media Editorial Teams:</strong> Guest headshots arrive simultaneously in iPhone <code>.heic</code>, screenshot <code>.png</code>, and <code>.avif</code> downloads. Standardizing every headshot into crisp PNG or square JPEG first, then scrubbing camera locations cleanly via <a href="/remove-image-metadata">EXIF Metadata Remover</a>, protects contributor home locations while keeping layout templates uniform.</li>
+        <li><strong>Client Proof Delivery &amp; Archival Packaging:</strong> Photographers converting raw approved galleries into baseline JPEGs can stamp subtle corner brand marks first in <a href="/tool/image-watermark-overlay">Image Watermark Overlay</a> or check real file headers beforehand inside <a href="/smart-assistant">Smart File Assistant</a> whenever downloaded assets refuse to open.</li>
       </ul>
-      <p>Need strict file-size budgets (such as 100 KB marketplace limits) alongside batch formatting? Combine outputs cleanly with <a href="/tool/compress-image-to-100kb">Exact KB Compressor</a> or check live page savings inside <a href="/tool/website-image-audit">Website Image Audit</a>.</p>
+      <p>Need strict file-size budgets (such as 100 KB marketplace limits) alongside batch formatting? Combine outputs cleanly with <a href="/compress-image-to-100kb">Exact KB Compressor</a> or check live page savings inside <a href="/website-image-audit">Website Image Audit</a>.</p>
 
       <h2>6. Bookmark &amp; Reference This Batch Workflow</h2>
-      <p>Web agencies, SEO specialists, and Shopify developers can embed clean backlinks directly to <a href="/tool/bulk-image-converter">fixpdf Bulk Image Converter</a> inside onboarding SOPs using the copyable citation blocks below. Explore <a href="/portfolio">Naveed Afzal’s Portfolio</a> and our <a href="/privacy-center">Zero-Upload Privacy Policy</a> to verify our strict browser-local guarantees across every batch export.</p>
+      <p>Web agencies, SEO specialists, and Shopify developers can embed clean backlinks directly to <a href="/bulk-image-converter">fixpdf Bulk Image Converter</a> inside onboarding SOPs using the copyable citation blocks below. Explore <a href="/portfolio">Naveed Afzal’s Portfolio</a> and our <a href="/privacy-center">Zero-Upload Privacy Policy</a> to verify our strict browser-local guarantees across every batch export.</p>
     `,
     internalLinks: [
       {
         anchor: 'Launch Bulk Image Converter (Batch ZIP)',
-        url: '/tool/bulk-image-converter',
+        url: '/bulk-image-converter',
         description: 'Convert entire batches of JPG, PNG, WebP, or BMP files locally and download one ZIP.'
       },
       {
         anchor: 'Open Image Optimization Studio',
-        url: '/tool/optimization-studio',
+        url: '/optimization-studio',
         description: 'Combine resizing, EXIF stripping, and WebP/AVIF encoding in one workflow.'
       },
       {
         anchor: 'Audit EXIF Privacy Tags Before Publishing',
-        url: '/tool/remove-image-metadata',
+        url: '/remove-image-metadata',
         description: 'Strip GPS coordinates and device telemetry locally before sharing photo batches.'
       }
     ],
@@ -347,7 +347,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
       }
     ],
     ctaText: 'Batch Convert Your Entire Image Folder to WebP, PNG, or JPG Free',
-    ctaLink: '/tool/bulk-image-converter'
+    ctaLink: '/bulk-image-converter'
   },
 
   // =========================================================================
@@ -440,14 +440,14 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
       <h2>3. Practical Dimension Benchmarks for Web, Social &amp; Marketplaces</h2>
       <p>Modern responsive <code>srcset</code> delivery and social algorithms inspect pixel dimensions strictly before choosing compression tiers:</p>
       <ul>
-        <li><strong>Full-Width Website &amp; Blog Heroes (1600px–1920px wide):</strong> Sizing desktop hero images cleanly at 1600px wide (instead of raw 5000px exports) trims file payloads by 65% to 85% while keeping Retina <code>2x</code> displays crisp. Match social preset canvases instantly via <a href="/tool/resize-image-for-instagram">Social Media Resizer</a> (<a href="/blog/social-media-image-resizer-instagram-youtube-linkedin-sizes-guide">see exact platform dimensions</a>).</li>
+        <li><strong>Full-Width Website &amp; Blog Heroes (1600px–1920px wide):</strong> Sizing desktop hero images cleanly at 1600px wide (instead of raw 5000px exports) trims file payloads by 65% to 85% while keeping Retina <code>2x</code> displays crisp. Match social preset canvases instantly via <a href="/resize-image-for-instagram">Social Media Resizer</a> (<a href="/blog/social-media-image-resizer-instagram-youtube-linkedin-sizes-guide">see exact platform dimensions</a>).</li>
         <li><strong>Shopify, Etsy &amp; Amazon Product Cards (1500×1500px or 2048×2048px):</strong> Marketplaces require sufficient width to activate pinch-and-hover zoom viewers without pixelation. Start from high-res originals, resize cleanly to 2048px, and calibrate print tags later with <a href="/tool/image-dpi-density-changer">Print DPI Changer</a> if packaging flyers are also required.</li>
-        <li><strong>UI Avatars, Thumbnails &amp; Cards (400px–800px wide):</strong> Avoid forcing browser layout engines to squash giant assets via CSS alone; ship pre-scaled assets and check actual container byte efficiency using <a href="/tool/website-image-audit">Website Image Audit</a>.</li>
+        <li><strong>UI Avatars, Thumbnails &amp; Cards (400px–800px wide):</strong> Avoid forcing browser layout engines to squash giant assets via CSS alone; ship pre-scaled assets and check actual container byte efficiency using <a href="/website-image-audit">Website Image Audit</a>.</li>
       </ul>
 
       <h2>4. Avoiding Soft Blurriness &amp; Cumulative Layout Shift (CLS)</h2>
       <p>Two common developer mistakes silently spoil resized images. First, repeated multi-pass resizing (shrinking an image to 1600px, saving JPEG, later resizing to 1200px, and saving again) stacks chroma subsampling noise onto resampling softness. Always resize directly from your unedited high-resolution master PNG or original JPEG once, then apply targeted subtle edge clarity via <a href="/tool/image-sharpen-unsharp">Image Sharpen &amp; Unsharp Mask</a> if downscaling architectural lines or small UI typography.</p>
-      <p>Second, always declare exact integer <code>width</code> and <code>height</code> attributes on HTML <code>&lt;img&gt;</code> tags matching your resized output dimensions. That single habit reserves layout geometry prior to download and holds Google Core Web Vitals Cumulative Layout Shift (CLS) cleanly at zero. Follow up resizing by converting outputs in batch via <a href="/tool/bulk-image-converter">Bulk Image Converter</a> or compressing under strict portal file caps inside <a href="/tool/compress-image-to-100kb">Compress Image to 100KB</a>.</p>
+      <p>Second, always declare exact integer <code>width</code> and <code>height</code> attributes on HTML <code>&lt;img&gt;</code> tags matching your resized output dimensions. That single habit reserves layout geometry prior to download and holds Google Core Web Vitals Cumulative Layout Shift (CLS) cleanly at zero. Follow up resizing by converting outputs in batch via <a href="/bulk-image-converter">Bulk Image Converter</a> or compressing under strict portal file caps inside <a href="/compress-image-to-100kb">Compress Image to 100KB</a>.</p>
 
       <h2>5. Resampling Math, Retina Density &amp; Troubleshooting Edge Cases</h2>
       <p>When scaling graphic assets precisely for modern high-DPI phones and crisp storefront cards, three subtle visual principles prevent disappointment after deployment:</p>
@@ -456,7 +456,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
         <li><strong>Odd Pixel Dimensions &amp; 4:2:0 Chroma Alignment:</strong> Video encoders and certain legacy JPEG subsamplers pair pixels cleanly in <code>2×2</code> blocks. Choosing even integer target dimensions (e.g., <code>1280×720</code> or <code>1200×800</code> rather than <code>1201×799</code>) minimizes single-pixel edge ringing around sharp geometric boundaries.</li>
         <li><strong>Preserving Vector Logos Separate From Raster Photos:</strong> Never resize tiny company wordmarks down to 120px raster PNGs if clean SVG artwork exists—or convert clean transparent PNG logos into scalable geometry via <a href="/tool/png-to-svg">PNG to SVG</a> and refine with <a href="/tool/svg-optimizer">SVG Optimizer</a> so headers stay razor sharp at every zoom level.</li>
       </ul>
-      <p>After verifying pixel dimensions cleanly, remember to remove stray camera GPS telemetry via <a href="/tool/remove-image-metadata">EXIF Metadata Remover</a> (<a href="/blog/remove-exif-gps-camera-metadata-photos-privacy-audit-guide">privacy audit guide</a>) or bundle resized visual appendices straight into <a href="/tool/image-to-pdf">Images to PDF</a> for clean stakeholder reviews.</p>
+      <p>After verifying pixel dimensions cleanly, remember to remove stray camera GPS telemetry via <a href="/remove-image-metadata">EXIF Metadata Remover</a> (<a href="/blog/remove-exif-gps-camera-metadata-photos-privacy-audit-guide">privacy audit guide</a>) or bundle resized visual appendices straight into <a href="/tool/image-to-pdf">Images to PDF</a> for clean stakeholder reviews.</p>
 
       <h2>6. Direct Tool Reference &amp; Editorial Attribution</h2>
       <p>Bookmark or link cleanly to <a href="/tool/image-resize">fixpdf Exact Pixel Image Resizer</a> in agency QA checklists and client handbooks using the HTML and Markdown snippets below. All transformations execute strictly inside local browser memory with zero telemetry as documented in our <a href="/privacy-center">Privacy Center</a>.</p>
@@ -474,7 +474,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
       },
       {
         anchor: 'Check Social Platform Canvas Presets',
-        url: '/tool/resize-image-for-instagram',
+        url: '/resize-image-for-instagram',
         description: 'Export Instagram, YouTube, LinkedIn, and X dimensions in one step.'
       }
     ],
@@ -733,7 +733,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
     ],
     content: `
       <h2>1. Why Merged Document Packets Always Break Without Unified Pagination</h2>
-      <p>Anyone compiling a quarterly board binder, academic thesis appendix, construction bid package, or litigation exhibit bundle eventually runs into fragmented pagination. Page 1 through 14 came from an exported financial model, Pages 15 through 22 came from scanned vendor invoices, and Pages 23 through 40 came from an engineering specification. Once combined inside <a href="/tool/merge-pdf">Merge PDF</a>, the packet carries conflicting original page numbers—or none at all—making it nearly impossible for reviewers on a call to jump cleanly to the right sheet.</p>
+      <p>Anyone compiling a quarterly board binder, academic thesis appendix, construction bid package, or litigation exhibit bundle eventually runs into fragmented pagination. Page 1 through 14 came from an exported financial model, Pages 15 through 22 came from scanned vendor invoices, and Pages 23 through 40 came from an engineering specification. Once combined inside <a href="/merge-pdf">Merge PDF</a>, the packet carries conflicting original page numbers—or none at all—making it nearly impossible for reviewers on a call to jump cleanly to the right sheet.</p>
       <p>Desktop suites like Adobe Acrobat Pro lock custom Bates indexing and batch header/footer numbering behind expensive annual per-seat licenses, while public web tools expect legal assistants or corporate controllers to upload privileged contracts onto remote servers. fixpdf’s <a href="/tool/pdf-page-numberer">PDF Page Numberer &amp; Bates Stamper</a> solves both problems instantaneously right inside your browser sandbox with zero file uploads.</p>
 
       <h2>2. Standard Pagination vs. Zero-Padded Bates Stamping</h2>
@@ -784,7 +784,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
       <p>Law firms, accountants, and procurement departments can execute an entire zero-upload production sequence using fixpdf utilities without installing desktop software:</p>
       <ol>
         <li>Convert scattered receipts or Markdown memos via <a href="/tool/image-to-pdf">Images to PDF</a> or <a href="/tool/markdown-to-pdf">Markdown to PDF</a>.</li>
-        <li>Assemble and rotate upside-down scans cleanly inside <a href="/tool/pdf-organizer">PDF Organizer</a> or <a href="/tool/merge-pdf">Merge PDF</a>.</li>
+        <li>Assemble and rotate upside-down scans cleanly inside <a href="/tool/pdf-organizer">PDF Organizer</a> or <a href="/merge-pdf">Merge PDF</a>.</li>
         <li>Stamp sequential page footers or zero-padded Bates identifiers using <a href="/tool/pdf-page-numberer">PDF Page Numberer</a>.</li>
         <li>Purge internal software author metadata via <a href="/tool/pdf-metadata-editor">PDF Metadata Editor</a> and compress final exhibit bundles cleanly via <a href="/tool/pdf-compress">PDF Compressor</a> before court upload.</li>
       </ol>
@@ -811,7 +811,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
       },
       {
         anchor: 'Merge & Reorder PDF Packets First',
-        url: '/tool/merge-pdf',
+        url: '/merge-pdf',
         description: 'Combine contracts, receipts, and reports locally before stamping pages.'
       },
       {
