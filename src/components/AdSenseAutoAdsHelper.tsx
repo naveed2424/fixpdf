@@ -259,38 +259,70 @@ export const AdSenseAutoAdsHelper: React.FC<AdSenseAutoAdsHelperProps> = ({
     // Secondary check catches lazy Suspense chunks resolving right after initial paint
     const lazyResolveTimer = window.setTimeout(enforcePolicy, 700);
     let mutationDebounceTimer: number | null = null;
+    let isTouchScrolling = false;
+    let scrollEndTimer: number | null = null;
+    const isTouchOrMobile =
+      window.innerWidth < 768 || Boolean(window.matchMedia?.('(pointer: coarse)').matches);
+    const debounceMs = isTouchOrMobile ? 350 : 220;
+    const adSelector =
+      '.google-auto-placed, ins.adsbygoogle, iframe[id^="aswift_"], iframe[id^="google_ads_iframe"]';
+
+    const scheduleEligibilityCheck = () => {
+      if (mutationDebounceTimer !== null) {
+        window.clearTimeout(mutationDebounceTimer);
+      }
+      mutationDebounceTimer = window.setTimeout(() => {
+        if (isTouchScrolling) {
+          scheduleEligibilityCheck();
+          return;
+        }
+        const state = evaluateEligibility();
+        document.documentElement.setAttribute(
+          'data-adsense-screen',
+          state.isEligiblePage ? 'eligible' : 'excluded'
+        );
+        if (!state.isEligiblePage) {
+          wasEligible = false;
+          setPauseAdRequests(true);
+          suppressAutoAdsDom(false);
+          return;
+        }
+        if (!wasEligible) {
+          enforcePolicy();
+        }
+      }, debounceMs);
+    };
+
+    const handleScrollActivity = () => {
+      isTouchScrolling = true;
+      if (scrollEndTimer !== null) {
+        window.clearTimeout(scrollEndTimer);
+      }
+      scrollEndTimer = window.setTimeout(() => {
+        isTouchScrolling = false;
+      }, 220);
+    };
+    window.addEventListener('scroll', handleScrollActivity, { passive: true });
+    window.addEventListener('touchmove', handleScrollActivity, { passive: true });
 
     const observer = new MutationObserver((mutations) => {
-      const state = evaluateEligibility();
-      document.documentElement.setAttribute(
-        'data-adsense-screen',
-        state.isEligiblePage ? 'eligible' : 'excluded'
-      );
-      if (!state.isEligiblePage) {
-        wasEligible = false;
-        setPauseAdRequests(true);
-        suppressAutoAdsDom(false);
-        return;
-      }
-      if (!wasEligible) {
-        if (mutationDebounceTimer !== null) {
-          window.clearTimeout(mutationDebounceTimer);
+      let hasAdMutation = false;
+      for (let i = 0; i < mutations.length && !hasAdMutation; i++) {
+        const added = mutations[i].addedNodes;
+        for (let j = 0; j < added.length; j++) {
+          const node = added[j];
+          if (node.nodeType !== 1) continue;
+          const el = node as Element;
+          if (el.matches(adSelector) || (el.firstElementChild && el.querySelector(adSelector))) {
+            hasAdMutation = true;
+            break;
+          }
         }
-        mutationDebounceTimer = window.setTimeout(enforcePolicy, 120);
-        return;
       }
-      const hasAdMutation = mutations.some((m) =>
-        Array.from(m.addedNodes).some((node) => {
-          if (!(node instanceof Element)) return false;
-          return (
-            node.matches('.google-auto-placed, ins.adsbygoogle, iframe[id^="aswift_"], iframe[id^="google_ads_iframe"]') ||
-            Boolean(node.querySelector('.google-auto-placed, ins.adsbygoogle, iframe[id^="aswift_"], iframe[id^="google_ads_iframe"]'))
-          );
-        })
-      );
       if (hasAdMutation) {
-        suppressAutoAdsDom(true);
+        suppressAutoAdsDom(!wasEligible ? false : true);
       }
+      scheduleEligibilityCheck();
     });
 
     observer.observe(document.body, { childList: true, subtree: true });
@@ -301,6 +333,11 @@ export const AdSenseAutoAdsHelper: React.FC<AdSenseAutoAdsHelperProps> = ({
       if (mutationDebounceTimer !== null) {
         window.clearTimeout(mutationDebounceTimer);
       }
+      if (scrollEndTimer !== null) {
+        window.clearTimeout(scrollEndTimer);
+      }
+      window.removeEventListener('scroll', handleScrollActivity);
+      window.removeEventListener('touchmove', handleScrollActivity);
       observer.disconnect();
     };
   }, [evaluateEligibility, isDev, publisherId, routeKey]);
@@ -494,10 +531,13 @@ export const AdSenseAutoAdsHelper: React.FC<AdSenseAutoAdsHelperProps> = ({
     const initialTimer = window.setTimeout(runPolicyAudit, 250);
     const intervalId = window.setInterval(runPolicyAudit, scanIntervalMs);
 
+    let viewportTimer: number | null = null;
     const handleViewportChange = () => {
-      if (isDev && (showVisualMarkers || isDrawerOpen)) {
-        runPolicyAudit();
+      if (!isDev || (!showVisualMarkers && !isDrawerOpen)) return;
+      if (viewportTimer !== null) {
+        window.clearTimeout(viewportTimer);
       }
+      viewportTimer = window.setTimeout(runPolicyAudit, 150);
     };
     window.addEventListener('scroll', handleViewportChange, { passive: true });
     window.addEventListener('resize', handleViewportChange, { passive: true });
@@ -505,6 +545,9 @@ export const AdSenseAutoAdsHelper: React.FC<AdSenseAutoAdsHelperProps> = ({
     return () => {
       window.clearTimeout(initialTimer);
       window.clearInterval(intervalId);
+      if (viewportTimer !== null) {
+        window.clearTimeout(viewportTimer);
+      }
       window.removeEventListener('scroll', handleViewportChange);
       window.removeEventListener('resize', handleViewportChange);
     };

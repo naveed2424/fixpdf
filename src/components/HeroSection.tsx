@@ -151,7 +151,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         );
       })()}
       <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mb-7">
-        Maintained by <strong className="text-slate-700 dark:text-slate-200">Naveed Afzal</strong> · Updated <time dateTime="2026-12-17">2026-12-17</time> · Chrome, Safari, Firefox &amp; Edge
+        Maintained by <strong className="text-slate-700 dark:text-slate-200">Naveed Afzal</strong> · Updated <time dateTime="2026-12-18">2026-12-18</time> · Chrome, Safari, Firefox &amp; Edge
       </p>
 
       {/* Primary Dropzone */}

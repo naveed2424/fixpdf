@@ -69,7 +69,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
       document.head.appendChild(blogScriptEl);
     }
 
-    const lastUpdated = post.publishedDate > '2026-12-17' ? post.publishedDate : '2026-12-17';
+    const lastUpdated = post.publishedDate > '2026-12-18' ? post.publishedDate : '2026-12-18';
 
     const articleSchema = {
       '@context': 'https://schema.org',
@@ -243,7 +243,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
         </span>
         <span>·</span>
         <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-          Updated: <time dateTime={post.publishedDate > '2026-12-17' ? post.publishedDate : '2026-12-17'}>{post.publishedDate > '2026-12-17' ? post.publishedDate : '2026-12-17'}</time>
+          Updated: <time dateTime={post.publishedDate > '2026-12-18' ? post.publishedDate : '2026-12-18'}>{post.publishedDate > '2026-12-18' ? post.publishedDate : '2026-12-18'}</time>
         </span>
         <span>·</span>
         <span className="flex items-center gap-1">
@@ -278,7 +278,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
             </button>
             <span aria-hidden="true" className="text-slate-400">·</span>
             <span className="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
-              Verified &amp; Updated 2026-12-17
+              Verified &amp; Updated 2026-12-18
             </span>
           </div>
           <div className="text-blue-600 dark:text-sky-400 font-mono text-[11px] mb-1">{post.author.role}</div>
@@ -292,6 +292,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
           src={post.heroImage.url}
           alt={post.heroImage.alt}
           referrerPolicy="no-referrer"
+          decoding="async"
           className="w-full h-72 sm:h-96 object-cover"
         />
         <figcaption className="p-3 text-xs font-mono text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800">
@@ -358,7 +359,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
                 key={idx}
                 className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden"
               >
-                <img src={img.url} alt={img.alt} referrerPolicy="no-referrer" className="w-full h-44 object-cover" />
+                <img src={img.url} alt={img.alt} referrerPolicy="no-referrer" loading="lazy" decoding="async" className="w-full h-44 object-cover" />
                 <div className="p-3 text-xs space-y-1">
                   <div className="font-mono text-[11px] text-blue-600 dark:text-sky-400 font-bold">
                     <span className={hasBlogDict ? 'notranslate' : ''} translate={hasBlogDict ? 'no' : 'yes'}>{tb('figureLabel')}</span> {idx + 2} · {img.placement}

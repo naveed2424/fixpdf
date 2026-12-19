@@ -551,11 +551,19 @@ function ensureDomObserver() {
   domObserver = new MutationObserver((mutations) => {
     if (isMutatingDomForTranslation || currentTargetLang === 'en') return;
 
-    const hasRelevantAddition = mutations.some(
-      (m) => m.type === 'childList' && m.addedNodes.length > 0
-    );
+    let hasRelevantAddition = false;
+    for (let i = 0; i < mutations.length; i++) {
+      const m = mutations[i];
+      if (m.type === 'childList' && m.addedNodes.length > 0) {
+        hasRelevantAddition = true;
+        break;
+      }
+    }
     if (hasRelevantAddition) {
-      rescanDomTranslation(currentTargetLang, 140);
+      const isTouch =
+        typeof window !== 'undefined' &&
+        (window.innerWidth < 768 || Boolean(window.matchMedia?.('(pointer: coarse)').matches));
+      rescanDomTranslation(currentTargetLang, isTouch ? 280 : 140);
     }
   });
 

@@ -22,6 +22,15 @@
     overflow-x: hidden;
     top: 0px !important;
     position: static !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
   }
 
   ::-webkit-scrollbar {
@@ -58,6 +67,29 @@
 .cv-auto {
   content-visibility: auto;
   contain-intrinsic-size: auto 220px;
+}
+
+.cv-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
+.contain-strict {
+  contain: strict;
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .cv-auto {
+    contain-intrinsic-size: auto 240px;
+  }
+  .backdrop-blur-sm,
+  .backdrop-blur-md,
+  .backdrop-blur-lg,
+  .backdrop-blur-xl,
+  [class*="backdrop-blur-"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
 }
 
 /* Google Translate Clean Suppression of Default Chrome Frame */

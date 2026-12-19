@@ -435,7 +435,7 @@ export const ToolsGrid: React.FC<ToolsGridProps> = ({
               return (
                 <div className="space-y-12">
                   {groupedCategorySections.map((section) => (
-                    <div key={section.id} id={`category-group-${section.id}`} className="space-y-5">
+                    <div key={section.id} id={`category-group-${section.id}`} className="cv-section space-y-5">
                       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
                         <div className="flex items-center gap-3">
                           <h3

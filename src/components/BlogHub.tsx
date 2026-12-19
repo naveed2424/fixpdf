@@ -24,6 +24,7 @@ export const BlogHub: React.FC<BlogHubProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [showFrameworkModal, setShowFrameworkModal] = useState<boolean>(false);
+  const [visibleCount, setVisibleCount] = useState<number>(24);
 
   const openLinkedToolFromCta = (ctaLink?: string) => {
     if (!ctaLink) return;
@@ -56,6 +57,9 @@ export const BlogHub: React.FC<BlogHubProps> = ({
     return matchesCategory && matchesSearch;
   });
 
+  const isFiltering = selectedCategory !== 'all' || searchQuery.trim().length > 0;
+  const visiblePosts = isFiltering ? filteredPosts : filteredPosts.slice(0, visibleCount);
+  const remainingCount = Math.max(0, filteredPosts.length - visiblePosts.length);
   const featuredPost = posts[0];
 
   return (
@@ -211,6 +215,7 @@ export const BlogHub: React.FC<BlogHubProps> = ({
                 src={featuredPost.heroImage.url}
                 alt={featuredPost.heroImage.alt}
                 referrerPolicy="no-referrer"
+                decoding="async"
                 className="w-full h-64 sm:h-72 object-cover group-hover:scale-105 transition-transform duration-500"
               />
             </div>
@@ -220,12 +225,12 @@ export const BlogHub: React.FC<BlogHubProps> = ({
 
       {/* Articles Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredPosts.map((post) => {
+        {visiblePosts.map((post) => {
           const cat = BLOG_CATEGORIES.find((c) => c.key === post.category) || BLOG_CATEGORIES[0];
           return (
             <article
               key={post.id}
-              className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden flex flex-col justify-between hover:border-blue-400 transition-colors group shadow-xs"
+              className="cv-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden flex flex-col justify-between hover:border-blue-400 transition-colors group shadow-xs"
             >
               <div>
                 <div onClick={() => onSelectPost(post.slug)} className="relative h-48 overflow-hidden cursor-pointer">
@@ -233,7 +238,9 @@ export const BlogHub: React.FC<BlogHubProps> = ({
                     src={post.heroImage.url}
                     alt={post.heroImage.alt}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover md:group-hover:scale-105 md:transition-transform md:duration-500"
                   />
                 </div>
 
@@ -291,6 +298,18 @@ export const BlogHub: React.FC<BlogHubProps> = ({
           );
         })}
       </div>
+
+      {!isFiltering && remainingCount > 0 && (
+        <div className="mt-10 text-center">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((prev) => prev + 24)}
+            className="px-6 py-3 rounded-xl border border-emerald-500/40 bg-emerald-950/30 hover:bg-emerald-900/40 text-emerald-300 font-mono text-xs font-semibold cursor-pointer transition-colors"
+          >
+            Load More Guides ({remainingCount} remaining)
+          </button>
+        </div>
+      )}
 
       {filteredPosts.length === 0 && (
         <div className="text-center py-14 space-y-3">

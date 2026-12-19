@@ -190,6 +190,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
                   src="/assets/aistudio/Portrait_professionnel_au_bureau_parisien_2e8850fa.png"
                   alt="Naveed Afzal — Founder, Software Engineer & Technical Writer in Paris studio office"
                   referrerPolicy="no-referrer"
+                  decoding="async"
                   className="w-full h-full object-cover object-top"
                 />
                 <div className="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl bg-slate-950/85 backdrop-blur-sm border border-slate-800/80 text-[11px] font-mono text-slate-200">
@@ -314,6 +315,63 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
               </div>
             </div>
 
+            {/* Sister Projects & Independent Platforms */}
+            <div className="space-y-3">
+              <div>
+                <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                  Our Sister Sites &amp; Platforms
+                </h2>
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+                  Explore our companion web platforms built with the same focus on speed, clarity, and practical utility.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <a
+                  href="https://2qrcode.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:border-emerald-500 transition-colors flex flex-col justify-between space-y-2.5 group"
+                >
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                        2qrcode.com
+                      </span>
+                      <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-500 shrink-0" />
+                    </div>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                      Dedicated QR code creation platform for fast, scannable QR codes built for links, business cards, menus, and print campaigns.
+                    </p>
+                  </div>
+                  <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 underline underline-offset-2">
+                    https://2qrcode.com/
+                  </span>
+                </a>
+
+                <a
+                  href="https://naviseo.org/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:border-sky-500 transition-colors flex flex-col justify-between space-y-2.5 group"
+                >
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-sky-400 transition-colors">
+                        naviseo.org
+                      </span>
+                      <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-500 shrink-0" />
+                    </div>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                      Search optimization resources, technical SEO workflows, and practical guidance for site speed, crawlability, and organic growth.
+                    </p>
+                  </div>
+                  <span className="text-xs font-mono text-blue-600 dark:text-sky-400 underline underline-offset-2">
+                    https://naviseo.org/
+                  </span>
+                </a>
+              </div>
+            </div>
+
             {/* Editorial Standards & Sustainability */}
             <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-2.5">
               <h2 className="text-base font-bold text-slate-900 dark:text-white">
@@ -372,12 +430,30 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
                     <a
                       href="https://fixpdf.org/"
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="text-blue-600 dark:text-sky-400 underline underline-offset-2"
                     >
                       fixpdf.org
                     </a>
-                    ), building client-side WebAssembly, HTML5 Canvas, PDF engineering, and web-standards utilities alongside reproducible technical documentation designed for clarity, zero account friction, and transparent privacy disclosures.
+                    ),{' '}
+                    <a
+                      href="https://2qrcode.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-emerald-600 dark:text-emerald-400 underline underline-offset-2"
+                    >
+                      2qrcode.com
+                    </a>
+                    , and{' '}
+                    <a
+                      href="https://naviseo.org/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-600 dark:text-sky-400 underline underline-offset-2"
+                    >
+                      naviseo.org
+                    </a>
+                    , building client-side WebAssembly, HTML5 Canvas, PDF engineering, and web-standards utilities alongside reproducible technical documentation designed for clarity, zero account friction, and transparent privacy disclosures.
                   </p>
                 </div>
 
@@ -672,7 +748,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
             </div>
             <h2 className="text-base font-bold text-slate-900 dark:text-white">1. General Information &amp; Technical Accuracy</h2>
             <p>
-              All 108 tools, compression benchmarks, format converters, and 183 educational engineering guides published on <strong>fixpdf (https://fixpdf.org/)</strong> are authored and verified in good faith for general productivity, education, and software troubleshooting. Because HTML5 Canvas, AVIF/WebP encoders, and WebAssembly memory limits depend on the visitor&apos;s operating system, browser engine, and hardware RAM, exact output sizes and render speeds may vary slightly between Chrome, Safari, Firefox, and mobile browsers.
+              All 108 tools, compression benchmarks, format converters, and 195 educational engineering guides published on <strong>fixpdf (https://fixpdf.org/)</strong> are authored and verified in good faith for general productivity, education, and software troubleshooting. Because HTML5 Canvas, AVIF/WebP encoders, and WebAssembly memory limits depend on the visitor&apos;s operating system, browser engine, and hardware RAM, exact output sizes and render speeds may vary slightly between Chrome, Safari, Firefox, and mobile browsers.
             </p>
             <h2 className="text-base font-bold text-slate-900 dark:text-white">2. Estimates vs. Measured Conversion Outputs</h2>
             <p>

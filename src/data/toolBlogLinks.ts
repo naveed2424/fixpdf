@@ -1,7 +1,7 @@
 /**
  * Lightweight static mapping from every tool slug (108 tools) to its primary dedicated blog guide
- * and total related guide count so category grids and HTML sitemaps stay ultra-fast on mobile
- * without loading full HTML article bodies into the initial bundle.
+ * and total related guide count across 195 published guides (Updated 2026-12-18)
+ * so category grids and HTML sitemaps stay ultra-fast on mobile without loading full article bodies.
  */
 
 export interface ToolLinkedBlogMeta {
@@ -28,31 +28,31 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "avif-vs-webp-vs-png-2026-benchmark",
     "title": "AVIF vs WebP vs PNG in 2026: Definitive Compression Benchmarks, Core Web Vitals Impact & Browser Support",
     "readTime": "14 min read (2,850 words)",
-    "guideCount": 27
+    "guideCount": 29
   },
   "jpg-to-png": {
     "slug": "jpg-to-png-stop-generation-loss-editing-guide",
     "title": "JPG to PNG Conversion Explained: Stopping JPEG Generation Loss During Editing & Scrubbing EXIF Metadata",
     "readTime": "9 min read",
-    "guideCount": 4
+    "guideCount": 5
   },
   "svg-to-png": {
     "slug": "svg-to-png-converter-email-signatures-opengraph-guide",
     "title": "SVG to PNG Conversion Guide: Exporting Anti-Aliased Logos for Email Signatures, OpenGraph Cards & Dark Mode",
     "readTime": "9 min read",
-    "guideCount": 17
+    "guideCount": 18
   },
   "png-to-ico": {
     "slug": "convert-png-to-ico-256x256-online-free-browser-guide",
     "title": "Convert PNG to ICO 256x256 Online Free: Browser-Local Favicon & Windows Icon Guide",
     "readTime": "12 min read",
-    "guideCount": 10
+    "guideCount": 11
   },
   "image-to-pdf": {
     "slug": "combine-camera-photos-of-homework-or-receipts-into-one-clean-pdf",
     "title": "How to Combine Multiple Camera Photos of Homework, Notes or Receipts Into One Clean PDF Free",
     "readTime": "8 min read",
-    "guideCount": 30
+    "guideCount": 32
   },
   "image-compress": {
     "slug": "compresseur-image-intelligent-convertir-mo-en-ko",
@@ -64,25 +64,25 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "image-to-matrix-code-ascii-art-generator-guide",
     "title": "Matrix Code & ASCII Art Generator Guide: Turn Portraits & Logos into Glowing Digital Rain Characters",
     "readTime": "9 min read",
-    "guideCount": 3
+    "guideCount": 4
   },
   "pdf-to-jpg": {
     "slug": "convert-multi-page-pdf-to-jpg-images-for-instagram-slides-free",
     "title": "How to Convert a Multi-Page PDF Into Sharp JPG Images for Instagram & LinkedIn Carousel Slides (Free, Browser-Local)",
     "readTime": "8 min read",
-    "guideCount": 7
+    "guideCount": 8
   },
   "png-to-svg": {
     "slug": "trace-black-and-white-png-sketch-or-signature-to-clean-svg-vector",
     "title": "How to Trace a Black-and-White PNG Logo, Sketch or Handwritten Signature Into a Clean SVG Vector (Free)",
     "readTime": "8 min read",
-    "guideCount": 18
+    "guideCount": 19
   },
   "webp-to-png": {
     "slug": "convert-downloaded-webp-product-photos-to-png-for-powerpoint-offline",
     "title": "How to Convert Downloaded .WebP Images to Transparent PNG for PowerPoint, Word & Older Editors (Offline)",
     "readTime": "7 min read",
-    "guideCount": 8
+    "guideCount": 9
   },
   "jpg-to-webp": {
     "slug": "jpg-to-webp-converter-core-web-vitals-lcp-compression-guide",
@@ -100,13 +100,13 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "crop-headshot-or-id-card-photo-to-exact-aspect-ratio-without-blur",
     "title": "How to Crop a Portrait Headshot or ID Card Photo to Exact Passport & LinkedIn Aspect Ratios (Free, Private)",
     "readTime": "7 min read",
-    "guideCount": 24
+    "guideCount": 26
   },
   "image-grayscale": {
     "slug": "image-grayscale-converter-black-and-white-luminance-guide",
     "title": "Image Grayscale Converter Guide: Create Clean Black & White Photos, Ink-Saving Scans & Monochrome Archives",
     "readTime": "10 min read",
-    "guideCount": 7
+    "guideCount": 10
   },
   "image-rotate": {
     "slug": "image-rotate-online-fix-upside-down-sideways-photos-guide",
@@ -136,7 +136,7 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "combine-resume-and-cover-letter-into-one-pdf-free",
     "title": "How to Combine Resume and Cover Letter Into One PDF Free (No Sign-Up, Under 2 MB)",
     "readTime": "8 min read",
-    "guideCount": 24
+    "guideCount": 25
   },
   "split-pdf": {
     "slug": "split-large-pdf-by-page-range-without-uploading-free",
@@ -166,13 +166,13 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "extract-clean-plain-text-from-bank-statement-or-syllabus-pdf-free",
     "title": "How to Extract Clean Copyable Plain Text From Bank Statements, Syllabi & Reports Offline (Free PDF to TXT)",
     "readTime": "7 min read",
-    "guideCount": 10
+    "guideCount": 11
   },
   "pdf-metadata-editor": {
     "slug": "how-to-remove-your-name-and-software-history-from-pdf-properties-free",
     "title": "How to Remove Your Author Name and Software History From PDF File Properties (Zero Upload)",
     "readTime": "8 min read",
-    "guideCount": 17
+    "guideCount": 18
   },
   "pdf-page-numberer": {
     "slug": "add-bates-stamps-and-page-numbers-to-legal-discovery-pdf-locally",
@@ -190,13 +190,13 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "pdf-grayscale-converter-black-and-white-print-ink-saver-guide",
     "title": "PDF Grayscale Converter Guide: Strip Heavy CMYK Color Layers to Cut Print Toner Costs & File Size",
     "readTime": "10 min read",
-    "guideCount": 11
+    "guideCount": 12
   },
   "pdf-invert-colors": {
     "slug": "pdf-invert-colors-dark-mode-night-study-accessibility-guide",
     "title": "Invert PDF Colors Guide: Create High-Contrast Dark Mode PDFs for Night Study, Accessibility & OLED Reading",
     "readTime": "10 min read",
-    "guideCount": 4
+    "guideCount": 5
   },
   "pdf-page-reorder": {
     "slug": "pdf-page-reorder-reverse-arrange-pages-browser-guide",
@@ -208,7 +208,7 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "how-to-remove-gps-camera-metadata-from-photos-exif-privacy-guide",
     "title": "How to Remove GPS and Camera Metadata from Photos Before Sharing Online: An Investigative Guide to EXIF Privacy",
     "readTime": "14 min read (2,600 words)",
-    "guideCount": 4
+    "guideCount": 5
   },
   "image-aspect-ratio-padder": {
     "slug": "image-aspect-ratio-padder-make-photo-square-without-cropping",
@@ -220,13 +220,13 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "image-color-inverter-negative-effect-dark-mode-assets",
     "title": "Invert Image Colors Online Free: Convert Light Diagrams, Film Negatives & White Logos for Dark Mode",
     "readTime": "10 min read",
-    "guideCount": 3
+    "guideCount": 5
   },
   "image-sepia-vintage": {
     "slug": "sepia-tone-vintage-photo-filter-converter-guide",
     "title": "Sepia Tone & Vintage Film Studio Guide: Give Digital Photos Authentic Warm Antique Print Tones Online",
     "readTime": "8 min read",
-    "guideCount": 3
+    "guideCount": 4
   },
   "image-brightness-contrast": {
     "slug": "image-brightness-contrast-fix-dark-photos-dim-scans-online",
@@ -244,31 +244,31 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "blur-sensitive-text-and-account-numbers-on-screenshots-locally",
     "title": "How to Blur Sensitive Text, Emails & Account Numbers on Screenshots Safely Before Sending",
     "readTime": "8 min read",
-    "guideCount": 8
+    "guideCount": 9
   },
   "image-sharpen-unsharp": {
     "slug": "image-sharpen-unsharp-mask-blurry-photos-text-clarity",
     "title": "Sharpen Slightly Blurry Photos & Text Screenshots Online Free Without AI Hallucination Artifacts",
     "readTime": "11 min read",
-    "guideCount": 8
+    "guideCount": 9
   },
   "image-dpi-density-changer": {
     "slug": "how-to-change-an-image-to-300-dpi-for-amazon-kdp-or-book-printing-free",
     "title": "How to Change Any PNG or JPG Image to 300 DPI for Print & Amazon KDP (Free, In Browser)",
     "readTime": "8 min read",
-    "guideCount": 10
+    "guideCount": 11
   },
   "image-border-polaroid": {
     "slug": "polaroid-photo-frame-and-gallery-border-maker-guide",
     "title": "Custom Border & Polaroid Frame Studio Guide: Add Gallery Passe-Partout Margins & Vintage Frames Without Cropping",
     "readTime": "8 min read",
-    "guideCount": 5
+    "guideCount": 6
   },
   "image-watermark-overlay": {
     "slug": "batch-image-watermark-overlay-brand-logo-text-stamps-browser-guide",
     "title": "Batch Image Watermark Guide: Protect Photography Proofs & Product Galleries With Tiled or Corner Brand Stamps",
     "readTime": "10 min read",
-    "guideCount": 6
+    "guideCount": 7
   },
   "image-flip-mirror": {
     "slug": "image-flip-mirror-horizontal-vertical-selfie-reversal-guide",
@@ -286,7 +286,7 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "remove-white-background-from-png-logo-for-free-in-browser",
     "title": "How to Make a White Background Transparent on a Logo or Signature PNG Without Photoshop",
     "readTime": "8 min read",
-    "guideCount": 16
+    "guideCount": 17
   },
   "smart-assistant": {
     "slug": "smart-file-assistant-magic-bytes-fix-wrong-file-extension-guide",
@@ -298,19 +298,19 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "how-to-find-oversized-images-and-missing-alt-tags-hurting-page-speed",
     "title": "How to Audit Any Webpage for Missing ALT Text and Oversized LCP Hero Images (Free)",
     "readTime": "9 min read",
-    "guideCount": 17
+    "guideCount": 18
   },
   "optimization-studio": {
     "slug": "convert-shopify-and-wordpress-images-to-webp-avif-for-lcp",
     "title": "How to Convert Heavy Website Images to WebP & AVIF to Fix Google PageSpeed LCP Warnings Free",
     "readTime": "9 min read",
-    "guideCount": 17
+    "guideCount": 18
   },
   "compress-image-to-100kb": {
     "slug": "compress-passport-and-visa-photo-under-100kb-without-blur",
     "title": "How to Compress a Passport or Visa Photo Under 100 KB Without Making Your Face Blurry",
     "readTime": "8 min read",
-    "guideCount": 30
+    "guideCount": 32
   },
   "bulk-image-converter": {
     "slug": "bulk-image-converter-convert-hundreds-photos-webp-jpg-png-zip-guide",
@@ -328,19 +328,19 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "remove-hidden-gps-location-from-iphone-android-photos-before-posting",
     "title": "How to Remove Hidden GPS Location & Camera Metadata From iPhone & Android Photos Before Posting",
     "readTime": "8 min read",
-    "guideCount": 30
+    "guideCount": 34
   },
   "heic-to-jpg": {
     "slug": "convert-iphone-heic-photos-to-jpg-for-windows-and-portals-offline",
     "title": "How to Convert iPhone HEIC Photos to JPG for Windows PC & Upload Portals Without Cloud Uploads",
     "readTime": "8 min read",
-    "guideCount": 7
+    "guideCount": 8
   },
   "pdf-compress": {
     "slug": "compress-pdf-for-email-attachment-under-10mb-or-25mb-free",
     "title": "How to Compress a PDF for Email Attachments Under 10 MB or 25 MB Without Cloud Links",
     "readTime": "8 min read",
-    "guideCount": 22
+    "guideCount": 23
   },
   "pdf-organizer": {
     "slug": "how-to-rearrange-rotate-and-delete-pages-in-one-pdf-without-adobe",
@@ -352,13 +352,13 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "extract-text-from-scanned-pdf-invoice-offline-without-adobe-acrobat",
     "title": "How to Extract Editable Text From a Scanned PDF Invoice or Receipt Without Adobe Acrobat",
     "readTime": "9 min read",
-    "guideCount": 17
+    "guideCount": 18
   },
   "favicon-generator": {
     "slug": "how-to-generate-favicon-ico-apple-touch-icon-and-manifest-pack-free",
     "title": "How to Generate a Complete Website Favicon Pack (ICO, Apple Touch Icon & Manifest) Free",
     "readTime": "8 min read",
-    "guideCount": 7
+    "guideCount": 8
   },
   "app-icon-generator": {
     "slug": "generate-all-ios-and-android-app-icon-sizes-from-one-1024px-png-free",
@@ -412,7 +412,7 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "how-to-convert-a-confidential-pdf-to-markdown-for-chatgpt-without-uploading",
     "title": "How to Convert a Confidential PDF to Clean Markdown Locally Before Pasting Into AI Tools",
     "readTime": "9 min read",
-    "guideCount": 15
+    "guideCount": 17
   },
   "pdf-to-json": {
     "slug": "pdf-to-json-structured-parser-extract-text-coordinates-ai-rag-guide",
@@ -430,13 +430,13 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "pdf-to-webp-converter-fast-web-previews-lcp-guide",
     "title": "PDF to WebP Converter Guide: Turn Heavy Multi-Page PDFs Into Lightweight Web Galleries & Carousels",
     "readTime": "11 min read",
-    "guideCount": 3
+    "guideCount": 4
   },
   "pdf-to-word-rtf": {
     "slug": "how-to-convert-a-pdf-to-editable-word-or-rtf-document-without-uploading",
     "title": "How to Convert a Private PDF Into Editable Word (.RTF) Locally Without Cloud Uploads",
     "readTime": "9 min read",
-    "guideCount": 3
+    "guideCount": 4
   },
   "pdf-to-csv": {
     "slug": "convert-pdf-bank-statement-tables-to-csv-for-excel-offline",
@@ -478,7 +478,7 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "webp-to-pdf-converter-combine-multiple-images-locally",
     "title": "WebP to PDF Converter: Combine Multiple WebP Images Into a Single Printable PDF Locally",
     "readTime": "11 min read",
-    "guideCount": 4
+    "guideCount": 5
   },
   "svg-to-pdf": {
     "slug": "svg-to-pdf-converter-print-ready-logos-architecture-guide",
@@ -556,7 +556,7 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "ico-to-png-extractor-unpack-windows-favicons-logos-locally",
     "title": "ICO to PNG Converter: Extract Highest-Resolution Transparent PNG Logos From Windows .ICO & Favicon Files",
     "readTime": "10 min read",
-    "guideCount": 4
+    "guideCount": 5
   },
   "svg-to-webp": {
     "slug": "convert-vector-svg-to-transparent-webp-performance-guide",
@@ -568,7 +568,7 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "convert-svg-vector-to-white-background-jpg-guide",
     "title": "SVG to JPG Converter Guide: Turn Vector Logos into Clean White-Background JPEGs for Any Portal or Printer",
     "readTime": "8 min read",
-    "guideCount": 4
+    "guideCount": 5
   },
   "json-to-csv": {
     "slug": "flatten-nested-api-json-response-into-excel-ready-csv-offline-free",
@@ -586,7 +586,7 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "html-to-markdown-clean-llm-ingestion-documentation-guide",
     "title": "HTML to Markdown Conversion: Sanitizing Web Markup for Clean Documentation & Token-Efficient LLM Contexts",
     "readTime": "8 min read",
-    "guideCount": 4
+    "guideCount": 5
   },
   "png-to-jpg": {
     "slug": "png-to-jpg-converter-shrink-screenshots-flatten-transparency-guide",
@@ -640,7 +640,7 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "slug": "markdown-to-html-converter-gfm-tables-clean-semantic-html5-guide",
     "title": "Markdown to HTML5 Converter Guide: Compile GitHub READMEs, Release Notes & LLM Answers Into Clean Offline Webpages",
     "readTime": "10 min read",
-    "guideCount": 4
+    "guideCount": 5
   },
   "xml-to-json": {
     "slug": "xml-to-json-converter-preserve-attributes-arrays-browser-domparser-guide",
