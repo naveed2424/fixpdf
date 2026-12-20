@@ -69,7 +69,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
       document.head.appendChild(blogScriptEl);
     }
 
-    const lastUpdated = post.publishedDate > '2026-12-18' ? post.publishedDate : '2026-12-18';
+    const lastUpdated = post.publishedDate > '2026-12-20' ? post.publishedDate : '2026-12-20';
 
     const articleSchema = {
       '@context': 'https://schema.org',
@@ -243,7 +243,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
         </span>
         <span>·</span>
         <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-          Updated: <time dateTime={post.publishedDate > '2026-12-18' ? post.publishedDate : '2026-12-18'}>{post.publishedDate > '2026-12-18' ? post.publishedDate : '2026-12-18'}</time>
+          Updated: <time dateTime={post.publishedDate > '2026-12-20' ? post.publishedDate : '2026-12-20'}>{post.publishedDate > '2026-12-20' ? post.publishedDate : '2026-12-20'}</time>
         </span>
         <span>·</span>
         <span className="flex items-center gap-1">
@@ -278,7 +278,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
             </button>
             <span aria-hidden="true" className="text-slate-400">·</span>
             <span className="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
-              Verified &amp; Updated 2026-12-18
+              Verified &amp; Updated 2026-12-20
             </span>
           </div>
           <div className="text-blue-600 dark:text-sky-400 font-mono text-[11px] mb-1">{post.author.role}</div>

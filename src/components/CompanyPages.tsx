@@ -748,7 +748,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
             </div>
             <h2 className="text-base font-bold text-slate-900 dark:text-white">1. General Information &amp; Technical Accuracy</h2>
             <p>
-              All 108 tools, compression benchmarks, format converters, and 195 educational engineering guides published on <strong>fixpdf (https://fixpdf.org/)</strong> are authored and verified in good faith for general productivity, education, and software troubleshooting. Because HTML5 Canvas, AVIF/WebP encoders, and WebAssembly memory limits depend on the visitor&apos;s operating system, browser engine, and hardware RAM, exact output sizes and render speeds may vary slightly between Chrome, Safari, Firefox, and mobile browsers.
+              All 108 tools, compression benchmarks, format converters, and 205 educational engineering guides published on <strong>fixpdf (https://fixpdf.org/)</strong> are authored and verified in good faith for general productivity, education, and software troubleshooting. Because HTML5 Canvas, AVIF/WebP encoders, and WebAssembly memory limits depend on the visitor&apos;s operating system, browser engine, and hardware RAM, exact output sizes and render speeds may vary slightly between Chrome, Safari, Firefox, and mobile browsers.
             </p>
             <h2 className="text-base font-bold text-slate-900 dark:text-white">2. Estimates vs. Measured Conversion Outputs</h2>
             <p>

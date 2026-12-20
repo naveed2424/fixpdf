@@ -42,9 +42,10 @@ export const MatrixBackground: React.FC = () => {
           idleInterval: 1000 / 10, // 10 fps on phones
           scrollInterval: 0, // pause completely while actively scrolling on phones
           maxColumns: 12,
-          fadeFill: 'rgba(5, 8, 7, 0.24)',
-          speedMin: 0.75,
-          speedSpread: 0.9
+          fadeFill: 'rgba(5, 8, 7, 0.2)',
+          speedMin: 0.72,
+          speedSpread: 0.85,
+          sparkleChance: 0.14
         };
       }
       if (isCoarse) {
@@ -56,9 +57,10 @@ export const MatrixBackground: React.FC = () => {
           idleInterval: 1000 / 16, // 16 fps on touch tablets
           scrollInterval: 1000 / 4, // throttle to 4 fps during scroll
           maxColumns: 28,
-          fadeFill: 'rgba(5, 8, 7, 0.2)',
+          fadeFill: 'rgba(5, 8, 7, 0.17)',
           speedMin: 0.75,
-          speedSpread: 1.05
+          speedSpread: 1.05,
+          sparkleChance: 0.16
         };
       }
       return {
@@ -69,9 +71,10 @@ export const MatrixBackground: React.FC = () => {
         idleInterval: 1000 / 32, // 32 fps on desktop
         scrollInterval: 1000 / 12, // throttle to 12 fps during scroll
         maxColumns: 64,
-        fadeFill: 'rgba(5, 8, 7, 0.16)',
+        fadeFill: 'rgba(5, 8, 7, 0.14)',
         speedMin: 0.7,
-        speedSpread: 1.4
+        speedSpread: 1.35,
+        sparkleChance: 0.18
       };
     };
 
@@ -83,12 +86,41 @@ export const MatrixBackground: React.FC = () => {
     const chars = '0101101001ｦｱｳｴｵｶｷｹｺｻｼｽｾｿﾀﾂﾃﾅﾆﾇﾈﾊﾋﾎﾏﾐﾑﾒﾓﾔﾕﾗﾘﾜXYZ0123456789';
     const toolKeywords = ['FIXPDF', 'WEBP', 'AVIF', 'PDF->PNG', 'EXIF_CLR', 'SVG_OPT', 'ZIP_PACK'];
 
+    // Precompute smooth multi-color falling palette (zero per-frame RGB string allocations):
+    // Crisp White -> Sparkling Blue -> Sparkling Yellow -> Rose Fuchsia -> repeat
+    const keyStops: { base: [number, number, number]; sparkle: [number, number, number] }[] = [
+      { base: [248, 250, 252], sparkle: [255, 255, 255] }, // Crisp White
+      { base: [56, 189, 248], sparkle: [224, 247, 255] },  // Sparkling Electric Blue
+      { base: [250, 204, 21], sparkle: [255, 253, 215] },  // Sparkling Gold Yellow
+      { base: [244, 63, 152], sparkle: [255, 224, 242] }   // Rose Fuchsia
+    ];
+
+    const STEPS_PER_STOP = 6;
+    const TOTAL_STEPS = keyStops.length * STEPS_PER_STOP;
+    const lerp = (a: number, b: number, t: number) => Math.round(a + (b - a) * t);
+
+    const baseColors: string[] = [];
+    const sparkleColors: string[] = [];
+    for (let s = 0; s < TOTAL_STEPS; s++) {
+      const stopIdx = Math.floor(s / STEPS_PER_STOP);
+      const nextIdx = (stopIdx + 1) % keyStops.length;
+      const t = (s % STEPS_PER_STOP) / STEPS_PER_STOP;
+      const a = keyStops[stopIdx];
+      const b = keyStops[nextIdx];
+      baseColors.push(
+        `rgb(${lerp(a.base[0], b.base[0], t)}, ${lerp(a.base[1], b.base[1], t)}, ${lerp(a.base[2], b.base[2], t)})`
+      );
+      sparkleColors.push(
+        `rgb(${lerp(a.sparkle[0], b.sparkle[0], t)}, ${lerp(a.sparkle[1], b.sparkle[1], t)}, ${lerp(a.sparkle[2], b.sparkle[2], t)})`
+      );
+    }
+
     interface ColumnState {
       y: number;
       speed: number;
       word: string | null;
       wordIdx: number;
-      isBright: boolean;
+      colorOffset: number;
     }
 
     let columnStates: ColumnState[] = [];
@@ -99,14 +131,13 @@ export const MatrixBackground: React.FC = () => {
 
       const naturalColumns = Math.max(4, Math.ceil(width / config.colStep));
       const columns = Math.min(naturalColumns, config.maxColumns);
-      // Evenly spread columns across the viewport when capped for lower particle count
       colStep = width / columns;
 
       ctx.fillStyle = '#050807';
       ctx.fillRect(0, 0, width, height);
       ctx.font = `${config.fontSize}px "JetBrains Mono", Consolas, monospace`;
 
-      columnStates = Array.from({ length: columns }, () => ({
+      columnStates = Array.from({ length: columns }, (_, i) => ({
         y: Math.random() * -80,
         speed: config.speedMin + Math.random() * config.speedSpread,
         word:
@@ -114,7 +145,7 @@ export const MatrixBackground: React.FC = () => {
             ? toolKeywords[Math.floor(Math.random() * toolKeywords.length)]
             : null,
         wordIdx: 0,
-        isBright: Math.random() < 0.2
+        colorOffset: (i * 3) % TOTAL_STEPS
       }));
     };
 
@@ -122,7 +153,6 @@ export const MatrixBackground: React.FC = () => {
 
     const handleResize = () => {
       if (resizeTimer) clearTimeout(resizeTimer);
-      // Ignore mobile URL-bar height shifts so canvas isn't reset during touch scroll
       const nextConfig = detectTier();
       const expectedWidth = Math.max(1, Math.floor(window.innerWidth * nextConfig.renderScale));
       if (nextConfig.tier === config.tier && Math.abs(expectedWidth - width) < 8) return;
@@ -151,60 +181,13 @@ export const MatrixBackground: React.FC = () => {
     };
     document.addEventListener('visibilitychange', handleVisibility);
 
-    interface MatrixPalette {
-      baseRgb: [number, number, number];
-      brightRgb: [number, number, number];
-      baseStr: string;
-      brightStr: string;
-    }
-
-    // Cycle Matrix rain colors every 2 seconds: White -> Yellow -> Light Blue -> Green -> repeat
-    const colorCycle: MatrixPalette[] = [
-      {
-        baseRgb: [241, 245, 249],
-        brightRgb: [255, 255, 255],
-        baseStr: 'rgb(241, 245, 249)',
-        brightStr: 'rgb(255, 255, 255)'
-      },
-      {
-        baseRgb: [250, 204, 21],
-        brightRgb: [254, 249, 195],
-        baseStr: 'rgb(250, 204, 21)',
-        brightStr: 'rgb(254, 249, 195)'
-      },
-      {
-        baseRgb: [125, 211, 252],
-        brightRgb: [224, 242, 254],
-        baseStr: 'rgb(125, 211, 252)',
-        brightStr: 'rgb(224, 242, 254)'
-      },
-      {
-        baseRgb: [0, 255, 102],
-        brightRgb: [236, 253, 245],
-        baseStr: 'rgb(0, 255, 102)',
-        brightStr: 'rgb(236, 253, 245)'
-      }
-    ];
-
-    const lerpChannel = (a: number, b: number, t: number) => Math.round(a + (b - a) * t);
-    const formatRgb = (a: [number, number, number], b: [number, number, number], t: number) =>
-      `rgb(${lerpChannel(a[0], b[0], t)}, ${lerpChannel(a[1], b[1], t)}, ${lerpChannel(a[2], b[2], t)})`;
-
     const cycleStart = performance.now();
     let lastTime = cycleStart;
-    const colorIntervalMs = 2000;
-    const blendDurationMs = 300;
-    let lastBaseColor = colorCycle[0].baseStr;
-    let lastBrightColor = colorCycle[0].brightStr;
-    let lastColorKey = 0;
 
     const draw = (now: number) => {
       animationFrameId = requestAnimationFrame(draw);
       if (!isTabVisible) return;
-
-      if (isScrolling) {
-        if (config.scrollInterval === 0) return;
-      }
+      if (isScrolling && config.scrollInterval === 0) return;
 
       if (needsTimeReset) {
         lastTime = now;
@@ -216,26 +199,8 @@ export const MatrixBackground: React.FC = () => {
       if (elapsed < activeInterval) return;
       lastTime = now - (elapsed % activeInterval);
 
-      const totalElapsed = Math.max(0, now - cycleStart);
-      const phaseIndex = Math.floor(totalElapsed / colorIntervalMs) % colorCycle.length;
-      const phaseProgressMs = totalElapsed % colorIntervalMs;
-      const isBlending = totalElapsed >= colorIntervalMs && phaseProgressMs < blendDurationMs;
-      const colorKey = isBlending ? -1 : phaseIndex;
-
-      if (colorKey !== lastColorKey) {
-        const currentPalette = colorCycle[phaseIndex];
-        if (!isBlending) {
-          lastBaseColor = currentPalette.baseStr;
-          lastBrightColor = currentPalette.brightStr;
-        } else {
-          const prevPhaseIndex = (phaseIndex - 1 + colorCycle.length) % colorCycle.length;
-          const blendT = Math.min(1, phaseProgressMs / blendDurationMs);
-          const previousPalette = colorCycle[prevPhaseIndex];
-          lastBaseColor = formatRgb(previousPalette.baseRgb, currentPalette.baseRgb, blendT);
-          lastBrightColor = formatRgb(previousPalette.brightRgb, currentPalette.brightRgb, blendT);
-        }
-        lastColorKey = colorKey;
-      }
+      // Slow global drift combined with each letter's vertical fall creates smooth shifting colors as letters drop
+      const timeShift = ((now - cycleStart) * 0.0028) % TOTAL_STEPS;
 
       ctx.fillStyle = config.fadeFill;
       ctx.fillRect(0, 0, width, height);
@@ -257,14 +222,26 @@ export const MatrixBackground: React.FC = () => {
           }
         }
 
-        ctx.fillStyle = col.isBright ? lastBrightColor : lastBaseColor;
+        // Color transitions smoothly through White -> Blue -> Yellow -> Rose Fuchsia as each letter falls down
+        const paletteIdx =
+          (((col.y * 0.55 + col.colorOffset + timeShift) | 0) % TOTAL_STEPS + TOTAL_STEPS) %
+          TOTAL_STEPS;
+        const isSparkle = Math.random() < config.sparkleChance;
+
+        ctx.fillStyle = isSparkle ? sparkleColors[paletteIdx] : baseColors[paletteIdx];
         ctx.fillText(ch, x, y);
+
+        // Occasional tiny sparkling glint (no shadowBlur, ultra-cheap 2x2 fillRect)
+        if (isSparkle && Math.random() < 0.35 && y > 0 && y < height) {
+          ctx.fillRect(x + fontSize * 0.55, y - fontSize * 0.65, 2, 2);
+        }
+
         col.y += col.speed;
 
         if (y > height && Math.random() > 0.975) {
           col.y = 0;
           col.speed = config.speedMin + Math.random() * config.speedSpread;
-          col.isBright = Math.random() < 0.2;
+          col.colorOffset = (Math.random() * TOTAL_STEPS) | 0;
           col.word =
             Math.random() < (config.tier === 'mobile' ? 0.03 : 0.04)
               ? toolKeywords[(Math.random() * toolKeywords.length) | 0]
@@ -316,7 +293,7 @@ export const MatrixBackground: React.FC = () => {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 w-full h-full z-0 opacity-30 md:opacity-35 contain-strict"
+      className="pointer-events-none fixed inset-0 w-full h-full z-0 opacity-35 md:opacity-45 contain-strict"
     />
   );
 };
