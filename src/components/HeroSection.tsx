@@ -145,7 +145,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <span className="text-blue-600 dark:text-sky-400">That Run in Your Browser</span>
             </h1>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl mx-auto mb-3 leading-relaxed">
-              <strong className="text-slate-900 dark:text-white">fixpdf</strong> is a zero-upload browser workspace offering <strong className="text-slate-900 dark:text-white">108 free image, PDF, OCR, SVG, and developer tools</strong> that run locally in device memory with no sign-up or watermarks — <span className={hasUiDict ? 'notranslate' : ''} translate={hasUiDict ? 'no' : 'yes'}>{t('subTagline')}</span>
+              <strong className="text-slate-900 dark:text-white">fixpdf</strong> is a zero-upload browser workspace offering <strong className="text-slate-900 dark:text-white">118 free image, PDF, OCR, SVG, and developer tools</strong> that run locally in device memory with no sign-up or watermarks — <span className={hasUiDict ? 'notranslate' : ''} translate={hasUiDict ? 'no' : 'yes'}>{t('subTagline')}</span>
             </p>
           </>
         );

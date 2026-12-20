@@ -575,6 +575,56 @@ const EXPLICIT_TOOL_MEDIA: Record<string, CuratedMediaRule> = {
     key: 'svgCssHero',
     alt: 'Vector SVG asset encoded into lightweight URL-safe CSS background-image URI',
     caption: 'UTF-8 percent-encoded SVG data URI eliminating Base64 bloat'
+  },
+  'image-circle-crop': {
+    key: 'roundCornersHero',
+    alt: 'Portrait photo cropped into a transparent circular avatar PNG for LinkedIn and email signatures',
+    caption: 'Circular avatar alpha masking with crisp transparent corners'
+  },
+  'image-pixelate-mosaic': {
+    key: 'privacyRedaction',
+    alt: 'Screenshot obscured into irreversible mosaic pixelation blocks locally in browser memory',
+    caption: 'Nearest-neighbor mosaic pixelation for offline screenshot privacy'
+  },
+  'image-brightness-auto-enhance': {
+    key: 'imgSharpenHero',
+    alt: 'Dim indoor product photo balanced with histogram contrast stretching locally',
+    caption: 'Percentile histogram exposure balancing inside browser Canvas'
+  },
+  'image-vignette-studio': {
+    key: 'aspectPadderHero',
+    alt: 'Portrait and thumbnail framed with smooth radial edge darkening vignette',
+    caption: 'Feathered cinematic vignette falloff for center-subject focus'
+  },
+  'image-posterize-popart': {
+    key: 'jpgSvgHero',
+    alt: 'Photograph quantized into crisp flat pop-art color bands for screen printing',
+    caption: 'Flat RGB band posterization ready for stencils and SVG tracing'
+  },
+  'pdf-reverse-pages': {
+    key: 'pdfReorderHero',
+    alt: 'Multi-page scanned PDF flipped from last page to first losslessly',
+    caption: 'Vector-safe PDF page order reversal without re-rasterization'
+  },
+  'pdf-extract-odd-even': {
+    key: 'pdfTwoupHero',
+    alt: 'Odd-numbered PDF pages extracted cleanly for manual double-sided printing',
+    caption: 'Lossless odd-page extraction for manual duplex home printing'
+  },
+  'json-formatter-minifier': {
+    key: 'jsonXmlHero',
+    alt: 'Minified JSON API log validated and pretty-printed into clean 2-space hierarchy',
+    caption: 'Strict RFC 8259 JSON syntax validation and formatting in RAM'
+  },
+  'csv-to-markdown-table': {
+    key: 'csvToJson',
+    alt: 'Spreadsheet CSV export converted into clean GitHub Flavored Markdown pipe table',
+    caption: 'RFC-4180 CSV parser generating aligned Markdown tables offline'
+  },
+  'yaml-to-json': {
+    key: 'xmlJsonHero',
+    alt: 'Docker Compose and GitHub Actions YAML parsed into formatted JSON locally',
+    caption: 'Browser-local YAML config parser outputting strict valid JSON'
   }
 };
 

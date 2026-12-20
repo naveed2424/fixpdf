@@ -596,6 +596,33 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
       if (tool.id === 'svg-to-css-uri') return { results: [await b12.convertSvgToCssUri(file)] };
     }
 
+    if (
+      [
+        'image-circle-crop',
+        'image-pixelate-mosaic',
+        'image-brightness-auto-enhance',
+        'image-vignette-studio',
+        'image-posterize-popart',
+        'pdf-reverse-pages',
+        'pdf-extract-odd-even',
+        'json-formatter-minifier',
+        'csv-to-markdown-table',
+        'yaml-to-json'
+      ].includes(tool.id)
+    ) {
+      const b13 = await import('../services/batch13Engine');
+      if (tool.id === 'image-circle-crop') return { results: [await b13.cropCircleAvatar(file)] };
+      if (tool.id === 'image-pixelate-mosaic') return { results: [await b13.applyMosaicPixelate(file)] };
+      if (tool.id === 'image-brightness-auto-enhance') return { results: [await b13.applyAutoEnhance(file)] };
+      if (tool.id === 'image-vignette-studio') return { results: [await b13.applyVignetteEffect(file)] };
+      if (tool.id === 'image-posterize-popart') return { results: [await b13.applyPosterizeEffect(file)] };
+      if (tool.id === 'pdf-reverse-pages') return { results: [await b13.reversePdfPages(file, onItemProgress)] };
+      if (tool.id === 'pdf-extract-odd-even') return { results: [await b13.extractOddPdfPages(file, onItemProgress)] };
+      if (tool.id === 'json-formatter-minifier') return { results: [await b13.formatAndValidateJson(file)] };
+      if (tool.id === 'csv-to-markdown-table') return { results: [await b13.convertCsvToMarkdownTable(file)] };
+      if (tool.id === 'yaml-to-json') return { results: [await b13.convertYamlToJson(file)] };
+    }
+
     const conv = await import('../services/converterEngine');
 
     if (tool.id === 'pdf-metadata-editor') {

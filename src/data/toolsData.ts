@@ -2,6 +2,7 @@ import { ToolDefinition } from '../types';
 import { NEW_FIXPDF_TOOLS } from './newToolsData';
 import { EXTRA_CONVERTER_TOOLS } from './extraConverterToolsData';
 import { BATCH12_CONVERTER_TOOLS } from './toolsBatch12Data';
+import { BATCH13_NEW_TOOLS } from './toolsBatch13Data';
 
 const LEGACY_FIXPDF_TOOLS: ToolDefinition[] = [
   // 1. PDF to PNG (Featured / Dedicated Deep Dive)
@@ -1672,7 +1673,8 @@ export const TOOLS_DATA: ToolDefinition[] = [
   })),
   ...NEW_FIXPDF_TOOLS,
   ...EXTRA_CONVERTER_TOOLS,
-  ...BATCH12_CONVERTER_TOOLS
+  ...BATCH12_CONVERTER_TOOLS,
+  ...BATCH13_NEW_TOOLS
 ];
 
 export const TOOL_CATEGORIES = [
