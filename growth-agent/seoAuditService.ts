@@ -431,15 +431,19 @@ export async function runDeterministicSeoAudit(options: {
         largestDistChunkKb = kb;
         largestDistChunkName = file;
       }
-      // Verify private admin code never leaked into public dist bundle
+      // Verify private server env identifiers never leaked into public dist bundle
       const content = fs.readFileSync(fullPath, 'utf8');
-      if (content.includes('GROWTH_ADMIN_PASSCODE') || content.includes('/__growth-admin')) {
+      if (
+        content.includes('GROWTH_ADMIN_PASSCODE') ||
+        content.includes('GROWTH_SESSION_SECRET') ||
+        content.includes('GEMINI_API_KEY')
+      ) {
         pushFinding(findings, {
           checkKey: 'dist_admin_leakage',
           scope: 'repo',
           severity: 'high',
-          title: `Private admin identifier detected in public asset ${file}`,
-          summary: 'Growth Center code or config must never ship in the public dist/ bundle.',
+          title: `Private server secret identifier detected in public asset ${file}`,
+          summary: 'Server secrets and environment variable names must never ship in the public dist/ bundle.',
           targetPath: `dist/assets/${file}`,
           recommendation: 'Remove any src/ imports referencing growth-agent/ and rebuild dist/.',
         });
