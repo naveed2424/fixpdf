@@ -84,7 +84,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     inputQueue: 'Input Queue',
     exploreAll: 'Explore 100+ Tools',
     heroButton: 'Convert an Image or PDF – it\'s free',
-    browseAllBelow: 'or browse all 118 tools ↓',
+    browseAllBelow: 'or browse all 119 tools ↓',
     howToTitle: 'Step-by-Step Conversion Guides',
     howToSubtitle: 'Learn how to convert, optimize, and export documents and graphics with zero quality loss.'
   },
@@ -379,8 +379,8 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
   zh: {
     appTitle: 'fixpdf',
     tagline: '完全免费的图像与文档转换器',
-    subTagline: '在浏览器本地直接转换 PDF、PNG、SVG、WebP、JPG、ICO 等30多种格式。100%免费，文件无需上传云端，保障个人隐私。',
-    allTools: '全部 35+ 款工具',
+    subTagline: '在浏览器本地直接编辑 PDF 文字并转换 PDF、PNG、SVG、WebP、JPG、AVIF 等119款工具。零上传、免注册、无水印。',
+    allTools: '全部 119 款工具',
     popularTools: '热门工具',
     convertPdf: 'PDF 转换工具',
     convertPng: 'PNG 转换',
@@ -418,9 +418,9 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     readyForDownload: '文件已生成，可供下载',
     clearQueue: '清空列表',
     inputQueue: '待处理文件队列',
-    exploreAll: '探索全部 35+ 工具',
-    heroButton: '免费转换图片或 PDF',
-    browseAllBelow: '或浏览下方 35+ 款工具 ↓',
+    exploreAll: '探索全部 119 款工具',
+    heroButton: '在线免费编辑 PDF 与图片',
+    browseAllBelow: '或浏览下方 119 款工具 ↓',
     howToTitle: '核心转换步骤指南',
     howToSubtitle: '快速掌握高质量转换、矢量导出及图片压缩技巧。'
   },

@@ -165,7 +165,8 @@ const DIRECT_TOOL_PATHS = new Set([
   'remove-image-metadata',
   'resize-image-for-instagram',
   'pdf-to-jpg',
-  'merge-pdf'
+  'merge-pdf',
+  'edit-pdf-text'
 ]);
 
 const COMPANY_PAGE_PATHS = new Set<CompanyPageType>([
@@ -203,8 +204,11 @@ function getInitialRouteSnapshot(): InitialRouteSnapshot {
   }
   const rawHash = window.location.hash || '';
   const rawPath = rawHash.startsWith('#/') ? rawHash.slice(1) : window.location.pathname;
-  const pathname = ((rawPath || '/').replace(/\/+$/, '') || '/').toLowerCase();
-  const segments = pathname.split('/').filter(Boolean);
+  const rawPathname = ((rawPath || '/').replace(/\/+$/, '') || '/').toLowerCase();
+  const rawSegments = rawPathname.split('/').filter(Boolean);
+  const hasLangPrefix = rawSegments[0] === 'en' || rawSegments[0] === 'zh';
+  const segments = hasLangPrefix ? rawSegments.slice(1) : rawSegments;
+  const pathname = segments.length > 0 ? `/${segments.join('/')}` : '/';
 
   if (pathname === '/' || pathname === '/tools') {
     return {
@@ -215,6 +219,12 @@ function getInitialRouteSnapshot(): InitialRouteSnapshot {
       companyPage: 'about',
       isToolsDirectory: pathname === '/tools'
     };
+  }
+  if (segments.length === 1 && segments[0] === 'edit-pdf-online') {
+    const found = TOOLS_DATA.find((t) => t.slug === 'edit-pdf-text');
+    if (found) {
+      return { view: 'tool', category: 'all', tool: found, postSlug: null, companyPage: 'about', isToolsDirectory: false };
+    }
   }
   if (segments[0] === 'category' && segments[1]) {
     const cat = TOOL_CATEGORIES.find((c) => c.id === segments[1]);
@@ -321,8 +331,18 @@ export default function App() {
     }
 
     const rawPathname = window.location.pathname.replace(/\/+$/, '') || '/';
-    const pathname = rawPathname.toLowerCase();
-    const segments = pathname.split('/').filter(Boolean);
+    const rawLower = rawPathname.toLowerCase();
+    const rawSegments = rawLower.split('/').filter(Boolean);
+    const hasLangPrefix = rawSegments[0] === 'en' || rawSegments[0] === 'zh';
+    if (hasLangPrefix) {
+      const targetLang = rawSegments[0];
+      if (getSavedLanguage() !== targetLang) {
+        setCurrentLang(targetLang);
+        applySiteLanguage(targetLang);
+      }
+    }
+    const segments = hasLangPrefix ? rawSegments.slice(1) : rawSegments;
+    const pathname = segments.length > 0 ? `/${segments.join('/')}` : '/';
 
     setLegalModalType(null);
     setIsToolsDirectoryRoute(pathname === '/tools');
@@ -402,33 +422,33 @@ export default function App() {
       setActiveTool(null);
       setActivePostSlug(null);
       updatePageSeo({
-        title: 'fixpdf — Free Online File & Image Tools | Private, Fast, No Sign-Up',
+        title: 'fixpdf — Online PDF Text Editor & Free Image Tools | No Sign-Up',
         description:
-          'fixpdf (fixpdf.org) is a free browser-local workspace offering 118 PDF, image compression, format conversion, EXIF removal, OCR extraction, and developer tools.',
+          'fixpdf (fixpdf.org) is a free browser-local workspace offering 119 PDF, in-place PDF text editor, image compression, OCR extraction, and developer tools.',
         canonicalPath: '/',
         article: {
-          headline: 'fixpdf: 118 Free Browser-Local PDF & Image Utilities and Benchmarks',
+          headline: 'fixpdf: 119 Free Browser-Local PDF & Image Utilities and Benchmarks',
           description:
-            'Browser-local media processing suite built by Naveed Afzal executing conversions inside device RAM with zero uploads, zero watermarks, and 215 technical guides.',
+            'Browser-local media processing suite built by Naveed Afzal executing conversions inside device RAM with zero uploads, zero watermarks, and 216 technical guides.',
           datePublished: '2026-10-01',
-          dateModified: '2026-12-20',
+          dateModified: '2026-12-22',
           keywords: [
+            'online pdf editor edit existing text free',
             'free online pdf and image tools without uploading files',
             'client side webassembly file converter',
-            'compress image to 100kb without watermark',
-            'remove exif metadata from photos locally'
+            'compress image to 100kb without watermark'
           ]
         },
         faqs: [
           {
             question: 'Does fixpdf upload my PDF or image files to external servers?',
             answer:
-              'No. All core PDF, image compression, format conversion, EXIF removal, QR generation, and developer tools run 100% locally inside your browser using HTML5 Canvas 2D, pdfjs-dist WebAssembly, pdf-lib, and Web Workers.'
+              'No. All core PDF, in-place text editing, image compression, format conversion, EXIF removal, QR generation, and developer tools run 100% locally inside your browser using HTML5 Canvas 2D, pdfjs-dist WebAssembly, pdf-lib, and Web Workers.'
           },
           {
             question: 'How many free browser tools and guides are on fixpdf.org?',
             answer:
-              'fixpdf provides 118 individual browser-local file tools paired with 215 technical guides featuring format benchmarks, comparison tables, and troubleshooting FAQs.'
+              'fixpdf provides 119 individual browser-local file tools paired with 216 technical guides featuring format benchmarks, comparison tables, and troubleshooting FAQs.'
           },
           {
             question: 'Which formats shrink the fastest for Core Web Vitals on fixpdf?',
@@ -463,15 +483,19 @@ export default function App() {
       }
     }
 
-    // Direct top-level tool paths (/smart-assistant, /compress-image-to-100kb, etc.)
-    if (segments.length === 1 && DIRECT_TOOL_PATHS.has(segments[0])) {
-      const found = TOOLS_DATA.find((t) => t.slug === segments[0] || t.id === segments[0]);
+    // Direct top-level tool paths (/edit-pdf-text, /smart-assistant, /compress-image-to-100kb, etc.)
+    if (segments.length === 1 && (DIRECT_TOOL_PATHS.has(segments[0]) || segments[0] === 'edit-pdf-online')) {
+      const targetSlug = segments[0] === 'edit-pdf-online' ? 'edit-pdf-text' : segments[0];
+      const found = TOOLS_DATA.find((t) => t.slug === targetSlug || t.id === targetSlug);
       if (found) {
         const canonicalToolPath = `/${found.slug}`;
+        if (window.location.pathname !== canonicalToolPath && !hasLangPrefix) {
+          window.history.replaceState({}, '', `${canonicalToolPath}${window.location.search}`);
+        }
         setActiveTool(found);
         setActiveView('tool');
         applyToolSeoMetadata(found, canonicalToolPath);
-        trackPageView(pathname);
+        trackPageView(canonicalToolPath);
         return;
       }
     }

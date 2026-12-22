@@ -748,7 +748,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
             </div>
             <h2 className="text-base font-bold text-slate-900 dark:text-white">1. General Information &amp; Technical Accuracy</h2>
             <p>
-              All 118 tools, compression benchmarks, format converters, and 215 educational engineering guides published on <strong>fixpdf (https://fixpdf.org/)</strong> are authored and verified in good faith for general productivity, education, and software troubleshooting. Because HTML5 Canvas, AVIF/WebP encoders, and WebAssembly memory limits depend on the visitor&apos;s operating system, browser engine, and hardware RAM, exact output sizes and render speeds may vary slightly between Chrome, Safari, Firefox, and mobile browsers.
+              All 119 tools, compression benchmarks, format converters, and 216 educational engineering guides published on <strong>fixpdf (https://fixpdf.org/)</strong> are authored and verified in good faith for general productivity, education, and software troubleshooting. Because HTML5 Canvas, AVIF/WebP encoders, and WebAssembly memory limits depend on the visitor&apos;s operating system, browser engine, and hardware RAM, exact output sizes and render speeds may vary slightly between Chrome, Safari, Firefox, and mobile browsers.
             </p>
             <h2 className="text-base font-bold text-slate-900 dark:text-white">2. Estimates vs. Measured Conversion Outputs</h2>
             <p>
@@ -881,7 +881,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
 
             <h2 className="text-base font-bold text-slate-900 dark:text-white">2. How to Change Consent or Block Cookies in Your Browser</h2>
             <p>
-              You can grant, customize, or withdraw advertising and analytics permissions anytime using the fixpdf preference panel below or through standard browser controls in Chrome, Firefox, Safari, or Edge. Disabling advertising cookies switches ad slots to non-personalized contextual serving or suppresses personalization tokens while keeping all 118 PDF and image utilities completely unlocked. Clearing <code>localStorage</code> for <code>fixpdf.org</code> resets your saved preference immediately.
+              You can grant, customize, or withdraw advertising and analytics permissions anytime using the fixpdf preference panel below or through standard browser controls in Chrome, Firefox, Safari, or Edge. Disabling advertising cookies switches ad slots to non-personalized contextual serving or suppresses personalization tokens while keeping all 119 PDF and image utilities completely unlocked. Clearing <code>localStorage</code> for <code>fixpdf.org</code> resets your saved preference immediately.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">

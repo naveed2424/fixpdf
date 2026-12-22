@@ -1,5 +1,4 @@
 import { EDITORIAL_IMAGES } from '../data/editorialAssets';
-import { PRE_SEEDED_BLOG_POSTS } from '../data/blogData';
 import { ToolDefinition } from '../types';
 
 export interface ToolVisualMedia {
@@ -625,6 +624,11 @@ const EXPLICIT_TOOL_MEDIA: Record<string, CuratedMediaRule> = {
     key: 'xmlJsonHero',
     alt: 'Docker Compose and GitHub Actions YAML parsed into formatted JSON locally',
     caption: 'Browser-local YAML config parser outputting strict valid JSON'
+  },
+  'edit-pdf-text': {
+    key: 'pdfWorkflow',
+    alt: 'In-place browser-local PDF text editor matching font, size, color, and background fill',
+    caption: 'Direct browser-local PDF text editing with zero uploads and zero watermarks'
   }
 };
 
@@ -662,20 +666,6 @@ export function getToolClosestMedia(tool: ToolDefinition): ToolVisualMedia {
       imageUrl: candidateUrl,
       alt: curated.alt || `${tool.name} — browser-local ${tool.fromFormat} to ${tool.toFormat} visual workflow`,
       caption: curated.caption || `${tool.name} local ${tool.fromFormat} → ${tool.toFormat} conversion studio`
-    };
-  }
-
-  const matchedPost = PRE_SEEDED_BLOG_POSTS.find(
-    (p) =>
-      p.ctaLink === `/tool/${tool.slug}` ||
-      p.ctaLink === `/${tool.slug}` ||
-      p.ctaLink === `/tool/${tool.id}`
-  );
-  if (matchedPost?.heroImage?.url && isUsableAssetUrl(matchedPost.heroImage.url)) {
-    return {
-      imageUrl: matchedPost.heroImage.url,
-      alt: matchedPost.heroImage.alt || `${tool.name} workflow preview`,
-      caption: matchedPost.heroImage.caption || tool.shortDescription
     };
   }
 

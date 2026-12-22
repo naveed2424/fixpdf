@@ -18,7 +18,8 @@ export const DIRECT_TOOL_SLUGS = new Set([
   'remove-image-metadata',
   'resize-image-for-instagram',
   'pdf-to-jpg',
-  'merge-pdf'
+  'merge-pdf',
+  'edit-pdf-text'
 ]);
 
 export type SitemapSection = 'core' | 'category' | 'tool' | 'blog' | 'company';

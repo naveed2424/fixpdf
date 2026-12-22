@@ -26,7 +26,7 @@ import {
   BarChart3
 } from 'lucide-react';
 import { ToolDefinition, ConvertedFile, ConversionSettings } from '../types';
-import type { BlogPost } from '../data/blogData';
+import { TOOL_PRIMARY_BLOG_MAP } from '../data/toolBlogLinks';
 import {
   getTranslation,
   getLocalizedTool,
@@ -124,6 +124,9 @@ const PdfWatermarkTool = lazy(() =>
 const PdfToTextTool = lazy(() =>
   import('./tools/PdfToTextTool').then((m) => ({ default: m.PdfToTextTool }))
 );
+const EditPdfTextTool = lazy(() =>
+  import('./tools/EditPdfTextTool').then((m) => ({ default: m.EditPdfTextTool }))
+);
 
 function formatFileSize(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
@@ -156,7 +159,8 @@ const DIRECT_TOOL_CANONICAL_SLUGS = new Set([
   'remove-image-metadata',
   'resize-image-for-instagram',
   'pdf-to-jpg',
-  'merge-pdf'
+  'merge-pdf',
+  'edit-pdf-text'
 ]);
 
 const SPECIALIZED_TOOL_IDS = new Set([
@@ -188,7 +192,8 @@ const SPECIALIZED_TOOL_IDS = new Set([
   'pdf-delete-pages',
   'pdf-rotate',
   'pdf-watermark',
-  'pdf-to-text'
+  'pdf-to-text',
+  'edit-pdf-text'
 ]);
 
 const MULTI_INPUT_MERGE_TOOL_IDS = new Set([
@@ -236,41 +241,40 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
 
   const deepGuide = useMemo(() => getToolDeepGuide(tool), [tool]);
   const enrichedSpecs = useMemo(() => getEnrichedToolSpecs(tool), [tool]);
-  const [linkedBlogPosts, setLinkedBlogPosts] = useState<BlogPost[]>([]);
-
-  useEffect(() => {
-    let cancelled = false;
-    import('../data/blogData').then(({ PRE_SEEDED_BLOG_POSTS }) => {
-      if (cancelled) return;
-      const isDirectCtaMatch = (p: BlogPost) =>
-        p.ctaLink === `/tool/${tool.slug}` ||
-        p.ctaLink === `/${tool.slug}` ||
-        p.ctaLink === `/tool/${tool.id}`;
-
-      const directCtaPosts = PRE_SEEDED_BLOG_POSTS.filter(isDirectCtaMatch);
-      const explicitBlogPosts = deepGuide.relatedBlogSlugs
-        .map((s) => PRE_SEEDED_BLOG_POSTS.find((p) => p.slug === s))
-        .filter((p): p is NonNullable<typeof p> => Boolean(p));
-      const internalLinkMatches = PRE_SEEDED_BLOG_POSTS.filter((p) =>
-        p.internalLinks.some(
-          (l) => l.url === `/tool/${tool.slug}` || l.url === `/${tool.slug}` || l.url === `/tool/${tool.id}`
-        )
-      );
-
-      const seen = new Set<string>();
-      const ordered: BlogPost[] = [];
-      for (const candidate of [...directCtaPosts, ...explicitBlogPosts, ...internalLinkMatches]) {
-        if (!seen.has(candidate.slug)) {
-          seen.add(candidate.slug);
-          ordered.push(candidate);
-        }
-      }
-      setLinkedBlogPosts(ordered.slice(0, 3));
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [tool.id, tool.slug, deepGuide]);
+  const linkedBlogCards = useMemo(() => {
+    const cards: { slug: string; title: string; readTime: string; isPrimary: boolean; subtitle: string }[] = [];
+    const seen = new Set<string>();
+    const primary = TOOL_PRIMARY_BLOG_MAP[tool.slug] || TOOL_PRIMARY_BLOG_MAP[tool.id];
+    if (primary) {
+      seen.add(primary.slug);
+      cards.push({
+        slug: primary.slug,
+        title: primary.title,
+        readTime: primary.readTime,
+        isPrimary: true,
+        subtitle:
+          primary.guideCount > 1
+            ? `Dedicated guide + ${primary.guideCount - 1} related walkthrough(s) for ${tool.name}.`
+            : `Step-by-step engineering guide and benchmarks for ${tool.name}.`
+      });
+    }
+    for (const relSlug of deepGuide.relatedBlogSlugs) {
+      if (seen.has(relSlug) || cards.length >= 3) continue;
+      seen.add(relSlug);
+      const niceTitle = relSlug
+        .split('-')
+        .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ''))
+        .join(' ');
+      cards.push({
+        slug: relSlug,
+        title: niceTitle,
+        readTime: 'Guide',
+        isPrimary: false,
+        subtitle: 'Related workflow walkthrough and privacy best practices.'
+      });
+    }
+    return cards;
+  }, [tool.slug, tool.id, tool.name, deepGuide.relatedBlogSlugs]);
 
   useEffect(() => {
     poolRef.current?.terminateAll();
@@ -979,6 +983,8 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
         return <PdfWatermarkTool onBack={onBack} embedded />;
       case 'pdf-to-text':
         return <PdfToTextTool onBack={onBack} embedded />;
+      case 'edit-pdf-text':
+        return <EditPdfTextTool onBack={onBack} onSelectToolSlug={onSelectToolSlug} embedded />;
       default:
         return null;
     }
@@ -1796,18 +1802,15 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
       )}
 
       {/* Dedicated Tool Blog Post & Recommended Guides (bidirectional internal link bridge) */}
-      {linkedBlogPosts.length > 0 && (
+      {linkedBlogCards.length > 0 && (
         <section data-adsense-exclude="true" className="mb-10 p-6 rounded-2xl border border-slate-800 bg-slate-900/70">
           <h3 className="text-sm font-bold text-white mb-4 flex items-center gap-2">
             <BookOpen className="w-4 h-4 text-emerald-400" />
             <span>Dedicated Blog Post &amp; Engineering Guides for {localized.name}</span>
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {linkedBlogPosts.map((bp) => {
-              const isPrimaryMatch =
-                bp.ctaLink === `/tool/${tool.slug}` ||
-                bp.ctaLink === `/${tool.slug}` ||
-                bp.ctaLink === `/tool/${tool.id}`;
+            {linkedBlogCards.map((bp) => {
+              const isPrimaryMatch = bp.isPrimary;
               return (
                 <button
                   key={bp.slug}
@@ -1838,11 +1841,9 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
                     <div className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors line-clamp-2">
                       {bp.title}
                     </div>
-                    {bp.metaDescription && (
-                      <p className="text-[11px] text-slate-400 leading-relaxed line-clamp-2">
-                        {bp.metaDescription}
-                      </p>
-                    )}
+                    <p className="text-[11px] text-slate-400 leading-relaxed line-clamp-2">
+                      {bp.subtitle}
+                    </p>
                   </div>
                   <span className="inline-flex items-center gap-1 text-[11px] font-mono text-sky-400">
                     <span>{isPrimaryMatch ? 'Read dedicated blog post' : 'Read full guide'}</span>

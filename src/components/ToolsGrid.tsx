@@ -187,17 +187,20 @@ export const ToolsGrid: React.FC<ToolsGridProps> = ({
     return <Image className="w-5 h-5 text-white" />;
   };
 
-  const quickCollectionTabs = [
-    { id: 'all', name: getLocalizedToolCategory('all', currentLang, 'All Tools'), count: tools.length, isLocalizedDict: hasCatDict },
-    { id: 'popular', name: 'Popular', count: tools.filter((x) => x.isPopular).length, isLocalizedDict: false },
-    { id: 'recent', name: 'Recently Added', count: tools.filter((x) => x.isRecentlyAdded).length, isLocalizedDict: false },
-    { id: 'recommended', name: 'Recommended', count: tools.filter((x) => x.isRecommended).length, isLocalizedDict: false },
-    ...TOOL_CATEGORIES.filter((c) => c.id !== 'all').map((c) => ({
-      ...c,
-      name: getLocalizedToolCategory(c.id, currentLang, c.name),
-      isLocalizedDict: hasCatDict
-    }))
-  ];
+  const quickCollectionTabs = useMemo(
+    () => [
+      { id: 'all', name: getLocalizedToolCategory('all', currentLang, 'All Tools'), count: tools.length, isLocalizedDict: hasCatDict },
+      { id: 'popular', name: 'Popular', count: tools.filter((x) => x.isPopular).length, isLocalizedDict: false },
+      { id: 'recent', name: 'Recently Added', count: tools.filter((x) => x.isRecentlyAdded).length, isLocalizedDict: false },
+      { id: 'recommended', name: 'Recommended', count: tools.filter((x) => x.isRecommended).length, isLocalizedDict: false },
+      ...TOOL_CATEGORIES.filter((c) => c.id !== 'all').map((c) => ({
+        ...c,
+        name: getLocalizedToolCategory(c.id, currentLang, c.name),
+        isLocalizedDict: hasCatDict
+      }))
+    ],
+    [tools, currentLang, hasCatDict]
+  );
 
   return (
     <section

@@ -8,7 +8,8 @@ import {
   FileSearch,
   Globe,
   Sparkles,
-  Lock
+  Lock,
+  FilePenLine
 } from 'lucide-react';
 import {
   getTranslation,
@@ -141,17 +142,51 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         return (
           <>
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4 leading-tight">
-              Free Image &amp; PDF Tools{' '}
-              <span className="text-blue-600 dark:text-sky-400">That Run in Your Browser</span>
+              {normLang === 'zh' ? (
+                <>
+                  免费在线 <span className="text-blue-600 dark:text-sky-400">PDF 文字编辑与图片工具</span>
+                </>
+              ) : (
+                <>
+                  Online PDF Editor &amp; Image Tools{' '}
+                  <span className="text-blue-600 dark:text-sky-400">That Run in Your Browser</span>
+                </>
+              )}
             </h1>
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl mx-auto mb-3 leading-relaxed">
-              <strong className="text-slate-900 dark:text-white">fixpdf</strong> is a zero-upload browser workspace offering <strong className="text-slate-900 dark:text-white">118 free image, PDF, OCR, SVG, and developer tools</strong> that run locally in device memory with no sign-up or watermarks — <span className={hasUiDict ? 'notranslate' : ''} translate={hasUiDict ? 'no' : 'yes'}>{t('subTagline')}</span>
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl mx-auto mb-4 leading-relaxed">
+              {normLang === 'zh' ? (
+                <>
+                  <strong className="text-slate-900 dark:text-white">fixpdf</strong> 提供 <strong className="text-slate-900 dark:text-white">119 款浏览器本地 PDF、图片、OCR 与开发工具</strong>——点击即可直接修改 PDF 原文，0 字节上传、免注册、无水印。
+                </>
+              ) : (
+                <>
+                  <strong className="text-slate-900 dark:text-white">fixpdf</strong> is a zero-upload browser workspace offering <strong className="text-slate-900 dark:text-white">119 free PDF, image, OCR, SVG, and developer tools</strong> — edit existing PDF text in place with no sign-up or watermarks.
+                </>
+              )}
             </p>
+            <div className="flex flex-wrap items-center justify-center gap-3 mb-5">
+              <button
+                type="button"
+                onClick={() => onSelectToolSlug('edit-pdf-text')}
+                className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow-sm cursor-pointer transition-colors"
+              >
+                <FilePenLine className="w-4 h-4" />
+                <span>{normLang === 'zh' ? '立即编辑 PDF 文字（免费）' : 'Edit PDF Text Free'}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={onScrollToTools}
+                className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/90 dark:bg-slate-900/90 hover:border-blue-400 text-slate-800 dark:text-slate-200 font-semibold text-xs sm:text-sm cursor-pointer transition-colors"
+              >
+                {normLang === 'zh' ? '浏览全部 119 款工具' : 'Browse All 119 Tools'}
+              </button>
+            </div>
           </>
         );
       })()}
       <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mb-7">
-        Maintained by <strong className="text-slate-700 dark:text-slate-200">Naveed Afzal</strong> · Updated <time dateTime="2026-12-20">2026-12-20</time> · Chrome, Safari, Firefox &amp; Edge
+        Maintained by <strong className="text-slate-700 dark:text-slate-200">Naveed Afzal</strong> · Updated <time dateTime="2026-12-22">2026-12-22</time> · 0 Bytes Uploaded · Chrome, Safari, Firefox &amp; Edge
       </p>
 
       {/* Primary Dropzone */}
@@ -283,8 +318,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         )}
       </div>
 
-      {/* Three Signature Feature Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6 text-left">
+      {/* Four Signature Feature Cards (Featuring In-Place PDF Text Editor) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-6 text-left">
+        <button
+          onClick={() => onSelectToolSlug('edit-pdf-text')}
+          className="flex items-start gap-3 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/40 hover:border-emerald-400 transition-all shadow-sm text-left cursor-pointer group"
+        >
+          <div className="p-2.5 rounded-xl bg-emerald-500/20 text-emerald-400 shrink-0">
+            <FilePenLine className="w-5 h-5" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-400 flex items-center justify-between gap-2">
+              <span>{normLang === 'zh' ? '编辑 PDF 文字' : 'Edit PDF Text'}</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+            </div>
+            <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+              {normLang === 'zh' ? '本地点击直接改原文，匹配字体、字号与颜色。' : 'Click existing PDF text to edit in place with matched fonts.'}
+            </p>
+          </div>
+        </button>
+
         <button
           onClick={() => onSelectToolSlug('smart-assistant')}
           className="flex items-start gap-3 p-4 rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-blue-400 transition-all shadow-sm text-left cursor-pointer group"

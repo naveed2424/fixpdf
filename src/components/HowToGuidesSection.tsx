@@ -36,8 +36,8 @@ export const HowToGuidesSection: React.FC<HowToGuidesSectionProps> = ({
     },
     {
       workflow: 'Platform Catalog & Localization',
-      measuredResult: '118 tools · 215 guides · 30 languages',
-      runtimeScope: 'Authored by Naveed Afzal · Updated 2026-12-20'
+      measuredResult: '119 tools · 216 guides · 30 languages',
+      runtimeScope: 'Authored by Naveed Afzal · Updated 2026-12-22'
     }
   ];
 
@@ -50,7 +50,7 @@ export const HowToGuidesSection: React.FC<HowToGuidesSectionProps> = ({
     {
       question: 'How many free browser tools and technical guides are included on fixpdf.org?',
       answer:
-        'fixpdf provides 118 individual file, PDF, image, OCR, SVG, and privacy utilities alongside 215 technical guides with format benchmarks, comparison tables, and step-by-step walkthroughs.'
+        'fixpdf provides 119 individual file, PDF, image, OCR, SVG, and privacy utilities alongside 216 technical guides with format benchmarks, comparison tables, and step-by-step walkthroughs.'
     },
     {
       question: 'Is fixpdf free to use without sign-ups, daily limits, or watermarks?',
@@ -184,7 +184,7 @@ export const HowToGuidesSection: React.FC<HowToGuidesSectionProps> = ({
           </span>
         </div>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-5 leading-relaxed">
-          <strong className="text-slate-900 dark:text-white">Direct Answer:</strong> Across 118 client-side tools, fixpdf achieves up to 85% lossless BMP→PNG savings and 50%–85% AVIF compression with zero bytes uploaded on all core file engines.
+          <strong className="text-slate-900 dark:text-white">Direct Answer:</strong> Across 119 client-side tools, fixpdf achieves up to 85% lossless BMP→PNG savings and 50%–85% AVIF compression with zero bytes uploaded on all core file engines.
         </p>
 
         <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
@@ -253,7 +253,7 @@ export const HowToGuidesSection: React.FC<HowToGuidesSectionProps> = ({
           </h2>
         </div>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-5 leading-relaxed">
-          <strong className="text-slate-900 dark:text-white">Direct Answer:</strong> fixpdf runs 118 browser-local PDF, image, OCR, SVG, and developer utilities for free without registration, watermarks, or server file uploads.
+          <strong className="text-slate-900 dark:text-white">Direct Answer:</strong> fixpdf runs 119 browser-local PDF, image, OCR, SVG, and developer utilities for free without registration, watermarks, or server file uploads.
         </p>
 
         <div className="space-y-3">

@@ -719,5 +719,11 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "title": "How to Format & Validate Minified JSON API Responses Offline Without Leaking Secret Tokens (Free)",
     "readTime": "8 min read",
     "guideCount": 2
+  },
+  "edit-pdf-text": {
+    "slug": "fixpdf-vs-sejda-vs-smallpdf-which-free-pdf-editor-edits-text",
+    "title": "fixpdf vs Sejda vs Smallpdf: Which Free Online PDF Editor Actually Edits Existing Text Without Upload?",
+    "readTime": "9 min read",
+    "guideCount": 1
   }
 };
