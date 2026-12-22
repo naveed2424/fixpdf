@@ -76,10 +76,70 @@
   to = "/merge-pdf"
   status = 301
 
-# 3. Duplicate directory, plural path & alias 301 redirects
+[[redirects]]
+  from = "/tool/edit-pdf-text"
+  to = "/edit-pdf-text"
+  status = 301
+
+# 3. Duplicate directory, plural path & alias 301 redirects (direct canonical targets avoid double hops)
 [[redirects]]
   from = "/tools"
   to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/tools/smart-assistant"
+  to = "/smart-assistant"
+  status = 301
+
+[[redirects]]
+  from = "/tools/website-image-audit"
+  to = "/website-image-audit"
+  status = 301
+
+[[redirects]]
+  from = "/tools/optimization-studio"
+  to = "/optimization-studio"
+  status = 301
+
+[[redirects]]
+  from = "/tools/compress-image-to-100kb"
+  to = "/compress-image-to-100kb"
+  status = 301
+
+[[redirects]]
+  from = "/tools/heic-to-jpg"
+  to = "/heic-to-jpg"
+  status = 301
+
+[[redirects]]
+  from = "/tools/bulk-image-converter"
+  to = "/bulk-image-converter"
+  status = 301
+
+[[redirects]]
+  from = "/tools/remove-image-metadata"
+  to = "/remove-image-metadata"
+  status = 301
+
+[[redirects]]
+  from = "/tools/resize-image-for-instagram"
+  to = "/resize-image-for-instagram"
+  status = 301
+
+[[redirects]]
+  from = "/tools/pdf-to-jpg"
+  to = "/pdf-to-jpg"
+  status = 301
+
+[[redirects]]
+  from = "/tools/merge-pdf"
+  to = "/merge-pdf"
+  status = 301
+
+[[redirects]]
+  from = "/tools/edit-pdf-text"
+  to = "/edit-pdf-text"
   status = 301
 
 [[redirects]]

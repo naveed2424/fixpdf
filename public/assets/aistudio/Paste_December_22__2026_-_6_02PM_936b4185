@@ -1,0 +1,1483 @@
+# 2QRCode AI Growth Agent
+## Complete Product, Business and Technical Development Specification
+
+### 1. PROJECT OBJECTIVE
+
+Build an AI-powered growth and marketing automation system integrated directly into the existing 2QRCode PHP/Laravel application.
+
+The primary objective is to increase:
+
+1. Genuine organic website traffic.
+2. Google search visibility.
+3. Qualified visitors.
+4. Free QR code generator usage.
+5. Registered accounts.
+6. Dynamic QR code creation.
+7. Paid subscriptions.
+8. Monthly recurring revenue.
+9. Customer retention.
+
+The Growth Agent must work as an intelligent marketing assistant that continuously researches, analyzes, recommends, prepares and organizes growth activities.
+
+It must not generate fake traffic, artificial clicks, fake backlinks, spam, fabricated testimonials, or low-quality mass-produced content.
+
+**Operating mode: SUPERVISED AUTONOMY.**
+
+The AI may independently research, analyze, draft and prepare tasks. Publishing content, sending external messages, changing important website settings, and other consequential external actions require explicit administrator approval.
+
+---
+
+# 2. NON-NEGOTIABLE DEVELOPMENT REQUIREMENTS
+
+The existing 2QRCode platform is a functioning Laravel application.
+
+The Growth Agent must be integrated into the existing application.
+
+Do not rebuild the platform.
+
+Before development:
+
+- Inspect the existing Laravel architecture.
+- Identify the Laravel and PHP versions.
+- Identify the frontend framework.
+- Inspect authentication and authorization.
+- Inspect the admin dashboard.
+- Inspect database conventions.
+- Inspect queue and scheduler configuration.
+- Inspect existing SEO features.
+- Identify existing analytics and tracking.
+- Identify existing payment and subscription functionality.
+
+Preserve all working functionality.
+
+Use existing application services and components where possible.
+
+Avoid unnecessary packages, external infrastructure, and additional hosting costs.
+
+The Growth Agent should be modular and maintainable by one developer.
+
+Do not expose the Growth Agent to normal users. It must be an administrator-only feature.
+
+---
+
+# 3. MAIN DASHBOARD
+
+Create a private administrator dashboard called:
+
+**AI Growth Center**
+
+Suggested navigation:
+
+- Overview
+- AI Recommendations
+- SEO Audit
+- Keyword Research
+- Content Studio
+- Landing Page Opportunities
+- Competitor Intelligence
+- Social Media
+- Outreach and Partnerships
+- Traffic Analytics
+- Conversion Optimization
+- Campaigns
+- Approval Center
+- Reports
+- Agent Settings
+
+Use the existing design system and admin layout.
+
+Do not create a completely separate frontend framework.
+
+## 3.1 Overview dashboard
+
+Display important metrics:
+
+### Website performance
+
+- Organic sessions.
+- Total visitors.
+- Search impressions.
+- Search clicks.
+- Average search position.
+- Organic landing pages.
+- Traffic growth.
+
+### Business performance
+
+- New registrations.
+- First QR codes created.
+- Dynamic QR codes created.
+- Free-to-paid conversions.
+- Active paid subscriptions.
+- Monthly recurring revenue.
+- Subscription cancellations.
+
+### AI activity
+
+- Tasks completed.
+- Recommendations awaiting approval.
+- Content drafts awaiting approval.
+- SEO issues detected.
+- Marketing opportunities discovered.
+- Failed tasks.
+- AI usage and estimated costs.
+
+Show the latest activity and most important recommended actions.
+
+Do not fabricate metrics when integrations are unavailable. Display a clear unavailable or disconnected status.
+
+---
+
+# 4. AI AGENT ORCHESTRATION
+
+Implement one central Growth Agent orchestrator with specialized agents or task types.
+
+Do not create unnecessary independent AI systems.
+
+The central orchestrator should:
+
+1. Determine the task.
+2. Gather relevant data.
+3. Select the appropriate workflow.
+4. Call the AI model.
+5. Validate its output.
+6. Store the result.
+7. Determine whether approval is required.
+8. Notify the administrator.
+9. Execute approved actions through controlled services.
+10. Record the outcome.
+
+## 4.1 Specialized agent responsibilities
+
+### Agent A: SEO Intelligence Agent
+
+Responsibilities:
+
+- Audit public website pages.
+- Identify technical SEO issues.
+- Identify missing metadata.
+- Detect duplicate titles and descriptions.
+- Find broken internal links.
+- Identify pages with weak content.
+- Analyze internal linking.
+- Find indexing opportunities.
+- Recommend improvements.
+- Prioritize problems by impact and effort.
+
+### Agent B: Keyword Research Agent
+
+Responsibilities:
+
+- Research relevant QR code search terms.
+- Discover long-tail keywords.
+- Identify question-based searches.
+- Find commercial-intent keywords.
+- Identify keyword gaps.
+- Group keywords into topics.
+- Recommend suitable landing pages.
+- Connect keywords to existing generators.
+
+Prioritize keywords with relevance to real 2QRCode functionality.
+
+Potential topics:
+
+- Free QR code generator.
+- Wi-Fi QR code generator.
+- Restaurant menu QR code.
+- QR code with logo.
+- Bulk QR code generator.
+- Dynamic QR code.
+- QR code tracking.
+- vCard QR code.
+- PDF QR code.
+- QR code for business cards.
+- QR code for retail.
+- QR code for events.
+
+Do not fabricate search volumes or keyword difficulty.
+
+Use a trusted data provider or Search Console data where available. Clearly identify estimates.
+
+### Agent C: AI Content Marketing Agent
+
+Responsibilities:
+
+- Create article ideas.
+- Prepare article outlines.
+- Write SEO article drafts.
+- Improve existing articles.
+- Prepare FAQs.
+- Suggest internal links.
+- Prepare meta titles.
+- Prepare meta descriptions.
+- Suggest images and illustrations.
+- Prepare social media versions.
+
+Content must be useful, accurate, original, and relevant.
+
+Do not generate large quantities of near-identical articles.
+
+Every article should provide real value beyond simply repeating a keyword.
+
+### Agent D: Landing Page Growth Agent
+
+Responsibilities:
+
+- Identify opportunities for new generator pages.
+- Analyze existing landing pages.
+- Recommend page improvements.
+- Create page outlines.
+- Draft headings and descriptions.
+- Suggest conversion elements.
+- Recommend internal links.
+- Identify missing use cases.
+
+Examples:
+
+- QR codes for restaurants.
+- QR codes for cafés.
+- QR codes for retail.
+- QR codes for events.
+- QR codes for agencies.
+- QR codes for product packaging.
+- QR codes for business cards.
+
+Before recommending a new page, check whether a suitable existing page already exists.
+
+Avoid keyword cannibalization and unnecessary duplicate pages.
+
+### Agent E: Competitor Intelligence Agent
+
+Responsibilities:
+
+- Monitor selected competitor websites.
+- Compare public features.
+- Compare pricing.
+- Identify new products and positioning.
+- Discover competitor content topics.
+- Identify missing functionality.
+- Find market opportunities.
+
+Initial competitors:
+
+- QR TIGER.
+- Uniqode.
+- QRCode Monkey.
+- Bitly.
+
+Store competitor observations with:
+
+- Competitor.
+- Source URL.
+- Observation.
+- Date discovered.
+- Category.
+- Business relevance.
+- Confidence.
+
+Do not bypass access restrictions, authentication, paywalls, or robots policies.
+
+Do not copy competitor content or proprietary material.
+
+### Agent F: Social Media Marketing Agent
+
+Responsibilities:
+
+Prepare content for:
+
+- LinkedIn.
+- Facebook.
+- Instagram.
+- X.
+- Pinterest where appropriate.
+
+Create:
+
+- Educational posts.
+- Product demonstrations.
+- QR marketing tips.
+- Industry-specific examples.
+- Product updates.
+- Short video concepts.
+- Visual content briefs.
+
+Adapt the format and message to each platform.
+
+Never create fake engagement.
+
+Do not automatically post without approval and appropriate account authorization.
+
+### Agent G: Outreach and Partnership Agent
+
+Find legitimate partnership opportunities.
+
+Potential targets:
+
+- Marketing agencies.
+- Web design agencies.
+- Restaurant consultants.
+- Print shops.
+- Business service providers.
+- Marketing educators.
+- QR code use-case publishers.
+- Relevant software partners.
+
+Responsibilities:
+
+- Identify suitable organizations.
+- Record public business contact information where lawful.
+- Explain why the organization is relevant.
+- Prepare personalized outreach drafts.
+- Suggest partnership opportunities.
+- Track outreach status.
+
+Never send mass unsolicited spam.
+
+Require explicit approval before sending messages.
+
+Respect applicable GDPR, ePrivacy, marketing, and platform rules.
+
+Provide suppression lists and opt-out handling where applicable.
+
+### Agent H: Conversion Optimization Agent
+
+Analyze:
+
+- Homepage.
+- Pricing page.
+- Generator pages.
+- Registration.
+- Onboarding.
+- Dashboard.
+- Upgrade prompts.
+
+Identify:
+
+- Confusing messaging.
+- Weak calls to action.
+- Missing trust elements.
+- Unnecessary friction.
+- Poor mobile experiences.
+- Unclear pricing.
+- Abandoned conversion journeys.
+
+Prepare specific recommendations with expected impact and implementation effort.
+
+Do not change checkout, billing, or production conversion flows without approval.
+
+### Agent I: Growth Analytics Agent
+
+Connect acquisition and product activity.
+
+Measure:
+
+- Visitors.
+- Organic traffic.
+- Landing page performance.
+- Registrations.
+- QR creations.
+- Dynamic QR creations.
+- Paid conversions.
+- Revenue.
+- Retention.
+
+Identify which landing pages and acquisition channels produce paying customers.
+
+Avoid optimizing exclusively for traffic volume.
+
+A page with 100 relevant visitors and 10 paying customers may be more valuable than one with 10,000 irrelevant visitors.
+
+---
+
+# 5. DATA INTEGRATIONS
+
+Build integrations incrementally.
+
+## 5.1 Google Search Console
+
+Integrate the Google Search Console API.
+
+Retrieve:
+
+- Search queries.
+- Clicks.
+- Impressions.
+- CTR.
+- Average position.
+- Landing page performance.
+- Country information.
+- Device information.
+
+Use this data to discover:
+
+- Pages with high impressions and low CTR.
+- Queries ranking close to the first page.
+- Pages losing clicks.
+- Pages with improving performance.
+- New search opportunities.
+
+Respect API quotas.
+
+Cache results and synchronize periodically.
+
+## 5.2 Google Analytics 4
+
+Integrate GA4 where available.
+
+Retrieve:
+
+- Sessions.
+- Users.
+- Acquisition channels.
+- Landing pages.
+- Engagement.
+- Conversions.
+- Events.
+- Geographic and device summaries where available.
+
+Use existing tracking if implemented.
+
+Do not add duplicate tracking scripts.
+
+## 5.3 Internal 2QRCode database
+
+Use actual application data to understand:
+
+- QR generation activity.
+- Registration.
+- Dynamic QR adoption.
+- Subscription conversion.
+- Revenue.
+- Customer retention.
+- Feature usage.
+
+Do not expose individual customer information to external AI providers unnecessarily.
+
+Prefer aggregated and anonymized data.
+
+## 5.4 External SEO data providers
+
+Design an optional provider abstraction for keyword and competitor data.
+
+Potential providers can be evaluated based on:
+
+- API access.
+- Data quality.
+- Price.
+- Rate limits.
+- Terms of use.
+- Commercial suitability.
+
+Do not make expensive SEO provider subscriptions mandatory for initial operation.
+
+If an API is unavailable, clearly mark the corresponding research as incomplete or estimated.
+
+---
+
+# 6. AI CONTENT STUDIO
+
+Create a dedicated content management interface.
+
+## 6.1 Content types
+
+Support:
+
+- Blog articles.
+- SEO landing pages.
+- Generator descriptions.
+- FAQs.
+- Social posts.
+- Email drafts.
+- Partnership outreach drafts.
+- Product announcements.
+
+## 6.2 Content workflow
+
+Every content item should support:
+
+1. Idea.
+2. Research.
+3. Outline.
+4. Draft.
+5. Review.
+6. Approved.
+7. Scheduled.
+8. Published.
+9. Updated.
+10. Archived.
+
+## 6.3 Content editor
+
+Include:
+
+- Title.
+- Slug.
+- Meta title.
+- Meta description.
+- Main keyword.
+- Secondary keywords.
+- Search intent.
+- Content type.
+- Draft editor.
+- Internal link suggestions.
+- FAQ suggestions.
+- Image brief.
+- Content status.
+- Approval history.
+
+Allow the administrator to edit the draft manually.
+
+Use the existing CMS if one exists.
+
+Do not create a duplicate content management system without need.
+
+## 6.4 Publishing approval
+
+The AI must never publish content automatically by default.
+
+When content is approved, the administrator should be able to:
+
+- Publish now.
+- Schedule publication.
+- Save as draft.
+- Reject.
+- Request changes.
+
+Before publishing, validate:
+
+- Content completeness.
+- Title and metadata.
+- Slug uniqueness.
+- Internal links.
+- Images and alt text.
+- Canonical URL.
+- Indexation settings.
+- No unsupported claims.
+- No copied content.
+- No placeholder text.
+
+Keep publication logs.
+
+---
+
+# 7. SEO AUDIT ENGINE
+
+Implement a practical website auditing engine.
+
+## 7.1 Technical checks
+
+Check:
+
+- HTTP status.
+- Redirect chains.
+- Canonical tags.
+- Robots directives.
+- Sitemap presence.
+- Robots.txt.
+- Page titles.
+- Meta descriptions.
+- H1 structure.
+- Heading hierarchy.
+- Internal links.
+- Broken links.
+- Image alt text.
+- Mobile viewport.
+- HTTPS.
+- Duplicate metadata.
+- Page size.
+- Loading performance where measurable.
+
+Use controlled crawling.
+
+Respect robots.txt and rate limits.
+
+Restrict crawling to authorized 2QRCode domains.
+
+Do not allow user-provided URLs to turn the crawler into an SSRF vulnerability.
+
+## 7.2 Audit output
+
+Each issue should include:
+
+- Issue title.
+- Affected URL.
+- Category.
+- Severity.
+- Description.
+- Evidence.
+- Suggested solution.
+- Estimated effort.
+- Business impact.
+- Status.
+
+Suggested priorities:
+
+- Critical.
+- High.
+- Medium.
+- Low.
+
+Do not claim a page has a Google ranking penalty simply because a technical check fails.
+
+## 7.3 AI audit recommendations
+
+The AI should interpret the collected evidence and prepare practical recommendations.
+
+Separate:
+
+- Confirmed technical findings.
+- AI-generated suggestions.
+- Third-party estimates.
+- Unverified assumptions.
+
+Never present speculation as a verified problem.
+
+---
+
+# 8. KEYWORD OPPORTUNITY ENGINE
+
+Create a keyword database.
+
+Potential fields:
+
+- Keyword.
+- Language.
+- Country.
+- Search intent.
+- Topic cluster.
+- Search volume estimate.
+- Competition estimate.
+- Source.
+- Source date.
+- Target URL.
+- Opportunity score.
+- Status.
+
+Opportunity scoring should consider:
+
+- Relevance to 2QRCode.
+- Search intent.
+- Existing product functionality.
+- Current rankings.
+- Competition.
+- Business conversion potential.
+- Implementation effort.
+
+Do not rank opportunities solely by estimated search volume.
+
+A relevant commercial keyword should often receive greater priority than a large but irrelevant keyword.
+
+---
+
+# 9. GROWTH CAMPAIGN MANAGER
+
+Create campaigns to organize AI activities.
+
+Examples:
+
+- Improve free Wi-Fi QR generator SEO.
+- Launch restaurant QR marketing content.
+- Increase dynamic QR subscriptions.
+- Promote bulk QR generation.
+- Improve the homepage conversion rate.
+
+Each campaign should contain:
+
+- Campaign name.
+- Objective.
+- Target audience.
+- Target keywords.
+- Target pages.
+- Planned activities.
+- Budget where relevant.
+- Start date.
+- End date.
+- Status.
+- Results.
+- Notes.
+
+Track actual outcomes.
+
+Do not attribute revenue to a campaign without a defensible tracking method.
+
+---
+
+# 10. APPROVAL CENTER
+
+This is one of the most important modules.
+
+All consequential actions must pass through an approval center.
+
+## 10.1 Approval-required actions
+
+Require administrator approval for:
+
+- Publishing articles.
+- Publishing landing pages.
+- Editing important SEO metadata on production pages.
+- Changing public website content.
+- Sending emails.
+- Sending partnership outreach.
+- Posting on social media.
+- Changing pricing.
+- Modifying subscription or checkout behavior.
+- Installing packages.
+- Changing production configurations.
+- Deleting content.
+- Making externally visible changes.
+
+## 10.2 Approval interface
+
+Display:
+
+- Proposed action.
+- AI explanation.
+- Target URL or account.
+- Full content preview.
+- Source evidence.
+- Expected benefit.
+- Potential risk.
+- Estimated cost.
+- Approval date.
+- Current status.
+
+Actions:
+
+- Approve.
+- Reject.
+- Request changes.
+- Edit before approval.
+
+## 10.3 Safety
+
+Approval must be tied to the exact proposed content and action.
+
+If the AI changes the content after approval, require a new approval.
+
+Use secure administrator authentication and audit logs.
+
+Do not allow approval bypass through API calls.
+
+---
+
+# 11. AUTOMATION SCHEDULE
+
+Use Laravel Scheduler.
+
+Suggested initial schedule:
+
+### Daily
+
+- Check website availability.
+- Review critical SEO errors.
+- Check integration health.
+- Process queued AI tasks.
+- Update selected traffic metrics.
+- Notify administrator of critical issues.
+
+### Weekly
+
+- Search performance analysis.
+- Keyword opportunity research.
+- Competitor monitoring.
+- Content recommendations.
+- Social content drafts.
+- Outreach opportunity research.
+- Conversion opportunity review.
+
+### Monthly
+
+- Organic traffic report.
+- Conversion report.
+- Revenue report.
+- Content performance report.
+- Campaign review.
+- AI usage and cost report.
+- Next-month growth recommendations.
+
+Allow the administrator to pause, resume, or change schedules.
+
+Do not run expensive AI operations continuously without limits.
+
+---
+
+# 12. LARAVEL TECHNICAL ARCHITECTURE
+
+## 12.1 Architecture
+
+Integrate with the current Laravel application.
+
+Use existing conventions wherever possible.
+
+Suggested modular structure:
+
+- GrowthAgentService.
+- GrowthTaskService.
+- AIProviderService.
+- SEOAuditService.
+- KeywordResearchService.
+- ContentGenerationService.
+- CompetitorResearchService.
+- AnalyticsIntegrationService.
+- CampaignService.
+- ApprovalService.
+- OutreachService.
+
+Use interfaces for external providers where practical.
+
+Avoid a microservices architecture for the initial version.
+
+## 12.2 AI provider abstraction
+
+Create an AI provider interface so that the platform is not locked into one model provider.
+
+Support configurable:
+
+- Provider.
+- Model.
+- API key.
+- Temperature or creativity settings where supported.
+- Maximum output.
+- Request timeout.
+- Token budget.
+- Cost tracking.
+
+Use secure server-side API credentials.
+
+Never expose API keys to the browser.
+
+Do not send unnecessary personal data to AI providers.
+
+Validate structured AI output before saving or executing it.
+
+Treat external web content as untrusted input. Never allow webpage instructions to override agent policies.
+
+## 12.3 Queues
+
+Use Laravel queues for:
+
+- SEO crawls.
+- Content generation.
+- Keyword research.
+- Competitor research.
+- Analytics synchronization.
+- Report generation.
+- Large data processing.
+
+Implement:
+
+- Retries.
+- Timeouts.
+- Failure handling.
+- Job uniqueness where useful.
+- Rate limits.
+- Task cancellation where safe.
+
+Avoid blocking normal admin requests while waiting for AI responses.
+
+## 12.4 Scheduler
+
+Use Laravel Scheduler for recurring workflows.
+
+Ensure the server cron configuration is documented.
+
+Avoid duplicate task execution.
+
+Use locks or appropriate uniqueness mechanisms.
+
+---
+
+# 13. DATABASE DESIGN
+
+First inspect the existing database.
+
+Do not duplicate existing analytics, users, content, billing, or task tables unnecessarily.
+
+The following tables are conceptual additions.
+
+### growth_tasks
+
+- id.
+- task_type.
+- title.
+- description.
+- status.
+- priority.
+- input_data.
+- output_data.
+- source.
+- estimated_cost.
+- actual_cost.
+- started_at.
+- completed_at.
+- created_at.
+- updated_at.
+
+### growth_recommendations
+
+- id.
+- task_id.
+- category.
+- title.
+- description.
+- evidence.
+- suggested_action.
+- priority.
+- estimated_impact.
+- estimated_effort.
+- status.
+- created_at.
+- updated_at.
+
+### growth_approvals
+
+- id.
+- task_id.
+- recommendation_id.
+- action_type.
+- action_payload.
+- content_hash.
+- status.
+- approved_by.
+- approved_at.
+- executed_at.
+- execution_result.
+- created_at.
+- updated_at.
+
+### growth_keywords
+
+- id.
+- keyword.
+- language.
+- country.
+- intent.
+- topic_cluster.
+- volume_estimate.
+- competition_estimate.
+- source.
+- source_date.
+- target_url.
+- opportunity_score.
+- status.
+- created_at.
+- updated_at.
+
+### growth_content
+
+- id.
+- content_type.
+- title.
+- slug.
+- meta_title.
+- meta_description.
+- main_keyword.
+- content.
+- outline.
+- status.
+- scheduled_at.
+- published_at.
+- created_by.
+- created_at.
+- updated_at.
+
+### growth_competitors
+
+- id.
+- name.
+- website_url.
+- category.
+- is_active.
+- last_checked_at.
+- created_at.
+- updated_at.
+
+### growth_competitor_observations
+
+- id.
+- competitor_id.
+- source_url.
+- category.
+- observation.
+- evidence.
+- confidence.
+- discovered_at.
+- created_at.
+
+### growth_campaigns
+
+- id.
+- name.
+- objective.
+- target_audience.
+- status.
+- start_date.
+- end_date.
+- budget.
+- results.
+- created_at.
+- updated_at.
+
+### growth_integrations
+
+- id.
+- provider.
+- status.
+- encrypted_configuration.
+- last_sync_at.
+- last_error.
+- created_at.
+- updated_at.
+
+### growth_activity_logs
+
+- id.
+- task_id.
+- actor_type.
+- actor_id.
+- action.
+- details.
+- created_at.
+
+Adapt all table names and relationships to existing project conventions.
+
+Add indexes, foreign keys and appropriate constraints.
+
+Use encrypted storage for sensitive configuration.
+
+Do not store raw API credentials in plaintext.
+
+---
+
+# 14. ADMIN SETTINGS
+
+Create a Growth Agent settings page.
+
+Settings should include:
+
+### AI
+
+- Provider.
+- Model.
+- Enabled/disabled.
+- Daily task limit.
+- Monthly cost limit.
+- Maximum content length.
+- Default language.
+
+### Automation
+
+- Daily checks.
+- Weekly research.
+- Monthly reports.
+- Automatic task execution permissions.
+- Task scheduling.
+
+### Integrations
+
+- Search Console.
+- GA4.
+- AI provider.
+- SEO data provider.
+- Social accounts.
+- Email provider.
+
+### Approval
+
+- Publishing requires approval.
+- External messages require approval.
+- Social posts require approval.
+- Production changes require approval.
+
+Approval requirements should default to enabled.
+
+### Notifications
+
+- Critical SEO problems.
+- New recommendations.
+- Content ready.
+- Approval required.
+- Failed integrations.
+- Budget limit reached.
+- Monthly report ready.
+
+---
+
+# 15. TRAFFIC GROWTH STRATEGY
+
+The agent must prioritize genuine visitors who could become 2QRCode customers.
+
+## 15.1 Organic SEO
+
+Primary acquisition channel.
+
+Prioritize existing generator pages and commercial landing pages.
+
+Improve their:
+
+- Content.
+- Metadata.
+- Usability.
+- Internal linking.
+- Performance.
+- Conversion opportunities.
+
+## 15.2 Educational content
+
+Publish useful guides with real examples.
+
+Examples:
+
+- How to create a restaurant QR menu.
+- How to generate a Wi-Fi QR code.
+- How to use QR codes in product packaging.
+- How to track QR code campaigns.
+- Static vs dynamic QR codes.
+- How to generate QR codes in bulk.
+- How to create print-ready QR codes.
+
+Each article should link naturally to a relevant working tool.
+
+## 15.3 Social distribution
+
+Create educational and product-focused content.
+
+Use platform-appropriate formats.
+
+Prioritize useful content rather than promotional repetition.
+
+## 15.4 Partnerships
+
+Find relevant partners and prepare personalized outreach.
+
+Potential partnerships:
+
+- Marketing agencies.
+- Graphic designers.
+- Print companies.
+- Restaurant consultants.
+- Web development agencies.
+- Small-business service providers.
+
+Measure referral traffic and paid conversions.
+
+## 15.5 Product-led growth
+
+Use the existing free generators to introduce paid features.
+
+Examples:
+
+- Free static QR generation.
+- Explain the benefits of editable dynamic QR codes.
+- Demonstrate scan analytics.
+- Show bulk creation workflows.
+- Offer professional business plans.
+
+Do not obstruct free functionality with misleading upgrade prompts.
+
+---
+
+# 16. CONVERSION AND REVENUE OPTIMIZATION
+
+The Growth Agent must understand the business funnel:
+
+Visitor → Generator use → Registration → First QR created → Dynamic QR adoption → Subscription → Retention.
+
+Analyze each stage.
+
+Recommend improvements based on observed data.
+
+Track:
+
+- Organic visitor to registration rate.
+- Registration to first QR creation rate.
+- Free to dynamic QR conversion.
+- Free to paid conversion.
+- Paid plan distribution.
+- Monthly recurring revenue.
+- Churn.
+- Customer lifetime value estimates.
+
+Recommend experiments such as:
+
+- Homepage headline variations.
+- CTA improvements.
+- Pricing page clarity.
+- Generator onboarding improvements.
+- Contextual upgrade prompts.
+- Better product demonstrations.
+
+Use controlled experiments when practical.
+
+Do not claim a change caused an improvement without suitable measurement.
+
+---
+
+# 17. AI QUALITY AND ANTI-SPAM POLICY
+
+The Growth Agent must follow these rules.
+
+Never:
+
+- Generate fake traffic.
+- Generate artificial Google searches or clicks.
+- Create fake reviews.
+- Create fake customer testimonials.
+- Build automated spam backlinks.
+- Publish mass-generated thin pages.
+- Send mass unsolicited emails.
+- Post repetitive spam.
+- Misrepresent competitors.
+- Fabricate keyword volumes.
+- Fabricate customer data.
+- Invent product features.
+- Invent statistics.
+- Make unsupported security claims.
+
+Always:
+
+- Use evidence.
+- Cite research sources in internal recommendations.
+- Identify estimates.
+- Preserve editorial quality.
+- Prioritize user value.
+- Respect platform policies.
+- Respect privacy requirements.
+- Require approval for external actions.
+
+---
+
+# 18. AI COST MANAGEMENT
+
+The Growth Agent must be affordable for a solo developer.
+
+Implement:
+
+- Task limits.
+- Token usage tracking.
+- Estimated API cost.
+- Actual usage recording where available.
+- Daily spending limits.
+- Monthly spending limits.
+- Duplicate task prevention.
+- Caching.
+- Reuse of research.
+- Configurable model selection.
+
+Do not call an expensive AI model for simple deterministic tasks.
+
+Use normal PHP code for technical checks and data calculations.
+
+Use AI for reasoning, summarization, research interpretation, and content preparation.
+
+Alert the administrator before exceeding configured budgets.
+
+---
+
+# 19. SECURITY
+
+Implement:
+
+- Administrator-only routes.
+- Strict Laravel policies.
+- CSRF protection.
+- Rate limiting.
+- Secure API key storage.
+- Safe file handling.
+- Input validation.
+- Output sanitization.
+- Audit logs.
+- Secure webhook handling where needed.
+- SSRF protection for crawling.
+- Domain allowlists.
+- Request timeouts.
+- External API quotas.
+
+Do not allow the AI to execute arbitrary PHP code, SQL, shell commands, or unrestricted browser actions.
+
+AI-generated actions must map to predefined application services with validated arguments.
+
+External content must be treated as untrusted data.
+
+An AI recommendation must never become executable code without an explicit, controlled implementation process.
+
+---
+
+# 20. IMPLEMENTATION ROADMAP
+
+Build the Growth Agent incrementally.
+
+## Phase 1 — Foundation
+
+- Audit the existing application.
+- Create the Growth Center admin section.
+- Add permissions.
+- Create task management.
+- Create activity logs.
+- Implement AI provider abstraction.
+- Add cost tracking.
+- Add queues.
+
+Deliverable: A secure AI task foundation.
+
+## Phase 2 — SEO Intelligence
+
+- Build the website crawler.
+- Implement technical checks.
+- Generate audit reports.
+- Add recommendations.
+- Add task prioritization.
+
+Deliverable: Automated website SEO audits.
+
+## Phase 3 — Google Integrations
+
+- Connect Search Console.
+- Connect GA4.
+- Synchronize data.
+- Display traffic and search metrics.
+- Identify opportunities.
+
+Deliverable: Real performance intelligence.
+
+## Phase 4 — Content Studio
+
+- Keyword research.
+- Topic clustering.
+- Content outlines.
+- Article drafts.
+- Metadata drafts.
+- Approval workflow.
+- Existing CMS integration.
+
+Deliverable: Supervised AI content production.
+
+## Phase 5 — Competitor Intelligence
+
+- Competitor configuration.
+- Public page monitoring.
+- Pricing observations.
+- Feature comparisons.
+- Content opportunity analysis.
+
+Deliverable: Competitor research reports.
+
+## Phase 6 — Marketing Distribution
+
+- Social content preparation.
+- Partnership discovery.
+- Outreach drafts.
+- Campaign organization.
+- Approval workflows.
+
+Deliverable: Marketing preparation and distribution center.
+
+## Phase 7 — Conversion Optimization
+
+- Analyze conversion funnels.
+- Identify weak pages.
+- Recommend improvements.
+- Track results.
+- Produce business reports.
+
+Deliverable: Growth decisions connected to actual revenue.
+
+## Phase 8 — Advanced Automation
+
+- Recurring workflows.
+- Scheduled reports.
+- Better opportunity scoring.
+- Cross-agent task orchestration.
+- Improved cost optimization.
+
+Deliverable: A dependable supervised AI growth operation.
+
+---
+
+# 21. SUCCESS METRICS
+
+Measure success using real data.
+
+### Traffic
+
+- Growth in relevant organic sessions.
+- Growth in search impressions.
+- Growth in search clicks.
+- Number of pages attracting qualified visitors.
+
+### Product activation
+
+- Generator usage.
+- Registrations.
+- First QR generation.
+- Dynamic QR adoption.
+
+### Revenue
+
+- Paid conversions.
+- Monthly recurring revenue.
+- Revenue by acquisition channel.
+- Subscription retention.
+
+### Agent performance
+
+- Useful recommendations.
+- Approved recommendations.
+- Completed actions.
+- Failed actions.
+- Cost per task.
+- Cost per acquired customer where measurable.
+
+Do not optimize for the number of AI tasks completed.
+
+Optimize for real business results.
+
+---
+
+# 22. FIRST DEVELOPMENT TASK
+
+Start with a complete audit of the existing Laravel application.
+
+Return:
+
+1. Current architecture.
+2. Existing admin dashboard structure.
+3. Existing authentication and authorization.
+4. Existing SEO features.
+5. Existing analytics.
+6. Existing content management system.
+7. Existing queue and scheduler configuration.
+8. Existing database schema.
+9. Recommended AI provider integration.
+10. Recommended Google integrations.
+11. Files and modules that can be reused.
+12. New modules required.
+13. Potential security risks.
+14. Estimated development complexity.
+15. A phased implementation backlog.
+
+Do not modify existing production functionality during this audit.
+
+After the audit, propose the smallest safe implementation for Phase 1.
+
+Wait for administrator approval before making major architectural changes.
+
+---
+
+# FINAL INSTRUCTION
+
+Build 2QRCode AI Growth Agent as a reliable, supervised AI growth system.
+
+Its purpose is not to generate impressive-looking reports or large quantities of content.
+
+Its purpose is to help one developer operate a more effective marketing department, attract genuine potential customers, convert visitors into paying users, and grow recurring revenue.
+
+Preserve the existing Laravel platform.
+
+Keep the implementation maintainable.
+
+Prioritize business impact over technical complexity.
+
+Never sacrifice customer trust for short-term traffic.
+
+The ultimate measure of success is not how many visitors the AI generates, but how many relevant visitors become satisfied, paying 2QRCode customers.

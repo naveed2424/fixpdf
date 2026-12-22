@@ -8,4 +8,5 @@ coverage/
 !.env.example
 bun.lock
 .aistudio/
+growth-agent/.data/
 
