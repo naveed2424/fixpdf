@@ -42,7 +42,7 @@ export const ImageToBase64Tool: React.FC = () => {
           e.preventDefault();
           if (e.dataTransfer.files?.[0]) handleFile(e.dataTransfer.files[0]);
         }}
-        className="block rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 bg-slate-50 dark:bg-slate-900/50 p-8 text-center cursor-pointer"
+        className="block rounded-2xl border-2 border-dashed border-[#cbb68d] hover:border-emerald-700 bg-[#fbf7ef] p-8 text-center cursor-pointer"
       >
         <input
           type="file"
@@ -52,26 +52,26 @@ export const ImageToBase64Tool: React.FC = () => {
             if (e.target.files?.[0]) handleFile(e.target.files[0]);
           }}
         />
-        <UploadCloud className="w-8 h-8 text-blue-600 dark:text-sky-400 mx-auto mb-2" />
-        <p className="text-sm font-bold text-slate-900 dark:text-white">
+        <UploadCloud className="w-8 h-8 text-[#164e63] mx-auto mb-2" />
+        <p className="text-sm font-bold text-[#1f1b16]">
           {file ? `${file.name} (${formatFileSize(file.size)})` : 'Drop an image or icon to encode as Base64'}
         </p>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+        <p className="text-xs text-[#6d5f49] mt-1">
           Supports PNG, JPG, WebP, GIF, SVG, and ICO · Processed offline via FileReader
         </p>
       </label>
 
       {dataUri && file && (
-        <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4">
+        <div className="p-5 rounded-2xl border border-[#d8c6a2] bg-white space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="text-xs text-slate-600 dark:text-slate-300 tabular-nums">
+            <div className="text-xs text-[#544939] tabular-nums">
               Binary size: <strong>{formatFileSize(file.size)}</strong> · Base64 string length:{' '}
               <strong>{dataUri.length.toLocaleString()} chars</strong> (~33% Base64 encoding overhead)
             </div>
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer"
             >
               {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? 'Copied Snippet' : 'Copy Output'}</span>
@@ -93,8 +93,8 @@ export const ImageToBase64Tool: React.FC = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${
                   activeTab === tab.id
-                    ? 'bg-blue-600 text-white border-blue-600'
-                    : 'bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                    ? 'bg-emerald-700 text-white border-emerald-700'
+                    : 'bg-[#fbf7ef] text-[#3d3428] border-[#d8c6a2]'
                 }`}
               >
                 {tab.label}
@@ -103,9 +103,9 @@ export const ImageToBase64Tool: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
-            <div className="md:col-span-3 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex flex-col items-center justify-center">
+            <div className="md:col-span-3 p-3 rounded-xl border border-[#d8c6a2] bg-[#fbf7ef] flex flex-col items-center justify-center">
               <img src={dataUri} alt="Encoded preview" className="max-h-28 w-auto object-contain" />
-              <span className="text-[11px] font-mono text-slate-500 mt-2 inline-flex items-center gap-1">
+              <span className="text-[11px] font-mono text-[#6d5f49] mt-2 inline-flex items-center gap-1">
                 <Code2 className="w-3 h-3" />
                 <span>{file.type || 'image'}</span>
               </span>
@@ -114,7 +114,7 @@ export const ImageToBase64Tool: React.FC = () => {
               readOnly
               rows={6}
               value={outputText}
-              className="md:col-span-9 w-full p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 font-mono text-[11px] text-slate-700 dark:text-slate-300"
+              className="md:col-span-9 w-full p-3 rounded-xl border border-[#d8c6a2] bg-[#fbf7ef] font-mono text-[11px] text-[#3d3428]"
             />
           </div>
         </div>

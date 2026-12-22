@@ -290,27 +290,27 @@ export const WebsiteImageAuditTool: React.FC<WebsiteImageAuditToolProps> = ({ on
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-blue-200 dark:border-sky-500/30 bg-blue-50/70 dark:bg-sky-950/20 p-4 flex items-start gap-3">
-        <Info className="w-5 h-5 text-blue-600 dark:text-sky-400 shrink-0 mt-0.5" />
-        <div className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed space-y-1">
+      <div className="rounded-xl border border-[#9ab8cf] bg-[#e6f0f3] p-4 flex items-start gap-3">
+        <Info className="w-5 h-5 text-[#164e63] shrink-0 mt-0.5" />
+        <div className="text-xs text-[#3d3428] leading-relaxed space-y-1">
           <p>
-            <strong className="text-slate-900 dark:text-white">Focused Image Asset Audit:</strong> Inspects image dimensions, ALT text, legacy formats, and payload sizes. This is specifically an image asset audit—not a full technical SEO or multi-page crawl.
+            <strong className="text-[#1f1b16]">Focused Image Asset Audit:</strong> Inspects image dimensions, ALT text, legacy formats, and payload sizes. This is specifically an image asset audit—not a full technical SEO or multi-page crawl.
           </p>
-          <p className="text-slate-600 dark:text-slate-400">
+          <p className="text-[#544939]">
             Blocks localhost, private IPv4/IPv6 ranges, and cloud metadata hosts. Actual HTTP Content-Length measurements are marked <em>Measured</em>; potential format savings are marked <em>Estimated</em>.
           </p>
         </div>
       </div>
 
       {/* Mode Switcher */}
-      <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+      <div className="inline-flex p-1 rounded-xl bg-[#efe5d2] border border-[#d8c6a2]">
         <button
           type="button"
           onClick={() => setMode('url')}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
             mode === 'url'
-              ? 'bg-white dark:bg-slate-800 text-blue-700 dark:text-sky-300 shadow-xs'
-              : 'text-slate-600 dark:text-slate-400'
+              ? 'bg-white text-[#134252] shadow-xs'
+              : 'text-[#544939]'
           }`}
         >
           <Globe className="w-3.5 h-3.5" />
@@ -321,8 +321,8 @@ export const WebsiteImageAuditTool: React.FC<WebsiteImageAuditToolProps> = ({ on
           onClick={() => setMode('html')}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
             mode === 'html'
-              ? 'bg-white dark:bg-slate-800 text-blue-700 dark:text-sky-300 shadow-xs'
-              : 'text-slate-600 dark:text-slate-400'
+              ? 'bg-white text-[#134252] shadow-xs'
+              : 'text-[#544939]'
           }`}
         >
           <FileCode2 className="w-3.5 h-3.5" />
@@ -337,12 +337,12 @@ export const WebsiteImageAuditTool: React.FC<WebsiteImageAuditToolProps> = ({ on
             value={urlInput}
             onChange={(e) => setUrlInput(e.target.value)}
             placeholder="https://example.com"
-            className="flex-1 px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+            className="flex-1 px-4 py-3 rounded-xl border border-[#cbb68d] bg-white text-sm text-[#1f1b16] focus:outline-none focus:border-emerald-700"
           />
           <button
             type="submit"
             disabled={isAuditing}
-            className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 dark:bg-sky-500 dark:hover:bg-sky-400 text-white font-semibold text-sm transition-colors disabled:opacity-60 cursor-pointer shrink-0"
+            className="px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm transition-colors disabled:opacity-60 cursor-pointer shrink-0"
           >
             {isAuditing ? 'Auditing...' : 'Run Image Audit'}
           </button>
@@ -354,19 +354,19 @@ export const WebsiteImageAuditTool: React.FC<WebsiteImageAuditToolProps> = ({ on
             value={baseUrlInput}
             onChange={(e) => setBaseUrlInput(e.target.value)}
             placeholder="Optional base URL (e.g. https://example.com) for relative image paths"
-            className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+            className="w-full px-4 py-2.5 rounded-xl border border-[#cbb68d] bg-white text-xs font-mono text-[#1f1b16] focus:outline-none focus:border-emerald-700"
           />
           <textarea
             rows={6}
             value={htmlInput}
             onChange={(e) => setHtmlInput(e.target.value)}
             placeholder='Paste page HTML snippet here, e.g. <img src="hero.png" />'
-            className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+            className="w-full px-4 py-3 rounded-xl border border-[#cbb68d] bg-white text-xs font-mono text-[#1f1b16] focus:outline-none focus:border-emerald-700"
           />
           <button
             type="submit"
             disabled={isAuditing}
-            className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 dark:bg-sky-500 dark:hover:bg-sky-400 text-white font-semibold text-sm transition-colors disabled:opacity-60 cursor-pointer"
+            className="px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm transition-colors disabled:opacity-60 cursor-pointer"
           >
             {isAuditing ? 'Inspecting HTML...' : 'Inspect Images in HTML'}
           </button>
@@ -374,15 +374,15 @@ export const WebsiteImageAuditTool: React.FC<WebsiteImageAuditToolProps> = ({ on
       )}
 
       {corsNotice && (
-        <div className="rounded-xl border border-amber-200 dark:border-amber-500/40 bg-amber-50 dark:bg-amber-950/30 p-4 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
-          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+        <div className="rounded-xl border border-[#d4a74b] bg-[#fff5d9] p-4 text-xs text-[#5b3f08] flex items-start gap-2.5">
+          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#7d4e08]" />
           <span>{corsNotice}</span>
         </div>
       )}
 
       {errorMsg && (
-        <div className="rounded-xl border border-rose-200 dark:border-rose-500/40 bg-rose-50 dark:bg-rose-950/30 p-4 text-xs text-rose-800 dark:text-rose-200 flex items-start gap-2.5">
-          <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" />
+        <div className="rounded-xl border border-[#dc9898] bg-[#fdecec] p-4 text-xs text-rose-800 flex items-start gap-2.5">
+          <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-[#9f1239]" />
           <span>{errorMsg}</span>
         </div>
       )}
@@ -391,27 +391,27 @@ export const WebsiteImageAuditTool: React.FC<WebsiteImageAuditToolProps> = ({ on
         <div className="space-y-5">
           {/* Summary Strip */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
-              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 block">Images Found</span>
-              <span className="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">{results.length}</span>
+            <div className="p-4 rounded-xl border border-[#d8c6a2] bg-[#fbf7ef]">
+              <span className="text-[11px] font-medium text-[#6d5f49] block">Images Found</span>
+              <span className="text-2xl font-extrabold text-[#1f1b16] tabular-nums">{results.length}</span>
             </div>
-            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
-              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 block">Missing ALT</span>
-              <span className="text-2xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">{missingAltCount}</span>
+            <div className="p-4 rounded-xl border border-[#d8c6a2] bg-[#fbf7ef]">
+              <span className="text-[11px] font-medium text-[#6d5f49] block">Missing ALT</span>
+              <span className="text-2xl font-extrabold text-[#7d4e08] tabular-nums">{missingAltCount}</span>
             </div>
-            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
-              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 block">Legacy Formats</span>
-              <span className="text-2xl font-extrabold text-blue-600 dark:text-sky-400 tabular-nums">{legacyFormatCount}</span>
+            <div className="p-4 rounded-xl border border-[#d8c6a2] bg-[#fbf7ef]">
+              <span className="text-[11px] font-medium text-[#6d5f49] block">Legacy Formats</span>
+              <span className="text-2xl font-extrabold text-[#164e63] tabular-nums">{legacyFormatCount}</span>
             </div>
-            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
-              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 block">Oversized Assets</span>
-              <span className="text-2xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums">{oversizedCount}</span>
+            <div className="p-4 rounded-xl border border-[#d8c6a2] bg-[#fbf7ef]">
+              <span className="text-[11px] font-medium text-[#6d5f49] block">Oversized Assets</span>
+              <span className="text-2xl font-extrabold text-[#9f1239] tabular-nums">{oversizedCount}</span>
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+          <div className="overflow-x-auto rounded-2xl border border-[#d8c6a2]">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 font-semibold border-b border-slate-200 dark:border-slate-800">
+              <thead className="bg-[#efe5d2] text-[#3d3428] font-semibold border-b border-[#d8c6a2]">
                 <tr>
                   <th className="p-3">Image Source</th>
                   <th className="p-3">Format</th>
@@ -420,14 +420,14 @@ export const WebsiteImageAuditTool: React.FC<WebsiteImageAuditToolProps> = ({ on
                   <th className="p-3">Findings</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-950">
+              <tbody className="divide-y divide-[#d8c6a2] bg-white">
                 {results.map((item, idx) => (
                   <tr key={idx}>
-                    <td className="p-3 max-w-xs truncate font-mono text-[11px] text-slate-800 dark:text-slate-200" title={item.src}>
+                    <td className="p-3 max-w-xs truncate font-mono text-[11px] text-[#1f1b16]" title={item.src}>
                       {item.src}
                     </td>
-                    <td className="p-3 font-mono font-semibold text-slate-900 dark:text-white">{item.format}</td>
-                    <td className="p-3 font-mono tabular-nums text-slate-700 dark:text-slate-300">
+                    <td className="p-3 font-mono font-semibold text-[#1f1b16]">{item.format}</td>
+                    <td className="p-3 font-mono tabular-nums text-[#3d3428]">
                       {item.naturalWidth
                         ? `${item.naturalWidth}×${item.naturalHeight}px`
                         : item.declaredWidth || item.declaredHeight
@@ -436,11 +436,11 @@ export const WebsiteImageAuditTool: React.FC<WebsiteImageAuditToolProps> = ({ on
                     </td>
                     <td className="p-3 tabular-nums">
                       <div className="space-y-0.5">
-                        <span className="block font-mono text-slate-800 dark:text-slate-200">
+                        <span className="block font-mono text-[#1f1b16]">
                           {item.measuredBytes ? `${formatFileSize(item.measuredBytes)} (Measured)` : 'Size hidden by CORS'}
                         </span>
                         {item.estimatedSavingsPercent > 0 && (
-                          <span className="block text-[11px] text-blue-600 dark:text-sky-400">
+                          <span className="block text-[11px] text-[#164e63]">
                             Est. ~{item.estimatedSavingsPercent}% WebP/AVIF reduction
                           </span>
                         )}
@@ -448,12 +448,12 @@ export const WebsiteImageAuditTool: React.FC<WebsiteImageAuditToolProps> = ({ on
                     </td>
                     <td className="p-3">
                       {item.issues.length === 0 ? (
-                        <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-medium">
+                        <span className="inline-flex items-center gap-1 text-emerald-800 font-medium">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           <span>Clean</span>
                         </span>
                       ) : (
-                        <ul className="space-y-1 text-[11px] text-amber-800 dark:text-amber-300">
+                        <ul className="space-y-1 text-[11px] text-amber-800">
                           {item.issues.map((issue, i) => (
                             <li key={i}>• {issue}</li>
                           ))}
@@ -466,13 +466,13 @@ export const WebsiteImageAuditTool: React.FC<WebsiteImageAuditToolProps> = ({ on
             </table>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
-            <span className="text-xs text-slate-600 dark:text-slate-300">
+          <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl border border-[#d8c6a2] bg-[#fbf7ef]">
+            <span className="text-xs text-[#544939]">
               Ready to resize, strip metadata, and convert flagged assets to WebP or AVIF?
             </span>
             <button
               onClick={() => onSelectToolSlug('optimization-studio')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold cursor-pointer"
             >
               <span>Open Image Optimization Studio</span>
               <ArrowRight className="w-3.5 h-3.5" />

@@ -80,32 +80,32 @@ export const PdfMergeTool: React.FC<PdfMergeToolProps> = ({ onBack, embedded = f
         <div className="flex items-center justify-between gap-4 mb-6">
           <button
             onClick={onBack}
-            className="inline-flex items-center gap-2 text-sm font-medium text-blue-600 dark:text-sky-400 hover:underline cursor-pointer"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#164e63] hover:underline cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
             <span>Back to All Tools</span>
           </button>
-          <span className="inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+          <span className="inline-flex items-center gap-1.5 text-xs text-[#544939]">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-800" />
             <span>Browser-Local PDF Merger</span>
           </span>
         </div>
       )}
 
-      <div className={embedded ? '' : 'rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm'}>
+      <div className={embedded ? '' : 'rounded-2xl border border-[#d8c6a2] bg-white p-6 sm:p-8 shadow-sm'}>
         {!embedded && (
           <div className="text-center max-w-xl mx-auto mb-8">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1f1b16] mb-2">
               Merge PDF Files
             </h1>
-            <p className="text-sm text-slate-600 dark:text-slate-300">
+            <p className="text-sm text-[#544939]">
               Combine multiple PDF files in any order inside your browser with zero uploads.
             </p>
           </div>
         )}
 
         {errorMsg && (
-          <div className="mb-4 p-3.5 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/30 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
+          <div className="mb-4 p-3.5 rounded-xl border border-[#dc9898] bg-[#fdecec] text-xs text-[#7a1f1f] flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{errorMsg}</span>
           </div>
@@ -118,7 +118,7 @@ export const PdfMergeTool: React.FC<PdfMergeToolProps> = ({ onBack, embedded = f
             e.preventDefault();
             if (e.dataTransfer.files) handleAddFiles(e.dataTransfer.files);
           }}
-          className="border-2 border-dashed border-sky-400/40 hover:border-sky-300 rounded-2xl p-8 text-center bg-sky-950/20 transition-all cursor-pointer group mb-6"
+          className="border-2 border-dashed border-[#9ab8cf] hover:border-emerald-700 rounded-2xl p-8 text-center bg-[#e6f0f3] transition-all cursor-pointer group mb-6"
           onClick={() => {
             const input = document.createElement('input');
             input.type = 'file';
@@ -131,21 +131,21 @@ export const PdfMergeTool: React.FC<PdfMergeToolProps> = ({ onBack, embedded = f
             input.click();
           }}
         >
-          <div className="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-400/30 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
-            <UploadCloud className="w-6 h-6 text-sky-400" />
+          <div className="w-12 h-12 rounded-xl bg-[#e6f0f3] border border-[#9ab8cf] flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
+            <UploadCloud className="w-6 h-6 text-[#164e63]" />
           </div>
-          <h3 className="text-base font-bold text-white mb-1">Click to select PDF files</h3>
-          <p className="text-xs text-slate-400 font-mono">or drag and drop multiple PDF files here</p>
+          <h3 className="text-base font-bold text-[#1f1b16] mb-1">Click to select PDF files</h3>
+          <p className="text-xs text-[#5c4f3d] font-mono">or drag and drop multiple PDF files here</p>
         </div>
 
         {/* File Queue List */}
         {files.length > 0 && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between font-mono text-xs text-slate-300 px-1">
+            <div className="flex items-center justify-between font-mono text-xs text-[#3d3428] px-1">
               <span>Selected PDFs ({files.length} files) — Drag or use arrows to reorder:</span>
               <button
                 onClick={() => setFiles([])}
-                className="text-red-400 hover:text-red-300 transition-colors cursor-pointer"
+                className="text-[#7a1f1f] hover:text-rose-900 transition-colors cursor-pointer"
               >
                 Clear All
               </button>
@@ -155,15 +155,15 @@ export const PdfMergeTool: React.FC<PdfMergeToolProps> = ({ onBack, embedded = f
               {files.map((file, idx) => (
                 <div
                   key={`${file.name}-${idx}`}
-                  className="flex items-center justify-between p-3 rounded-xl border border-sky-400/20 bg-slate-900/60 font-mono text-xs text-white"
+                  className="flex items-center justify-between p-3 rounded-xl border border-[#b8cfdf] bg-[#fbf7ef] font-mono text-xs text-[#1f1b16]"
                 >
                   <div className="flex items-center gap-3 overflow-hidden">
-                    <span className="w-6 h-6 rounded-full bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-300 font-bold shrink-0">
+                    <span className="w-6 h-6 rounded-full bg-[#d7e7ec] border border-[#9ab8cf] flex items-center justify-center text-[#164e63] font-bold shrink-0">
                       {idx + 1}
                     </span>
                     <div className="truncate">
                       <p className="truncate font-bold">{file.name}</p>
-                      <p className="text-[10px] text-slate-400">{formatFileSize(file.size)}</p>
+                      <p className="text-[10px] text-[#5c4f3d]">{formatFileSize(file.size)}</p>
                     </div>
                   </div>
 
@@ -171,22 +171,22 @@ export const PdfMergeTool: React.FC<PdfMergeToolProps> = ({ onBack, embedded = f
                     <button
                       disabled={idx === 0}
                       onClick={() => moveFile(idx, 'up')}
-                      className="p-1 rounded hover:bg-slate-800 disabled:opacity-30 cursor-pointer"
+                      className="p-1 rounded hover:bg-[#e7d9be] disabled:opacity-30 cursor-pointer"
                       title="Move Up"
                     >
-                      <ArrowUp className="w-3.5 h-3.5 text-slate-300" />
+                      <ArrowUp className="w-3.5 h-3.5 text-[#3d3428]" />
                     </button>
                     <button
                       disabled={idx === files.length - 1}
                       onClick={() => moveFile(idx, 'down')}
-                      className="p-1 rounded hover:bg-slate-800 disabled:opacity-30 cursor-pointer"
+                      className="p-1 rounded hover:bg-[#e7d9be] disabled:opacity-30 cursor-pointer"
                       title="Move Down"
                     >
-                      <ArrowDown className="w-3.5 h-3.5 text-slate-300" />
+                      <ArrowDown className="w-3.5 h-3.5 text-[#3d3428]" />
                     </button>
                     <button
                       onClick={() => removeFile(idx)}
-                      className="p-1 rounded hover:bg-red-500/20 text-red-400 cursor-pointer"
+                      className="p-1 rounded hover:bg-[#f9dada] text-[#7a1f1f] cursor-pointer"
                       title="Remove"
                     >
                       <Trash2 className="w-3.5 h-3.5" />

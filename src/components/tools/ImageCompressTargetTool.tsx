@@ -216,11 +216,11 @@ export const ImageCompressTargetTool: React.FC<ImageCompressTargetToolProps> = (
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 p-5 space-y-4">
+      <div className="rounded-xl border border-[#d8c6a2] bg-[#fbf7ef] p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span className="text-xs font-bold text-slate-900 dark:text-white block">Target File Size Ceiling</span>
-            <span className="text-[11px] text-slate-500 dark:text-slate-400">
+            <span className="text-xs font-bold text-[#1f1b16] block">Target File Size Ceiling</span>
+            <span className="text-[11px] text-[#6d5f49]">
               Note: Very small KB limits on high-resolution images may not always be achievable without noticeable loss.
             </span>
           </div>
@@ -235,8 +235,8 @@ export const ImageCompressTargetTool: React.FC<ImageCompressTargetToolProps> = (
                 }}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold tabular-nums border cursor-pointer transition-colors ${
                   !isCustom && targetKb === kb
-                    ? 'bg-blue-600 text-white border-blue-600'
-                    : 'bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700'
+                    ? 'bg-emerald-700 text-white border-emerald-700'
+                    : 'bg-white text-[#3d3428] border-[#cbb68d]'
                 }`}
               >
                 {kb} KB
@@ -247,8 +247,8 @@ export const ImageCompressTargetTool: React.FC<ImageCompressTargetToolProps> = (
               onClick={() => setIsCustom(true)}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
                 isCustom
-                  ? 'bg-blue-600 text-white border-blue-600'
-                  : 'bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700'
+                  ? 'bg-emerald-700 text-white border-emerald-700'
+                  : 'bg-white text-[#3d3428] border-[#cbb68d]'
               }`}
             >
               Custom KB
@@ -261,30 +261,30 @@ export const ImageCompressTargetTool: React.FC<ImageCompressTargetToolProps> = (
                 value={customKb}
                 onChange={(e) => setCustomKb(e.target.value)}
                 aria-label="Custom target kilobytes"
-                className="w-24 px-2.5 py-1.5 rounded-lg border border-blue-500 bg-white dark:bg-slate-950 text-xs font-mono text-slate-900 dark:text-white"
+                className="w-24 px-2.5 py-1.5 rounded-lg border border-emerald-700 bg-white text-xs font-mono text-[#1f1b16]"
               />
             )}
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-5 pt-2 border-t border-slate-200 dark:border-slate-800 text-xs">
+        <div className="flex flex-wrap items-center gap-5 pt-2 border-t border-[#d8c6a2] text-xs">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-slate-700 dark:text-slate-300">Format:</span>
+            <span className="font-semibold text-[#3d3428]">Format:</span>
             <select
               value={outputFormat}
               onChange={(e) => setOutputFormat(e.target.value as any)}
-              className="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-medium"
+              className="px-2.5 py-1 rounded-lg border border-[#cbb68d] bg-white text-xs font-medium"
             >
               <option value="jpg">JPG (Portal Universal)</option>
               <option value="webp">WebP (Smallest Footprint)</option>
             </select>
           </div>
-          <label className="inline-flex items-center gap-2 text-slate-700 dark:text-slate-300 cursor-pointer">
+          <label className="inline-flex items-center gap-2 text-[#3d3428] cursor-pointer">
             <input
               type="checkbox"
               checked={allowDownscale}
               onChange={(e) => setAllowDownscale(e.target.checked)}
-              className="accent-blue-600"
+              className="accent-emerald-700"
             />
             <span>Allow proportional dimension reduction if quality floor is reached</span>
           </label>
@@ -304,8 +304,8 @@ export const ImageCompressTargetTool: React.FC<ImageCompressTargetToolProps> = (
         }}
         className={`block rounded-2xl border-2 border-dashed p-8 text-center cursor-pointer transition-all ${
           isDraggingOver
-            ? 'border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/20 scale-[1.01]'
-            : 'border-slate-300 dark:border-slate-700 hover:border-blue-500 dark:hover:border-sky-400 bg-slate-50 dark:bg-slate-900/50'
+            ? 'border-emerald-700 bg-[#e5f3ec] scale-[1.01]'
+            : 'border-[#cbb68d] hover:border-emerald-700 bg-[#fbf7ef]'
         }`}
       >
         <input
@@ -319,13 +319,13 @@ export const ImageCompressTargetTool: React.FC<ImageCompressTargetToolProps> = (
             e.target.value = '';
           }}
         />
-        <UploadCloud className="w-8 h-8 text-blue-600 dark:text-sky-400 mx-auto mb-2" />
-        <p className="text-sm font-bold text-slate-900 dark:text-white">
+        <UploadCloud className="w-8 h-8 text-[#164e63] mx-auto mb-2" />
+        <p className="text-sm font-bold text-[#1f1b16]">
           {queue.length > 0
             ? `${queue.length} image(s) queued — drop or click to add more`
             : 'Select or drop multiple images to compress under target KB'}
         </p>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+        <p className="text-xs text-[#6d5f49] mt-1">
           JPG, PNG, or WebP · Simultaneous Web Worker Execution
         </p>
       </label>
@@ -362,7 +362,7 @@ export const ImageCompressTargetTool: React.FC<ImageCompressTargetToolProps> = (
               type="button"
               disabled={isRunning}
               onClick={handleCompress}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 dark:bg-sky-500 dark:hover:bg-sky-400 text-white font-bold text-sm cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm cursor-pointer disabled:opacity-60"
             >
               {isRunning && <RefreshCw className="w-4 h-4 animate-spin" />}
               <span>
@@ -378,7 +378,7 @@ export const ImageCompressTargetTool: React.FC<ImageCompressTargetToolProps> = (
               <button
                 type="button"
                 onClick={handleDownloadAllZip}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm cursor-pointer"
               >
                 <Archive className="w-4 h-4" />
                 <span>Download All ({completedResults.length}) ZIP</span>
@@ -389,21 +389,21 @@ export const ImageCompressTargetTool: React.FC<ImageCompressTargetToolProps> = (
       )}
 
       {errorMsg && (
-        <div className="rounded-xl border border-rose-200 dark:border-rose-500/40 bg-rose-50 dark:bg-rose-950/30 p-3 text-xs text-rose-700 dark:text-rose-200">
+        <div className="rounded-xl border border-[#dc9898] bg-[#fdecec] p-3 text-xs text-[#7a1f1f]">
           {errorMsg}
         </div>
       )}
 
       {inspectedResult && inspectedOrigUrl && (
-        <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 space-y-4">
+        <div className="p-5 rounded-2xl border border-[#d8c6a2] bg-white space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-xs">
               {inspectedItem?.extraMeta?.hitTarget !== false ? (
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-800 shrink-0" />
               ) : (
-                <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+                <AlertTriangle className="w-4 h-4 text-[#7d4e08] shrink-0" />
               )}
-              <span className="font-semibold text-slate-900 dark:text-white tabular-nums">
+              <span className="font-semibold text-[#1f1b16] tabular-nums">
                 {inspectedResult.convertedName}: {formatFileSize(inspectedResult.originalSize)} →{' '}
                 {formatFileSize(inspectedResult.convertedSize)} ({inspectedResult.width}×{inspectedResult.height}px
                 {inspectedItem?.extraMeta?.qualityUsed ? ` · quality ${inspectedItem.extraMeta.qualityUsed}%` : ''})
@@ -414,7 +414,7 @@ export const ImageCompressTargetTool: React.FC<ImageCompressTargetToolProps> = (
                 <select
                   value={activeCompareIdx}
                   onChange={(e) => setActiveCompareIdx(Number(e.target.value))}
-                  className="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs"
+                  className="px-2.5 py-1.5 rounded-lg border border-[#cbb68d] bg-white text-xs"
                 >
                   {queue.map((q, i) =>
                     q.results[0] ? (
@@ -428,7 +428,7 @@ export const ImageCompressTargetTool: React.FC<ImageCompressTargetToolProps> = (
               <button
                 type="button"
                 onClick={() => handleDownloadSingle(inspectedResult)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download</span>
@@ -437,7 +437,7 @@ export const ImageCompressTargetTool: React.FC<ImageCompressTargetToolProps> = (
           </div>
 
           {inspectedResult.note && (
-            <div className="rounded-lg border border-amber-200 dark:border-amber-500/40 bg-amber-50 dark:bg-amber-950/30 p-3 text-xs text-amber-900 dark:text-amber-200">
+            <div className="rounded-lg border border-[#d4a74b] bg-[#fff5d9] p-3 text-xs text-[#5b3f08]">
               {inspectedResult.note}
             </div>
           )}

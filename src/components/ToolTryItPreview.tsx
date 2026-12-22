@@ -333,20 +333,20 @@ export const ToolTryItPreview: React.FC<ToolTryItPreviewProps> = ({ tool, hasRea
   return (
     <div
       data-adsense-exclude="true"
-      className="mb-6 rounded-xl border border-emerald-500/30 bg-slate-950/85 overflow-hidden"
+      className="mb-6 rounded-xl border border-[#d8c6a2] bg-[#fbf7ef] overflow-hidden shadow-sm"
     >
       {/* Top Interactive Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-slate-900/90 border-b border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-[#efe5d2] border-b border-[#d8c6a2]">
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-[11px] font-mono font-bold text-emerald-300">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-700/15 border border-emerald-700/35 text-[11px] font-mono font-bold text-emerald-800">
             <Sparkles className="w-3 h-3" />
             <span>TRY IT</span>
           </span>
           <div>
-            <div className="text-xs sm:text-sm font-bold text-white">
+            <div className="text-xs sm:text-sm font-bold text-[#1f1b16]">
               Interactive {tool.fromFormat} → {tool.toFormat} Live Simulation
             </div>
-            <div className="text-[11px] font-mono text-slate-400">
+            <div className="text-[11px] font-mono text-[#5c4f3d]">
               Preview how {tool.name} processes a sample file before uploading your own
             </div>
           </div>
@@ -361,8 +361,8 @@ export const ToolTryItPreview: React.FC<ToolTryItPreviewProps> = ({ tool, hasRea
                 disabled={status === 'running'}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg font-mono text-xs font-bold transition-colors cursor-pointer ${
                   status === 'running'
-                    ? 'bg-slate-800 text-emerald-300 border border-emerald-500/30 cursor-wait'
-                    : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'
+                    ? 'bg-[#e7d9be] text-emerald-900 border border-emerald-700/35 cursor-wait'
+                    : 'bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm'
                 }`}
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
@@ -380,7 +380,7 @@ export const ToolTryItPreview: React.FC<ToolTryItPreviewProps> = ({ tool, hasRea
                   type="button"
                   onClick={handleReset}
                   title="Reset simulation"
-                  className="p-1.5 rounded-lg border border-slate-700 text-slate-300 hover:text-white hover:border-slate-500 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-lg border border-[#cbb68d] bg-white text-[#3d3428] hover:text-[#1f1b16] hover:border-[#9e8352] transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                 </button>
@@ -391,7 +391,7 @@ export const ToolTryItPreview: React.FC<ToolTryItPreviewProps> = ({ tool, hasRea
           <button
             type="button"
             onClick={() => setIsExpanded((prev) => !prev)}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-950 text-[11px] font-mono text-slate-300 hover:text-white cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#cbb68d] bg-white text-[11px] font-mono text-[#3d3428] hover:text-[#1f1b16] cursor-pointer"
           >
             <span>{isExpanded ? 'Hide' : 'Show'}</span>
             {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -404,7 +404,7 @@ export const ToolTryItPreview: React.FC<ToolTryItPreviewProps> = ({ tool, hasRea
           {/* Sample File Switcher */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-mono text-slate-400">Sample Input:</span>
+              <span className="text-[11px] font-mono text-[#5c4f3d]">Sample Input:</span>
               {presets.map((preset, idx) => (
                 <button
                   key={preset.id}
@@ -417,8 +417,8 @@ export const ToolTryItPreview: React.FC<ToolTryItPreviewProps> = ({ tool, hasRea
                   }}
                   className={`px-2.5 py-1 rounded-md text-[11px] font-mono transition-colors cursor-pointer ${
                     selectedPresetIdx === idx
-                      ? 'bg-sky-500/20 text-sky-300 border border-sky-400/50 font-semibold'
-                      : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200'
+                      ? 'bg-[#e6f0f3] text-[#134252] border border-[#1e5f74]/40 font-semibold'
+                      : 'bg-white text-[#5c4f3d] border border-[#d8c6a2] hover:text-[#1f1b16]'
                   }`}
                 >
                   {preset.label}
@@ -426,7 +426,7 @@ export const ToolTryItPreview: React.FC<ToolTryItPreviewProps> = ({ tool, hasRea
               ))}
             </div>
 
-            <span className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-400">
+            <span className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-800 font-medium">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Zero-Upload Demo Preview</span>
             </span>
@@ -435,20 +435,20 @@ export const ToolTryItPreview: React.FC<ToolTryItPreviewProps> = ({ tool, hasRea
           {/* 3-Column Visual Simulation Stage */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
             {/* Input Mockup */}
-            <div className="md:col-span-4 rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 flex flex-col justify-between">
+            <div className="md:col-span-4 rounded-xl border border-[#d8c6a2] bg-[#f4ebda] p-3.5 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#5c4f3d]">
                     1. Sample Source
                   </span>
-                  <span className="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300 font-mono text-[10px] font-bold">
+                  <span className="px-1.5 py-0.5 rounded bg-[#e6f0f3] text-[#134252] font-mono text-[10px] font-bold">
                     {tool.fromFormat}
                   </span>
                 </div>
 
                 {/* Mini Visual Wireframe Preview */}
-                <div className="rounded-lg border border-slate-800 bg-slate-950 p-3 mb-2.5 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 shrink-0">
+                <div className="rounded-lg border border-[#d8c6a2] bg-white p-3 mb-2.5 flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-[#e6f0f3] border border-[#1e5f74]/25 flex items-center justify-center text-[#164e63] shrink-0">
                     {activePreset.previewType === 'pdf' ? (
                       <FileText className="w-5 h-5" />
                     ) : activePreset.previewType === 'code' || activePreset.previewType === 'audit' ? (
@@ -460,64 +460,64 @@ export const ToolTryItPreview: React.FC<ToolTryItPreviewProps> = ({ tool, hasRea
                     )}
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-mono font-semibold text-white truncate">
+                    <div className="text-xs font-mono font-semibold text-[#1f1b16] truncate">
                       {activePreset.inputName}
                     </div>
-                    <div className="text-[11px] font-mono text-slate-400">
+                    <div className="text-[11px] font-mono text-[#5c4f3d]">
                       {activePreset.inputSizeLabel} · {activePreset.inputDetail}
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="text-[10px] font-mono text-slate-500">
+              <div className="text-[10px] font-mono text-[#6d5f49]">
                 Ready in client sandbox buffer
               </div>
             </div>
 
             {/* Engine Processing Pipeline */}
-            <div className="md:col-span-4 rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 flex flex-col justify-between">
+            <div className="md:col-span-4 rounded-xl border border-[#d8c6a2] bg-[#f4ebda] p-3.5 flex flex-col justify-between">
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 flex items-center gap-1">
-                    <Cpu className={`w-3 h-3 ${status === 'running' ? 'text-emerald-400 animate-pulse' : 'text-slate-400'}`} />
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#5c4f3d] flex items-center gap-1">
+                    <Cpu className={`w-3 h-3 ${status === 'running' ? 'text-emerald-700 animate-pulse' : 'text-[#6d5f49]'}`} />
                     <span>2. Local Engine</span>
                   </span>
-                  <span className="text-[11px] font-mono font-bold text-emerald-400 tabular-nums">
+                  <span className="text-[11px] font-mono font-bold text-emerald-800 tabular-nums">
                     {progress}%
                   </span>
                 </div>
 
-                <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                <div className="w-full h-2 rounded-full bg-[#e0d0b2] overflow-hidden">
                   <div
                     className={`h-2 transition-all duration-150 ${
                       status === 'done'
-                        ? 'bg-emerald-400'
+                        ? 'bg-emerald-700'
                         : status === 'running'
-                        ? 'bg-sky-400'
-                        : 'bg-slate-700'
+                        ? 'bg-[#164e63]'
+                        : 'bg-[#cbb68d]'
                     }`}
                     style={{ width: `${progress}%` }}
                   />
                 </div>
 
-                <div className="text-[11px] font-mono text-slate-300 leading-snug min-h-[2.2rem] flex items-center gap-1.5">
+                <div className="text-[11px] font-mono text-[#3d3428] leading-snug min-h-[2.2rem] flex items-center gap-1.5">
                   <ArrowRight
                     className={`w-3.5 h-3.5 shrink-0 ${
                       status === 'running'
-                        ? 'text-emerald-400 translate-x-0.5 transition-transform'
+                        ? 'text-emerald-700 translate-x-0.5 transition-transform'
                         : status === 'done'
-                        ? 'text-emerald-400'
-                        : 'text-slate-500'
+                        ? 'text-emerald-700'
+                        : 'text-[#8a7b63]'
                     }`}
                   />
                   <span>{currentStepText}</span>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between text-[10px] font-mono text-slate-500 pt-2 border-t border-slate-800/80">
+              <div className="flex items-center justify-between text-[10px] font-mono text-[#6d5f49] pt-2 border-t border-[#d8c6a2]">
                 <span>Web Worker Thread</span>
-                <span className="text-emerald-400/90">100% Private</span>
+                <span className="text-emerald-800 font-medium">100% Private</span>
               </div>
             </div>
 
@@ -525,20 +525,20 @@ export const ToolTryItPreview: React.FC<ToolTryItPreviewProps> = ({ tool, hasRea
             <div
               className={`md:col-span-4 rounded-xl border p-3.5 flex flex-col justify-between transition-colors ${
                 status === 'done'
-                  ? 'border-emerald-500/50 bg-emerald-950/25'
-                  : 'border-slate-800 bg-slate-900/50'
+                  ? 'border-[#6eb08d] bg-[#e5f3ec]'
+                  : 'border-[#d8c6a2] bg-[#f4ebda]'
               }`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#5c4f3d]">
                     3. Simulated Result
                   </span>
                   <span
                     className={`px-1.5 py-0.5 rounded font-mono text-[10px] font-bold ${
                       status === 'done'
-                        ? 'bg-emerald-500/20 text-emerald-300'
-                        : 'bg-slate-800 text-slate-400'
+                        ? 'bg-emerald-700 text-white'
+                        : 'bg-[#e7d9be] text-[#5c4f3d]'
                     }`}
                   >
                     {tool.toFormat}
@@ -546,24 +546,24 @@ export const ToolTryItPreview: React.FC<ToolTryItPreviewProps> = ({ tool, hasRea
                 </div>
 
                 {status === 'done' ? (
-                  <div className="rounded-lg border border-emerald-500/30 bg-slate-950/90 p-3 mb-2 space-y-1.5">
+                  <div className="rounded-lg border border-[#78b896] bg-white p-3 mb-2 space-y-1.5">
                     <div className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                      <span className="text-xs font-mono font-bold text-white truncate">
+                      <CheckCircle className="w-4 h-4 text-emerald-700 shrink-0" />
+                      <span className="text-xs font-mono font-bold text-[#1f1b16] truncate">
                         {activePreset.outputName}
                       </span>
                     </div>
                     <div className="flex items-center justify-between text-[11px] font-mono">
-                      <span className="text-emerald-300 font-semibold">{activePreset.outputSizeLabel}</span>
-                      <span className="text-sky-300">{activePreset.outputDeltaLabel}</span>
+                      <span className="text-emerald-800 font-semibold">{activePreset.outputSizeLabel}</span>
+                      <span className="text-[#164e63] font-medium">{activePreset.outputDeltaLabel}</span>
                     </div>
-                    <div className="text-[11px] font-mono text-slate-400">
+                    <div className="text-[11px] font-mono text-[#5c4f3d]">
                       {activePreset.outputDetail}
                     </div>
                   </div>
                 ) : (
-                  <div className="rounded-lg border border-dashed border-slate-700 bg-slate-950/60 p-3 mb-2 text-center min-h-[4.6rem] flex flex-col items-center justify-center">
-                    <span className="text-[11px] font-mono text-slate-400">
+                  <div className="rounded-lg border border-dashed border-[#c8b082] bg-white/80 p-3 mb-2 text-center min-h-[4.6rem] flex flex-col items-center justify-center">
+                    <span className="text-[11px] font-mono text-[#5c4f3d]">
                       {status === 'running'
                         ? `Encoding ${tool.toFormat} preview...`
                         : `Click "Try Sample Conversion" to preview ${tool.toFormat} output`}
@@ -572,7 +572,7 @@ export const ToolTryItPreview: React.FC<ToolTryItPreviewProps> = ({ tool, hasRea
                 )}
               </div>
 
-              <div className="text-[10px] font-mono text-slate-400">
+              <div className="text-[10px] font-mono text-[#5c4f3d]">
                 {status === 'done'
                   ? 'Simulation complete — drop your real files below!'
                   : 'Visual demonstration only (no real file modified)'}

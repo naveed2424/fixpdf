@@ -55,15 +55,15 @@ export const ImageUpscalerTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="p-4 rounded-xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/70 dark:bg-amber-950/30 flex items-start gap-3 text-xs text-amber-900 dark:text-amber-200">
-        <Info className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+      <div className="p-4 rounded-xl border border-[#d4a74b] bg-[#fff5d9] flex items-start gap-3 text-xs text-[#5b3f08]">
+        <Info className="w-4 h-4 text-[#7d4e08] shrink-0 mt-0.5" />
         <p>
           <strong>Transparent capability disclosure:</strong> This tool uses high-quality browser bicubic resampling paired with unsharp edge contrast sharpening (capped at 6000 px max dimension to prevent browser tab crashes). It enlarges dimensions cleanly for print or UI layouts without inventing synthetic AI facial or photographic textures.
         </p>
       </div>
 
       {/* Dropzone */}
-      <label className="block rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 hover:border-blue-500 dark:hover:border-sky-400 p-8 text-center cursor-pointer transition-colors">
+      <label className="block rounded-2xl border-2 border-dashed border-[#cbb68d] bg-[#fbf7ef] hover:border-emerald-700 p-8 text-center cursor-pointer transition-colors">
         <input
           type="file"
           accept="image/png,image/jpeg,image/webp,image/bmp"
@@ -72,27 +72,27 @@ export const ImageUpscalerTool: React.FC = () => {
             if (e.target.files?.[0]) handleSelectFile(e.target.files[0]);
           }}
         />
-        <UploadCloud className="w-8 h-8 text-blue-600 dark:text-sky-400 mx-auto mb-2" />
-        <p className="text-sm font-semibold text-slate-900 dark:text-white">
+        <UploadCloud className="w-8 h-8 text-[#164e63] mx-auto mb-2" />
+        <p className="text-sm font-semibold text-[#1f1b16]">
           {file ? `${file.name} (${formatFileSize(file.size)})` : 'Select an image to upscale (2x, 3x, or 4x)'}
         </p>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+        <p className="text-xs text-[#6d5f49] mt-1">
           PNG, JPG, WebP, or BMP · Processed 100% locally
         </p>
       </label>
 
       {errorMsg && (
-        <div className="p-3.5 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/30 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
+        <div className="p-3.5 rounded-xl border border-[#dc9898] bg-[#fdecec] text-xs text-[#7a1f1f] flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}
 
       {file && (
-        <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-5">
+        <div className="p-5 rounded-2xl border border-[#d8c6a2] bg-white space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
             <div>
-              <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-2">
+              <span className="text-xs font-semibold text-[#3d3428] block mb-2">
                 Scale Multiplier
               </span>
               <div className="grid grid-cols-3 gap-2">
@@ -103,8 +103,8 @@ export const ImageUpscalerTool: React.FC = () => {
                     onClick={() => setFactor(f)}
                     className={`py-2.5 px-3 rounded-xl text-xs font-semibold border cursor-pointer transition-colors ${
                       factor === f
-                        ? 'bg-blue-600 text-white border-blue-600'
-                        : 'bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-blue-400'
+                        ? 'bg-emerald-700 text-white border-emerald-700'
+                        : 'bg-[#fbf7ef] text-[#3d3428] border-[#d8c6a2] hover:border-emerald-700'
                     }`}
                   >
                     {f}× Resolution
@@ -114,9 +114,9 @@ export const ImageUpscalerTool: React.FC = () => {
             </div>
 
             <div>
-              <div className="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
+              <div className="flex justify-between text-xs font-semibold text-[#3d3428] mb-2">
                 <span>Edge Contrast Sharpening</span>
-                <span className="font-mono text-blue-600 dark:text-sky-400 tabular-nums">
+                <span className="font-mono text-[#164e63] tabular-nums">
                   {Math.round(sharpen * 100)}%
                 </span>
               </div>
@@ -127,7 +127,7 @@ export const ImageUpscalerTool: React.FC = () => {
                 step={0.05}
                 value={sharpen}
                 onChange={(e) => setSharpen(parseFloat(e.target.value))}
-                className="w-full accent-blue-600 cursor-pointer"
+                className="w-full accent-emerald-700 cursor-pointer"
               />
             </div>
           </div>
@@ -137,7 +137,7 @@ export const ImageUpscalerTool: React.FC = () => {
               type="button"
               onClick={handleUpscale}
               disabled={isProcessing}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-bold cursor-pointer transition-colors shadow-sm"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-white text-xs font-bold cursor-pointer transition-colors shadow-sm"
             >
               {isProcessing ? (
                 <>
@@ -156,20 +156,20 @@ export const ImageUpscalerTool: React.FC = () => {
       )}
 
       {result && originalUrl && (
-        <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4">
+        <div className="p-5 rounded-2xl border border-[#d8c6a2] bg-white space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+              <h3 className="text-sm font-bold text-[#1f1b16]">
                 Upscaled Output: {result.width} × {result.height} px
               </h3>
               {result.note && (
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{result.note}</p>
+                <p className="text-xs text-[#6d5f49] mt-0.5">{result.note}</p>
               )}
             </div>
             <button
               type="button"
               onClick={handleDownload}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>Download PNG ({formatFileSize(result.convertedSize)})</span>

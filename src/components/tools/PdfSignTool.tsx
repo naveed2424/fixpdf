@@ -292,39 +292,39 @@ export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack, embedded = fal
         <div className="flex items-center justify-between gap-4 mb-6">
           <button
             onClick={onBack}
-            className="inline-flex items-center gap-2 text-sm font-mono text-sky-400 hover:text-sky-300 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 text-sm font-mono text-[#164e63] hover:text-[#0e394a] transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
             <span>Back to All Tools</span>
           </button>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-sky-500/10 border border-sky-400/30 text-sky-300">
-            <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-[#e6f0f3] border border-[#9ab8cf] text-[#164e63]">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#164e63]" />
             <span>100% Client-Side Private E-Signature</span>
           </span>
         </div>
       )}
 
       {/* Main Card */}
-      <div className={embedded ? '' : 'rounded-2xl border border-slate-200 dark:border-sky-400/30 bg-white dark:bg-[#06141c]/95 backdrop-blur-xl p-6 sm:p-8 shadow-sm dark:shadow-2xl'}>
+      <div className={embedded ? '' : 'rounded-2xl border border-[#d8c6a2] bg-white backdrop-blur-xl p-6 sm:p-8 shadow-sm dark:shadow-2xl'}>
         <div className={embedded ? 'mb-5' : 'text-center max-w-2xl mx-auto mb-6'}>
           {!embedded && (
             <>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2 flex items-center justify-center gap-2">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1f1b16] mb-2 flex items-center justify-center gap-2">
                 <span>Fill & Sign PDF</span>
-                <span className="text-xs font-mono font-normal uppercase px-2 py-0.5 rounded bg-blue-50 dark:bg-sky-500/20 text-blue-700 dark:text-sky-300 border border-blue-200 dark:border-sky-400/30">
+                <span className="text-xs font-mono font-normal uppercase px-2 py-0.5 rounded bg-[#e6f0f3] text-[#134252] border border-[#9ab8cf]">
                   Visual Placement
                 </span>
               </h1>
-              <p className="text-sm text-slate-600 dark:text-slate-300">
+              <p className="text-sm text-[#544939]">
                 Place a typed, drawn, or uploaded signature image directly onto any PDF page locally in your browser.
               </p>
             </>
           )}
-          <div className={`${embedded ? '' : 'mt-3 '}rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-950/30 px-4 py-2.5 text-xs text-amber-800 dark:text-amber-200 text-left`}>
+          <div className={`${embedded ? '' : 'mt-3 '}rounded-xl border border-[#d4a74b] bg-[#fff5d9] px-4 py-2.5 text-xs text-[#5b3f08] text-left`}>
             <strong>Important legal notice:</strong> Drawing or placing a signature embeds a visual graphic stamp into the PDF locally—it is <strong>not</strong> a cryptographic certificate and is not a legal guarantee of an electronic signature&apos;s legal validity in all jurisdictions.
           </div>
           {errorMsg && (
-            <div className="mt-3 rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-950/30 px-4 py-2.5 text-xs text-rose-700 dark:text-rose-200 text-left">
+            <div className="mt-3 rounded-xl border border-[#dc9898] bg-[#fdecec] px-4 py-2.5 text-xs text-[#7a1f1f] text-left">
               {errorMsg}
             </div>
           )}
@@ -338,7 +338,7 @@ export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack, embedded = fal
               e.preventDefault();
               if (e.dataTransfer.files?.[0]) handleFile(e.dataTransfer.files[0]);
             }}
-            className="border-2 border-dashed border-blue-300 dark:border-sky-400/40 hover:border-blue-500 dark:hover:border-sky-300 rounded-2xl p-12 text-center bg-slate-50 dark:bg-sky-950/20 transition-all cursor-pointer group"
+            className="border-2 border-dashed border-[#84a9c4] hover:border-emerald-700 rounded-2xl p-12 text-center bg-[#fbf7ef] transition-all cursor-pointer group"
             onClick={() => {
               const input = document.createElement('input');
               input.type = 'file';
@@ -350,12 +350,12 @@ export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack, embedded = fal
               input.click();
             }}
           >
-            <div className="w-16 h-16 rounded-2xl bg-blue-50 dark:bg-sky-500/10 border border-blue-200 dark:border-sky-400/30 flex items-center justify-center mx-auto mb-4 group-hover:scale-105 transition-transform">
-              <UploadCloud className="w-8 h-8 text-blue-600 dark:text-sky-400" />
+            <div className="w-16 h-16 rounded-2xl bg-[#e6f0f3] border border-[#9ab8cf] flex items-center justify-center mx-auto mb-4 group-hover:scale-105 transition-transform">
+              <UploadCloud className="w-8 h-8 text-[#164e63]" />
             </div>
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1">Choose PDF file to sign</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 font-mono mb-4">or drag and drop your PDF here</p>
-            <button className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 dark:bg-sky-500 dark:hover:bg-sky-400 font-mono text-sm font-bold text-white transition-all shadow-sm cursor-pointer">
+            <h3 className="text-lg font-bold text-[#1f1b16] mb-1">Choose PDF file to sign</h3>
+            <p className="text-xs text-[#6d5f49] font-mono mb-4">or drag and drop your PDF here</p>
+            <button className="px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 font-mono text-sm font-bold text-white transition-all shadow-sm cursor-pointer">
               Select PDF Document
             </button>
           </div>
@@ -364,8 +364,8 @@ export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack, embedded = fal
         {/* Loading indicator */}
         {isLoading && (
           <div className="py-16 text-center">
-            <RefreshCw className="w-8 h-8 text-blue-600 dark:text-sky-400 animate-spin mx-auto mb-3" />
-            <p className="text-sm font-mono text-slate-600 dark:text-sky-300">Rendering PDF pages in browser sandbox...</p>
+            <RefreshCw className="w-8 h-8 text-[#164e63] animate-spin mx-auto mb-3" />
+            <p className="text-sm font-mono text-[#544939]">Rendering PDF pages in browser sandbox...</p>
           </div>
         )}
 
@@ -373,45 +373,45 @@ export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack, embedded = fal
         {file && !isLoading && pages.length > 0 && (
           <div className="space-y-6">
             {/* Top Toolbar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-sky-400/30">
+            <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-[#fbf7ef] border border-[#d8c6a2]">
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setIsSignatureModalOpen(true)}
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 dark:bg-sky-500 dark:hover:bg-sky-400 text-white font-mono text-xs font-bold transition-all shadow-sm cursor-pointer"
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-mono text-xs font-bold transition-all shadow-sm cursor-pointer"
                 >
                   <PenTool className="w-3.5 h-3.5" />
                   <span>{placedStamp ? 'Change / Add Signature' : '+ Create Signature'}</span>
                 </button>
 
-                <label className="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-sky-400/30 bg-white dark:bg-sky-950/40 text-xs font-mono text-slate-700 dark:text-sky-200 cursor-pointer">
+                <label className="flex items-center gap-2 px-3 py-2 rounded-xl border border-[#d8c6a2] bg-white text-xs font-mono text-[#3d3428] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={includeDateStamp}
                     onChange={(e) => setIncludeDateStamp(e.target.checked)}
-                    className="accent-blue-600 dark:accent-sky-400"
+                    className="accent-emerald-700"
                   />
-                  <Calendar className="w-3 h-3 text-blue-600 dark:text-sky-400" />
+                  <Calendar className="w-3 h-3 text-[#164e63]" />
                   <span>Include Date ({dateStamp})</span>
                 </label>
               </div>
 
               {/* Page Selector & Navigation */}
-              <div className="flex items-center gap-2 font-mono text-xs text-slate-600 dark:text-slate-300">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#544939]">
                 <span>Page</span>
                 <button
                   disabled={currentPage <= 1}
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                  className="p-1.5 rounded-lg border border-slate-200 dark:border-sky-400/30 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-sky-500/20 cursor-pointer"
+                  className="p-1.5 rounded-lg border border-[#d8c6a2] disabled:opacity-40 hover:bg-[#f2e8d5] cursor-pointer"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                 </button>
-                <span className="font-bold text-slate-900 dark:text-white px-1 tabular-nums">
+                <span className="font-bold text-[#1f1b16] px-1 tabular-nums">
                   {currentPage} of {pages.length}
                 </span>
                 <button
                   disabled={currentPage >= pages.length}
                   onClick={() => setCurrentPage((p) => Math.min(pages.length, p + 1))}
-                  className="p-1.5 rounded-lg border border-slate-200 dark:border-sky-400/30 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-sky-500/20 cursor-pointer"
+                  className="p-1.5 rounded-lg border border-[#d8c6a2] disabled:opacity-40 hover:bg-[#f2e8d5] cursor-pointer"
                 >
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>
@@ -421,14 +421,14 @@ export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack, embedded = fal
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setFile(null)}
-                  className="px-3 py-2 text-xs font-mono text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                  className="px-3 py-2 text-xs font-mono text-[#6d5f49] hover:text-[#1f1b16] cursor-pointer"
                 >
                   Change File
                 </button>
                 <button
                   disabled={!placedStamp || isExporting}
                   onClick={handleExportSignedPdf}
-                  className="flex items-center gap-2 px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-mono text-xs font-bold transition-all shadow-sm disabled:opacity-50 cursor-pointer"
+                  className="flex items-center gap-2 px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-mono text-xs font-bold transition-all shadow-sm disabled:opacity-50 cursor-pointer"
                 >
                   {isExporting ? (
                     <>
@@ -448,10 +448,10 @@ export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack, embedded = fal
             {/* Document Canvas Preview Area */}
             <div className="flex flex-col lg:flex-row gap-6 items-start justify-center">
               {/* Main Active Page View */}
-              <div className="w-full flex justify-center overflow-x-auto p-4 rounded-xl bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+              <div className="w-full flex justify-center overflow-x-auto p-4 rounded-xl bg-[#efe5d2] border border-[#d8c6a2]">
                 <div
                   ref={pageContainerRef}
-                  className="relative select-none shadow-lg border border-slate-300 dark:border-slate-700 bg-white"
+                  className="relative select-none shadow-lg border border-[#cbb68d] bg-white"
                   style={{
                     maxWidth: '100%',
                     width: activePageData ? `${activePageData.width}px` : '600px'
@@ -487,7 +487,7 @@ export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack, embedded = fal
                       />
 
                       {/* Signature Controls Badge */}
-                      <div className="absolute -top-7 left-0 flex items-center gap-1 bg-[#06141c] border border-sky-400 px-2 py-0.5 rounded text-[10px] font-mono text-sky-300">
+                      <div className="absolute -top-7 left-0 flex items-center gap-1 bg-[#06141c] border border-emerald-700 px-2 py-0.5 rounded text-[10px] font-mono text-[#164e63]">
                         <Move className="w-2.5 h-2.5" />
                         <span>Drag to Place</span>
                         <button
@@ -495,7 +495,7 @@ export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack, embedded = fal
                             e.stopPropagation();
                             setPlacedStamp(null);
                           }}
-                          className="text-red-400 hover:text-red-300 ml-1.5 cursor-pointer"
+                          className="text-[#7a1f1f] hover:text-rose-900 ml-1.5 cursor-pointer"
                         >
                           <X className="w-3 h-3" />
                         </button>
@@ -531,12 +531,12 @@ export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack, embedded = fal
 
               {/* Sidebar Thumbnails & Instructions */}
               <div className="w-full lg:w-72 shrink-0 space-y-4">
-                <div className="p-4 rounded-xl border border-sky-400/20 bg-sky-950/20 font-mono text-xs space-y-2">
-                  <div className="flex items-center gap-1.5 text-sky-300 font-bold">
+                <div className="p-4 rounded-xl border border-[#b8cfdf] bg-[#e6f0f3] font-mono text-xs space-y-2">
+                  <div className="flex items-center gap-1.5 text-[#164e63] font-bold">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>How to Sign</span>
                   </div>
-                  <ol className="list-decimal list-inside text-slate-300 space-y-1.5 leading-relaxed">
+                  <ol className="list-decimal list-inside text-[#3d3428] space-y-1.5 leading-relaxed">
                     <li>Click <strong>+ Create Signature</strong></li>
                     <li>Type, draw, or upload your autograph</li>
                     <li>Drag the signature box to your desired spot</li>
@@ -545,8 +545,8 @@ export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack, embedded = fal
                 </div>
 
                 {/* Page Navigation Thumbnails */}
-                <div className="p-3 rounded-xl border border-slate-800 bg-slate-900/60 max-h-96 overflow-y-auto space-y-2">
-                  <span className="text-[10px] font-mono uppercase text-slate-400 block px-1">Pages Overview</span>
+                <div className="p-3 rounded-xl border border-[#d8c6a2] bg-[#fbf7ef] max-h-96 overflow-y-auto space-y-2">
+                  <span className="text-[10px] font-mono uppercase text-[#5c4f3d] block px-1">Pages Overview</span>
                   <div className="grid grid-cols-2 gap-2">
                     {pages.map((p) => (
                       <button
@@ -554,12 +554,12 @@ export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack, embedded = fal
                         onClick={() => setCurrentPage(p.pageNumber)}
                         className={`p-1.5 rounded-lg border text-left transition-all cursor-pointer ${
                           currentPage === p.pageNumber
-                            ? 'border-sky-400 bg-sky-500/20 shadow-md'
-                            : 'border-slate-800 hover:border-slate-700 bg-slate-950/50'
+                            ? 'border-emerald-700 bg-[#d7e7ec] shadow-md'
+                            : 'border-[#d8c6a2] hover:border-slate-700 bg-[#efe5d2]'
                         }`}
                       >
                         <img src={p.dataUrl} alt={`Thumbnail ${p.pageNumber}`} className="w-full h-auto rounded mb-1" />
-                        <span className="text-[10px] font-mono text-slate-400 block text-center">Page {p.pageNumber}</span>
+                        <span className="text-[10px] font-mono text-[#5c4f3d] block text-center">Page {p.pageNumber}</span>
                       </button>
                     ))}
                   </div>
@@ -573,27 +573,27 @@ export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack, embedded = fal
       {/* Signature Creation Modal */}
       {isSignatureModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="w-full max-w-xl rounded-2xl border border-sky-400/40 bg-[#06141c] p-6 shadow-2xl">
+          <div className="w-full max-w-xl rounded-2xl border border-[#9ab8cf] bg-[#06141c] p-6 shadow-2xl">
             {/* Modal Header */}
-            <div className="flex items-center justify-between pb-4 border-b border-sky-400/20 mb-4">
+            <div className="flex items-center justify-between pb-4 border-b border-[#b8cfdf] mb-4">
               <div className="flex items-center gap-2">
-                <PenTool className="w-5 h-5 text-sky-400" />
-                <h3 className="text-lg font-bold text-white">Create Signature</h3>
+                <PenTool className="w-5 h-5 text-[#164e63]" />
+                <h3 className="text-lg font-bold text-[#1f1b16]">Create Signature</h3>
               </div>
               <button
                 onClick={() => setIsSignatureModalOpen(false)}
-                className="text-slate-400 hover:text-white cursor-pointer"
+                className="text-[#5c4f3d] hover:text-[#1f1b16] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Mode Tabs: Type, Draw, Image (Matches Sejda exactly) */}
-            <div className="flex items-center gap-2 mb-4 p-1 rounded-xl bg-slate-900 border border-slate-800">
+            <div className="flex items-center gap-2 mb-4 p-1 rounded-xl bg-[#fbf7ef] border border-[#d8c6a2]">
               <button
                 onClick={() => setSignatureMode('type')}
                 className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg font-mono text-xs font-bold transition-all cursor-pointer ${
-                  signatureMode === 'type' ? 'bg-sky-500 text-white shadow' : 'text-slate-400 hover:text-white'
+                  signatureMode === 'type' ? 'bg-emerald-700 text-white shadow' : 'text-[#5c4f3d] hover:text-[#1f1b16]'
                 }`}
               >
                 <Type className="w-3.5 h-3.5" />
@@ -602,7 +602,7 @@ export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack, embedded = fal
               <button
                 onClick={() => setSignatureMode('draw')}
                 className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg font-mono text-xs font-bold transition-all cursor-pointer ${
-                  signatureMode === 'draw' ? 'bg-sky-500 text-white shadow' : 'text-slate-400 hover:text-white'
+                  signatureMode === 'draw' ? 'bg-emerald-700 text-white shadow' : 'text-[#5c4f3d] hover:text-[#1f1b16]'
                 }`}
               >
                 <PenTool className="w-3.5 h-3.5" />
@@ -611,7 +611,7 @@ export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack, embedded = fal
               <button
                 onClick={() => setSignatureMode('image')}
                 className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg font-mono text-xs font-bold transition-all cursor-pointer ${
-                  signatureMode === 'image' ? 'bg-sky-500 text-white shadow' : 'text-slate-400 hover:text-white'
+                  signatureMode === 'image' ? 'bg-emerald-700 text-white shadow' : 'text-[#5c4f3d] hover:text-[#1f1b16]'
                 }`}
               >
                 <ImageIcon className="w-3.5 h-3.5" />
@@ -620,7 +620,7 @@ export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack, embedded = fal
             </div>
 
             {/* Color Chooser */}
-            <div className="flex items-center gap-3 mb-4 text-xs font-mono text-slate-300">
+            <div className="flex items-center gap-3 mb-4 text-xs font-mono text-[#3d3428]">
               <span>Ink Color:</span>
               <div className="flex items-center gap-2">
                 {[
@@ -632,7 +632,7 @@ export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack, embedded = fal
                     key={c.hex}
                     onClick={() => setSignatureColor(c.hex)}
                     className={`w-6 h-6 rounded-full border-2 transition-transform cursor-pointer ${
-                      signatureColor === c.hex ? 'scale-110 border-sky-400 shadow' : 'border-slate-600'
+                      signatureColor === c.hex ? 'scale-110 border-emerald-700 shadow' : 'border-[#b9a070]'
                     }`}
                     style={{ backgroundColor: c.hex }}
                     title={c.label}
@@ -649,19 +649,19 @@ export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack, embedded = fal
                   value={typedName}
                   onChange={(e) => setTypedName(e.target.value)}
                   placeholder="Type your name or initials..."
-                  className="w-full px-4 py-2.5 rounded-xl border border-sky-400/40 bg-slate-900 text-white text-sm focus:outline-none focus:border-sky-400"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#9ab8cf] bg-[#fbf7ef] text-[#1f1b16] text-sm focus:outline-none focus:border-emerald-700"
                 />
 
                 <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
-                  <span className="text-[10px] font-mono uppercase text-slate-400 block">Select Handwriting Style</span>
+                  <span className="text-[10px] font-mono uppercase text-[#5c4f3d] block">Select Handwriting Style</span>
                   {HANDWRITING_STYLES.map((style, idx) => (
                     <button
                       key={idx}
                       onClick={() => setSelectedFontStyle(idx)}
                       className={`w-full p-3 rounded-xl border text-center transition-all cursor-pointer ${
                         selectedFontStyle === idx
-                          ? 'border-sky-400 bg-sky-500/10 shadow-md'
-                          : 'border-slate-800 hover:border-slate-700 bg-slate-900/40'
+                          ? 'border-emerald-700 bg-[#e6f0f3] shadow-md'
+                          : 'border-[#d8c6a2] hover:border-slate-700 bg-[#fbf7ef]'
                       }`}
                     >
                       <span
@@ -683,7 +683,7 @@ export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack, embedded = fal
             {/* Mode 2: DRAW SIGNATURE */}
             {signatureMode === 'draw' && (
               <div className="space-y-3">
-                <div className="border border-slate-700 rounded-xl bg-white p-2">
+                <div className="border border-[#cbb68d] rounded-xl bg-white p-2">
                   <canvas
                     ref={drawCanvasRef}
                     width={520}
@@ -699,10 +699,10 @@ export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack, embedded = fal
                   />
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono text-slate-400">Draw with your mouse, trackpad, or finger.</span>
+                  <span className="text-[11px] font-mono text-[#5c4f3d]">Draw with your mouse, trackpad, or finger.</span>
                   <button
                     onClick={clearDrawing}
-                    className="px-3 py-1 rounded-lg border border-slate-700 hover:bg-slate-800 text-xs font-mono text-slate-300 cursor-pointer"
+                    className="px-3 py-1 rounded-lg border border-[#cbb68d] hover:bg-[#e7d9be] text-xs font-mono text-[#3d3428] cursor-pointer"
                   >
                     Clear Canvas
                   </button>
@@ -713,10 +713,10 @@ export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack, embedded = fal
             {/* Mode 3: UPLOAD SIGNATURE IMAGE */}
             {signatureMode === 'image' && (
               <div className="space-y-4">
-                <div className="border-2 border-dashed border-sky-400/40 rounded-xl p-8 text-center bg-slate-900/50">
-                  <ImageIcon className="w-8 h-8 text-sky-400 mx-auto mb-2" />
-                  <p className="text-xs text-slate-300 mb-3">Upload a photo of your signature (PNG or JPG)</p>
-                  <label className="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-mono text-xs font-bold transition-all cursor-pointer inline-block">
+                <div className="border-2 border-dashed border-[#9ab8cf] rounded-xl p-8 text-center bg-[#fbf7ef]">
+                  <ImageIcon className="w-8 h-8 text-[#164e63] mx-auto mb-2" />
+                  <p className="text-xs text-[#3d3428] mb-3">Upload a photo of your signature (PNG or JPG)</p>
+                  <label className="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-mono text-xs font-bold transition-all cursor-pointer inline-block">
                     Browse Signature Image
                     <input
                       type="file"
@@ -731,16 +731,16 @@ export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack, embedded = fal
 
             {/* Modal Actions */}
             {signatureMode !== 'image' && (
-              <div className="flex items-center justify-end gap-3 pt-5 border-t border-slate-800 mt-5">
+              <div className="flex items-center justify-end gap-3 pt-5 border-t border-[#d8c6a2] mt-5">
                 <button
                   onClick={() => setIsSignatureModalOpen(false)}
-                  className="px-4 py-2 font-mono text-xs text-slate-400 hover:text-white cursor-pointer"
+                  className="px-4 py-2 font-mono text-xs text-[#5c4f3d] hover:text-[#1f1b16] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleSaveSignature}
-                  className="px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-mono text-xs font-bold transition-all shadow-lg cursor-pointer"
+                  className="px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-mono text-xs font-bold transition-all shadow-lg cursor-pointer"
                 >
                   Save & Place on Document
                 </button>

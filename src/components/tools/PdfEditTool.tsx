@@ -398,50 +398,50 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
   const selectedOverlay = overlays.find((o) => o.id === selectedId) || null;
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 font-sans text-slate-800 dark:text-slate-200">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 font-sans text-[#1f1b16]">
       {/* Visible Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400 mb-6">
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#6d5f49] mb-6">
         <button
           onClick={onBack}
-          className="hover:text-blue-600 dark:hover:text-sky-400 transition-colors inline-flex items-center gap-1.5 cursor-pointer bg-white dark:bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xs"
+          className="hover:text-[#0e394a] transition-colors inline-flex items-center gap-1.5 cursor-pointer bg-white px-3 py-1.5 rounded-lg border border-[#d8c6a2] shadow-xs"
         >
-          <ArrowLeft className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400" />
+          <ArrowLeft className="w-3.5 h-3.5 text-[#164e63]" />
           <span>Home</span>
         </button>
         <span>/</span>
         <span>PDF Tools</span>
         <span>/</span>
-        <span className="text-slate-900 dark:text-white font-semibold">Edit PDF Online</span>
+        <span className="text-[#1f1b16] font-semibold">Edit PDF Online</span>
       </nav>
 
       {/* Main Above-the-Fold Header */}
-      <header className="mb-6 p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+      <header className="mb-6 p-6 sm:p-8 rounded-2xl bg-white border border-[#d8c6a2] shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-[#1f1b16] tracking-tight">
             Edit PDF Online for Free
           </h1>
-          <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 rounded-lg border border-emerald-200 dark:border-emerald-800">
+          <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-800 bg-[#e5f3ec] px-3 py-1 rounded-lg border border-[#6eb08d]">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>No Upload · No Watermark · Browser-Local</span>
           </span>
         </div>
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
+        <p className="text-sm sm:text-base text-[#544939] max-w-3xl leading-relaxed">
           Edit text, add images, sign contracts, highlight clauses, and fill forms directly inside your browser RAM without uploading documents or adding watermarks.
         </p>
       </header>
 
       {/* Interactive Browser-Local PDF Editor Workspace */}
-      <section data-adsense-exclude="true" className="mb-12 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 shadow-sm space-y-5">
+      <section data-adsense-exclude="true" className="mb-12 rounded-2xl border border-[#d8c6a2] bg-white p-5 sm:p-7 shadow-sm space-y-5">
         {!file ? (
-          <div className="p-10 text-center rounded-2xl border-2 border-dashed border-blue-400/50 bg-slate-50 dark:bg-slate-950 hover:border-blue-500 transition-colors">
-            <UploadCloud className="w-12 h-12 text-blue-600 dark:text-sky-400 mx-auto mb-3" />
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-1">
+          <div className="p-10 text-center rounded-2xl border-2 border-dashed border-blue-400/50 bg-[#fbf7ef] hover:border-emerald-700 transition-colors">
+            <UploadCloud className="w-12 h-12 text-[#164e63] mx-auto mb-3" />
+            <h2 className="text-lg font-bold text-[#1f1b16] mb-1">
               Drop Your PDF Here to Edit Locally
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mb-5 max-w-md mx-auto">
+            <p className="text-xs text-[#6d5f49] mb-5 max-w-md mx-auto">
               Nothing leaves your computer. Rendering and editing execute entirely client-side via pdfjs-dist &amp; pdf-lib.
             </p>
-            <label className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs inline-flex items-center gap-2 cursor-pointer shadow-sm">
+            <label className="px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs inline-flex items-center gap-2 cursor-pointer shadow-sm">
               <FileText className="w-4 h-4" />
               <span>Select PDF Document</span>
               <input
@@ -456,25 +456,25 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
             </label>
           </div>
         ) : isLoading ? (
-          <div className="p-12 text-center font-mono text-sm text-sky-400">
+          <div className="p-12 text-center font-mono text-sm text-[#164e63]">
             <RefreshCw className="w-7 h-7 animate-spin mx-auto mb-3" />
             Rendering PDF pages securely inside your browser...
           </div>
         ) : (
           <div className="space-y-4">
             {/* Toolbar */}
-            <div className="flex flex-wrap items-center gap-2 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+            <div className="flex flex-wrap items-center gap-2 p-3 rounded-xl border border-[#d8c6a2] bg-[#fbf7ef]">
               <button
                 type="button"
                 onClick={addTextOverlay}
-                className="px-3 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Type className="w-3.5 h-3.5" />
                 <span>Add Text</span>
               </button>
 
-              <label className="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer hover:border-blue-400">
-                <ImageIcon className="w-3.5 h-3.5 text-emerald-500" />
+              <label className="px-3 py-2 rounded-lg border border-[#cbb68d] bg-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer hover:border-emerald-700">
+                <ImageIcon className="w-3.5 h-3.5 text-emerald-800" />
                 <span>Add Image</span>
                 <input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={handleUploadImageOverlay} />
               </label>
@@ -482,27 +482,27 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
               <button
                 type="button"
                 onClick={() => setShowDrawSign(true)}
-                className="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer hover:border-blue-400"
+                className="px-3 py-2 rounded-lg border border-[#cbb68d] bg-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer hover:border-emerald-700"
               >
-                <PenTool className="w-3.5 h-3.5 text-sky-500" />
+                <PenTool className="w-3.5 h-3.5 text-[#164e63]" />
                 <span>Draw Signature</span>
               </button>
 
               <button
                 type="button"
                 onClick={addHighlightOverlay}
-                className="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer hover:border-amber-400"
+                className="px-3 py-2 rounded-lg border border-[#cbb68d] bg-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer hover:border-amber-400"
               >
-                <Highlighter className="w-3.5 h-3.5 text-amber-500" />
+                <Highlighter className="w-3.5 h-3.5 text-[#7d4e08]" />
                 <span>Highlight</span>
               </button>
 
               <button
                 type="button"
                 onClick={addWhiteoutOverlay}
-                className="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer hover:border-slate-400"
+                className="px-3 py-2 rounded-lg border border-[#cbb68d] bg-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer hover:border-[#9e8352]"
               >
-                <Square className="w-3.5 h-3.5 text-slate-400" />
+                <Square className="w-3.5 h-3.5 text-[#5c4f3d]" />
                 <span>Whiteout Block</span>
               </button>
 
@@ -514,7 +514,7 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
                     setPages([]);
                     setOverlays([]);
                   }}
-                  className="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                  className="px-3 py-2 rounded-lg border border-[#cbb68d] text-xs font-mono text-[#6d5f49] hover:text-[#1f1b16] cursor-pointer"
                 >
                   Open Another PDF
                 </button>
@@ -522,7 +522,7 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
                   type="button"
                   disabled={isExporting}
                   onClick={exportEditedPdf}
-                  className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>{isExporting ? 'Saving...' : 'Save Edited PDF'}</span>
@@ -532,7 +532,7 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
 
             {/* Active Element Properties Bar */}
             {selectedOverlay && (
-              <div className="flex flex-wrap items-center gap-3 p-3 rounded-xl border border-blue-500/30 bg-blue-50/60 dark:bg-sky-950/30 text-xs">
+              <div className="flex flex-wrap items-center gap-3 p-3 rounded-xl border border-blue-500/30 bg-blue-50/60 text-xs">
                 {selectedOverlay.kind === 'text' && (
                   <>
                     <label className="font-semibold">Text:</label>
@@ -543,7 +543,7 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
                         const val = e.target.value;
                         setOverlays((prev) => prev.map((o) => (o.id === selectedOverlay.id ? { ...o, text: val } : o)));
                       }}
-                      className="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white min-w-[180px]"
+                      className="px-2.5 py-1 rounded-lg border border-[#cbb68d] bg-white text-[#1f1b16] min-w-[180px]"
                     />
                     <label className="font-semibold">Size:</label>
                     <input
@@ -555,7 +555,7 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
                         const val = Number(e.target.value) || 14;
                         setOverlays((prev) => prev.map((o) => (o.id === selectedOverlay.id ? { ...o, fontSize: val } : o)));
                       }}
-                      className="w-16 px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
+                      className="w-16 px-2 py-1 rounded-lg border border-[#cbb68d] bg-white"
                     />
                     <input
                       type="color"
@@ -587,7 +587,7 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
                     setOverlays((prev) => prev.filter((o) => o.id !== selectedOverlay.id));
                     setSelectedId(null);
                   }}
-                  className="ml-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-600/15 text-rose-500 hover:bg-rose-600/25 font-semibold cursor-pointer"
+                  className="ml-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-600/15 text-[#9f1239] hover:bg-rose-600/25 font-semibold cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>Remove</span>
@@ -597,15 +597,15 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
 
             {/* Download Ready Banner */}
             {downloadUrl && (
-              <div className="p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+              <div className="p-4 rounded-xl border border-[#6eb08d] bg-[#e5f3ec] flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2 text-xs font-semibold text-emerald-800">
                   <CheckCircle2 className="w-4 h-4" />
                   <span>Edited PDF compiled cleanly in your browser — zero watermark, zero upload.</span>
                 </div>
                 <a
                   href={downloadUrl}
                   download={file.name.replace(/\.pdf$/i, '') + '-edited-fixpdf.pdf'}
-                  className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 text-xs font-bold inline-flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold inline-flex items-center gap-1.5"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download Edited PDF</span>
@@ -614,7 +614,7 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
             )}
 
             {errorMsg && (
-              <div className="p-3 rounded-xl border border-rose-400/50 bg-rose-950/30 text-xs text-rose-300">
+              <div className="p-3 rounded-xl border border-rose-400/50 bg-[#fdecec] text-xs text-[#7a1f1f]">
                 {errorMsg}
               </div>
             )}
@@ -622,7 +622,7 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
             {/* Page Preview Canvas with Interactive Drag Overlays */}
             {activePageData && (
               <div className="space-y-3">
-                <div className="flex items-center justify-between text-xs font-mono text-slate-500">
+                <div className="flex items-center justify-between text-xs font-mono text-[#6d5f49]">
                   <span>
                     Page {currentPage} of {pages.length} · Drag any box to reposition
                   </span>
@@ -631,7 +631,7 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
                       type="button"
                       disabled={currentPage <= 1}
                       onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                      className="p-1.5 rounded-lg border border-slate-300 dark:border-slate-700 disabled:opacity-40 cursor-pointer"
+                      className="p-1.5 rounded-lg border border-[#cbb68d] disabled:opacity-40 cursor-pointer"
                     >
                       <ChevronLeft className="w-4 h-4" />
                     </button>
@@ -639,7 +639,7 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
                       type="button"
                       disabled={currentPage >= pages.length}
                       onClick={() => setCurrentPage((p) => Math.min(pages.length, p + 1))}
-                      className="p-1.5 rounded-lg border border-slate-300 dark:border-slate-700 disabled:opacity-40 cursor-pointer"
+                      className="p-1.5 rounded-lg border border-[#cbb68d] disabled:opacity-40 cursor-pointer"
                     >
                       <ChevronRight className="w-4 h-4" />
                     </button>
@@ -652,7 +652,7 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
                   onMouseUp={handlePageMouseUp}
                   onMouseLeave={handlePageMouseUp}
                   onClick={() => setSelectedId(null)}
-                  className="relative mx-auto max-w-2xl border border-slate-300 dark:border-slate-700 rounded-xl overflow-hidden bg-white select-none shadow-md"
+                  className="relative mx-auto max-w-2xl border border-[#cbb68d] rounded-xl overflow-hidden bg-white select-none shadow-md"
                 >
                   <img
                     src={activePageData.dataUrl}
@@ -693,7 +693,7 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
                       {ov.kind === 'image' && ov.imageDataUrl && (
                         <img src={ov.imageDataUrl} alt="Embedded graphic" className="w-full h-full object-contain pointer-events-none" />
                       )}
-                      <Move className="w-3 h-3 text-blue-500 absolute -top-2 -right-2 bg-white rounded-full p-0.5 shadow" />
+                      <Move className="w-3 h-3 text-[#164e63] absolute -top-2 -right-2 bg-white rounded-full p-0.5 shadow" />
                     </div>
                   ))}
                 </div>
@@ -706,9 +706,9 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
       {/* Draw Signature Modal */}
       {showDrawSign && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-5 space-y-4">
-            <h3 className="text-base font-bold text-white">Draw Signature Overlay</h3>
-            <div className="rounded-xl bg-white p-2 border border-slate-300">
+          <div className="w-full max-w-md rounded-2xl border border-[#cbb68d] bg-[#fbf7ef] p-5 space-y-4">
+            <h3 className="text-base font-bold text-[#1f1b16]">Draw Signature Overlay</h3>
+            <div className="rounded-xl bg-white p-2 border border-[#cbb68d]">
               <canvas
                 ref={drawCanvasRef}
                 width={420}
@@ -727,14 +727,14 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
               <button
                 type="button"
                 onClick={() => setShowDrawSign(false)}
-                className="px-4 py-2 rounded-lg text-slate-400 hover:text-white cursor-pointer"
+                className="px-4 py-2 rounded-lg text-[#5c4f3d] hover:text-[#1f1b16] cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={commitDrawnSignature}
-                className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold cursor-pointer"
               >
                 Place on PDF Page
               </button>
@@ -744,23 +744,23 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
       )}
 
       {/* Structured 500+ Word Editorial Guide & Outline */}
-      <article className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-8">
-        <div className="flex items-center gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+      <article className="rounded-2xl border border-[#d8c6a2] bg-white p-6 sm:p-8 shadow-sm space-y-8">
+        <div className="flex items-center gap-3 pb-4 border-b border-[#d8c6a2]">
           <img
             src={EDITORIAL_IMAGES.authorAvatar}
             alt="Naveed Afzal — Founder & Lead Engineer at fixpdf"
-            className="w-11 h-11 rounded-full object-cover object-top border border-emerald-400/50 shrink-0"
+            className="w-11 h-11 rounded-full object-cover object-top border border-[#6eb08d] shrink-0"
           />
           <div className="text-xs">
-            <div className="font-bold text-slate-900 dark:text-white">Naveed Afzal</div>
-            <div className="text-slate-500 dark:text-slate-400">
+            <div className="font-bold text-[#1f1b16]">Naveed Afzal</div>
+            <div className="text-[#6d5f49]">
               Founder &amp; Lead Engineer at fixpdf · Browser-Local PDF Architecture
             </div>
           </div>
         </div>
 
-        <section className="space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+        <section className="space-y-3 text-sm text-[#544939] leading-relaxed">
+          <h2 className="text-xl font-bold text-[#1f1b16]">
             How to edit a PDF in 4 steps
           </h2>
           <ol className="list-decimal pl-5 space-y-2">
@@ -779,8 +779,8 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
           </ol>
         </section>
 
-        <section className="space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+        <section className="space-y-3 text-sm text-[#544939] leading-relaxed">
+          <h2 className="text-xl font-bold text-[#1f1b16]">
             What you can do: edit text, add images, sign, highlight, fill forms
           </h2>
           <p>
@@ -795,8 +795,8 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
           </ul>
         </section>
 
-        <section className="space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+        <section className="space-y-3 text-sm text-[#544939] leading-relaxed">
+          <h2 className="text-xl font-bold text-[#1f1b16]">
             Edit a PDF without uploading it: why it&apos;s safer for contracts and ID documents
           </h2>
           <p>
@@ -807,8 +807,8 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
           </p>
         </section>
 
-        <section className="space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+        <section className="space-y-3 text-sm text-[#544939] leading-relaxed">
+          <h2 className="text-xl font-bold text-[#1f1b16]">
             Use cases: invoices, CVs, school forms, contracts
           </h2>
           <p>
@@ -817,32 +817,32 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
         </section>
 
         {/* Frequently Asked Questions */}
-        <section className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">Frequently Asked Questions</h2>
+        <section className="space-y-4 pt-4 border-t border-[#d8c6a2]">
+          <h2 className="text-xl font-bold text-[#1f1b16]">Frequently Asked Questions</h2>
           <div className="space-y-3">
             {EDIT_PDF_FAQS.map((faq) => (
-              <div key={faq.question} className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1">{faq.question}</h3>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{faq.answer}</p>
+              <div key={faq.question} className="p-4 rounded-xl border border-[#d8c6a2] bg-[#fbf7ef]">
+                <h3 className="text-sm font-bold text-[#1f1b16] mb-1">{faq.question}</h3>
+                <p className="text-xs sm:text-sm text-[#544939] leading-relaxed">{faq.answer}</p>
               </div>
             ))}
           </div>
         </section>
 
         {/* Internal Links */}
-        <section className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-3 text-xs">
-          <span className="font-mono font-bold text-slate-500 uppercase">Related PDF Tools:</span>
+        <section className="pt-4 border-t border-[#d8c6a2] flex flex-wrap items-center gap-3 text-xs">
+          <span className="font-mono font-bold text-[#6d5f49] uppercase">Related PDF Tools:</span>
           <button
             type="button"
             onClick={() => onSelectToolSlug('pdf-compress')}
-            className="px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-blue-500 font-semibold text-blue-600 dark:text-sky-400 cursor-pointer"
+            className="px-3.5 py-2 rounded-lg border border-[#cbb68d] hover:border-emerald-700 font-semibold text-[#164e63] cursor-pointer"
           >
             Compress PDF →
           </button>
           <button
             type="button"
             onClick={() => onSelectToolSlug('merge-pdf')}
-            className="px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-blue-500 font-semibold text-blue-600 dark:text-sky-400 cursor-pointer"
+            className="px-3.5 py-2 rounded-lg border border-[#cbb68d] hover:border-emerald-700 font-semibold text-[#164e63] cursor-pointer"
           >
             Merge PDF →
           </button>

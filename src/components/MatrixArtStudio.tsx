@@ -76,18 +76,18 @@ export const MatrixArtStudio: React.FC<MatrixArtStudioProps> = ({ isOpen, onClos
       aria-modal="true"
       aria-labelledby="matrix-studio-title"
     >
-      <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border border-emerald-500/30 bg-[#07110d] p-6 shadow-2xl text-left text-slate-100">
+      <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[#d4bf96] bg-[#f6efe2] p-6 shadow-2xl text-left text-[#1f1b16]">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-emerald-500/20">
+        <div className="flex items-center justify-between pb-4 border-b border-[#d8c6a2]">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-[#00ff66]">
+            <div className="p-2 rounded-xl bg-[#e5f3ec] border border-[#6eb08d] text-emerald-800">
               <Terminal className="w-5 h-5" />
             </div>
             <div>
-              <h2 id="matrix-studio-title" className="text-lg font-bold text-white">
+              <h2 id="matrix-studio-title" className="text-lg font-bold text-[#1f1b16]">
                 fixpdf Matrix ASCII Art Studio
               </h2>
-              <span className="text-xs text-slate-400">
+              <span className="text-xs text-[#5c4f3d]">
                 Classic Matrix Green Glyph Renderer &amp; ASCII Text Generator
               </span>
             </div>
@@ -96,13 +96,13 @@ export const MatrixArtStudio: React.FC<MatrixArtStudioProps> = ({ isOpen, onClos
             type="button"
             onClick={onClose}
             aria-label="Close Matrix Art Studio"
-            className="rounded-lg p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            className="rounded-lg p-1.5 text-[#5c4f3d] hover:text-[#1f1b16] hover:bg-[#e7d9be] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <p className="text-xs text-slate-300 my-4 leading-relaxed">
+        <p className="text-xs text-[#3d3428] my-4 leading-relaxed">
           Convert any uploaded photo into classic glowing Matrix Green glyph art or copyable ASCII characters locally inside your browser.
         </p>
 
@@ -110,7 +110,7 @@ export const MatrixArtStudio: React.FC<MatrixArtStudioProps> = ({ isOpen, onClos
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
           <div
             onClick={() => fileInputRef.current?.click()}
-            className="sm:col-span-1 rounded-2xl border-2 border-dashed border-emerald-500/35 bg-[#050807] p-5 text-center cursor-pointer hover:border-[#00ff66] transition-all flex flex-col items-center justify-center"
+            className="sm:col-span-1 rounded-2xl border-2 border-dashed border-[#c8b082] bg-[#fbf7ef] p-5 text-center cursor-pointer hover:border-emerald-700 hover:bg-[#f4ebda] transition-all flex flex-col items-center justify-center"
           >
             <input
               ref={fileInputRef}
@@ -119,20 +119,20 @@ export const MatrixArtStudio: React.FC<MatrixArtStudioProps> = ({ isOpen, onClos
               className="hidden"
               onChange={handleFileChange}
             />
-            <div className="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center mb-2">
+            <div className="w-11 h-11 rounded-xl bg-emerald-700 text-white flex items-center justify-center mb-2 shadow-sm">
               <UploadCloud className="w-5 h-5" />
             </div>
-            <span className="text-xs font-bold text-white truncate max-w-full">
+            <span className="text-xs font-bold text-[#1f1b16] truncate max-w-full">
               {selectedFile ? selectedFile.name : 'Choose Any Image'}
             </span>
-            <span className="text-[11px] text-slate-400 mt-1">
+            <span className="text-[11px] text-[#5c4f3d] mt-1">
               JPG, PNG, WebP, SVG
             </span>
           </div>
 
-          <div className="sm:col-span-2 space-y-3 p-4 rounded-2xl bg-[#050807] border border-emerald-500/20 text-xs">
+          <div className="sm:col-span-2 space-y-3 p-4 rounded-2xl bg-[#efe5d2] border border-[#d8c6a2] text-xs">
             <div>
-              <label className="text-slate-300 block mb-1.5 font-semibold">
+              <label className="text-[#2a241b] block mb-1.5 font-semibold">
                 Character Palette
               </label>
               <div className="grid grid-cols-3 gap-2">
@@ -150,8 +150,8 @@ export const MatrixArtStudio: React.FC<MatrixArtStudioProps> = ({ isOpen, onClos
                     }}
                     className={`py-2 px-2 rounded-xl text-center text-xs font-semibold transition-colors cursor-pointer border ${
                       charSet === c.id
-                        ? 'bg-emerald-600 text-white border-emerald-500'
-                        : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-emerald-500/40'
+                        ? 'bg-emerald-700 text-white border-emerald-700 shadow-sm'
+                        : 'bg-white text-[#2a241b] border-[#cbb68d] hover:border-emerald-700'
                     }`}
                   >
                     {c.label}
@@ -161,9 +161,9 @@ export const MatrixArtStudio: React.FC<MatrixArtStudioProps> = ({ isOpen, onClos
             </div>
 
             <div>
-              <div className="flex justify-between text-slate-300 mb-1 font-semibold">
+              <div className="flex justify-between text-[#2a241b] mb-1 font-semibold">
                 <span>Column Density</span>
-                <span className="font-mono text-[#00ff66] tabular-nums">{density} cols</span>
+                <span className="font-mono text-emerald-800 tabular-nums">{density} cols</span>
               </div>
               <input
                 type="range"
@@ -176,28 +176,28 @@ export const MatrixArtStudio: React.FC<MatrixArtStudioProps> = ({ isOpen, onClos
                   setDensity(val);
                   if (selectedFile) processImage(selectedFile, val, charSet);
                 }}
-                className="w-full accent-emerald-500 cursor-pointer"
+                className="w-full accent-emerald-700 cursor-pointer"
               />
             </div>
           </div>
         </div>
 
         {errorMsg && (
-          <div className="p-3 rounded-xl border border-rose-800 bg-rose-950/40 text-xs text-rose-300 flex items-center gap-2 mb-4">
+          <div className="p-3 rounded-xl border border-[#dc9898] bg-[#fdecec] text-xs text-[#7a1f1f] flex items-center gap-2 mb-4">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
 
         {isProcessing && (
-          <div className="p-8 text-center font-mono text-xs text-[#00ff66]">
+          <div className="p-8 text-center font-mono text-xs text-emerald-800">
             Rendering Matrix glyph canvas...
           </div>
         )}
 
         {resultImage && !isProcessing && (
           <div className="space-y-4">
-            <div className="relative rounded-2xl border border-emerald-500/25 bg-[#050807] overflow-hidden flex items-center justify-center p-4">
+            <div className="relative rounded-2xl border border-[#cbb68d] bg-[#050807] overflow-hidden flex items-center justify-center p-4 shadow-inner">
               <img
                 src={resultImage.dataUrl}
                 alt="Matrix Art Preview"
@@ -209,16 +209,16 @@ export const MatrixArtStudio: React.FC<MatrixArtStudioProps> = ({ isOpen, onClos
               <button
                 type="button"
                 onClick={handleCopyText}
-                className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-900 text-xs font-semibold text-slate-100 hover:bg-slate-800 transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#cbb68d] bg-white text-xs font-semibold text-[#2a241b] hover:bg-[#efe5d2] transition-colors cursor-pointer"
               >
-                {copied ? <Check className="w-4 h-4 text-[#00ff66]" /> : <Copy className="w-4 h-4" />}
+                {copied ? <Check className="w-4 h-4 text-emerald-700" /> : <Copy className="w-4 h-4" />}
                 <span>{copied ? 'Copied!' : 'Copy Raw ASCII Text'}</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleDownloadImage}
-                className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white shadow-sm transition-colors cursor-pointer"
+                className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-xs font-bold text-white shadow-sm transition-colors cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>Download Matrix PNG</span>

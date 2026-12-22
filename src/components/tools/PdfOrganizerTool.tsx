@@ -131,7 +131,7 @@ export const PdfOrganizerTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <label className="block rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 hover:border-blue-500 dark:hover:border-sky-400 p-8 text-center cursor-pointer transition-colors">
+      <label className="block rounded-2xl border-2 border-dashed border-[#cbb68d] bg-[#fbf7ef] hover:border-emerald-700 p-8 text-center cursor-pointer transition-colors">
         <input
           type="file"
           accept=".pdf,application/pdf"
@@ -140,17 +140,17 @@ export const PdfOrganizerTool: React.FC = () => {
             if (e.target.files?.[0]) handleLoadPdf(e.target.files[0]);
           }}
         />
-        <UploadCloud className="w-8 h-8 text-blue-600 dark:text-sky-400 mx-auto mb-2" />
-        <p className="text-sm font-semibold text-slate-900 dark:text-white">
+        <UploadCloud className="w-8 h-8 text-[#164e63] mx-auto mb-2" />
+        <p className="text-sm font-semibold text-[#1f1b16]">
           {file ? `${file.name} (${formatFileSize(file.size)})` : 'Select a PDF document to reorder, rotate, or delete pages'}
         </p>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+        <p className="text-xs text-[#6d5f49] mt-1">
           Visual thumbnail preview up to 40 pages · Rebuilt losslessly in your browser
         </p>
       </label>
 
       {errorMsg && (
-        <div className="p-3.5 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/30 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
+        <div className="p-3.5 rounded-xl border border-[#dc9898] bg-[#fdecec] text-xs text-[#7a1f1f] flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{errorMsg}</span>
         </div>
@@ -158,22 +158,22 @@ export const PdfOrganizerTool: React.FC = () => {
 
       {isLoading && (
         <div className="py-12 text-center space-y-2">
-          <RefreshCw className="w-7 h-7 text-blue-600 dark:text-sky-400 animate-spin mx-auto" />
-          <p className="text-xs font-mono text-slate-500 dark:text-slate-400">Rendering page thumbnails locally...</p>
+          <RefreshCw className="w-7 h-7 text-[#164e63] animate-spin mx-auto" />
+          <p className="text-xs font-mono text-[#6d5f49]">Rendering page thumbnails locally...</p>
         </div>
       )}
 
       {pages.length > 0 && !isLoading && (
         <div className="space-y-4">
-          <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-wrap items-center justify-between gap-3">
+          <div className="p-4 rounded-2xl border border-[#d8c6a2] bg-white flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-semibold text-slate-800 dark:text-slate-200 tabular-nums mr-2">
+              <span className="font-semibold text-[#1f1b16] tabular-nums mr-2">
                 {activeCount} of {pages.length} pages kept
               </span>
               <button
                 type="button"
                 onClick={reverseAll}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#d8c6a2] hover:bg-[#f4ebda] text-[#3d3428] font-medium cursor-pointer"
               >
                 <ArrowUpDown className="w-3.5 h-3.5" />
                 <span>Reverse Order</span>
@@ -181,7 +181,7 @@ export const PdfOrganizerTool: React.FC = () => {
               <button
                 type="button"
                 onClick={resetAll}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#d8c6a2] hover:bg-[#f4ebda] text-[#3d3428] font-medium cursor-pointer"
               >
                 <Undo2 className="w-3.5 h-3.5" />
                 <span>Reset All</span>
@@ -192,7 +192,7 @@ export const PdfOrganizerTool: React.FC = () => {
               type="button"
               disabled={isExporting || activeCount === 0}
               onClick={handleExportPdf}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
             >
               {isExporting ? (
                 <>
@@ -214,11 +214,11 @@ export const PdfOrganizerTool: React.FC = () => {
                 key={`${p.originalPageNumber}-${idx}`}
                 className={`p-2.5 rounded-xl border transition-all flex flex-col justify-between ${
                   p.deleted
-                    ? 'border-rose-300 dark:border-rose-800 bg-rose-50/70 dark:bg-rose-950/20 opacity-65'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'
+                    ? 'border-[#dc9898] bg-[#fdecec] opacity-65'
+                    : 'border-[#d8c6a2] bg-white'
                 }`}
               >
-                <div className="relative aspect-[3/4] rounded-lg bg-slate-100 dark:bg-slate-950 overflow-hidden flex items-center justify-center border border-slate-200 dark:border-slate-800 mb-2">
+                <div className="relative aspect-[3/4] rounded-lg bg-[#efe5d2] overflow-hidden flex items-center justify-center border border-[#d8c6a2] mb-2">
                   <img
                     src={p.dataUrl}
                     alt={`Page ${p.originalPageNumber}`}
@@ -226,16 +226,16 @@ export const PdfOrganizerTool: React.FC = () => {
                     className="max-w-full max-h-full object-contain transition-transform duration-200"
                   />
                   {p.deleted && (
-                    <div className="absolute inset-0 bg-rose-950/70 flex items-center justify-center text-white text-[11px] font-bold uppercase">
+                    <div className="absolute inset-0 bg-rose-950/70 flex items-center justify-center text-[#1f1b16] text-[11px] font-bold uppercase">
                       Removed
                     </div>
                   )}
                 </div>
 
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between text-[11px] font-mono text-slate-600 dark:text-slate-400">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-[#544939]">
                     <span>#{idx + 1} (Src p.{p.originalPageNumber})</span>
-                    {p.rotation > 0 && <span className="text-blue-600 dark:text-sky-400">{p.rotation}°</span>}
+                    {p.rotation > 0 && <span className="text-[#164e63]">{p.rotation}°</span>}
                   </div>
 
                   <div className="grid grid-cols-4 gap-1">
@@ -244,7 +244,7 @@ export const PdfOrganizerTool: React.FC = () => {
                       disabled={idx === 0}
                       onClick={() => movePage(idx, -1)}
                       title="Move Left"
-                      className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 flex items-center justify-center cursor-pointer"
+                      className="p-1.5 rounded-lg border border-[#d8c6a2] hover:bg-[#f2e8d5] disabled:opacity-30 flex items-center justify-center cursor-pointer"
                     >
                       <ArrowLeft className="w-3.5 h-3.5" />
                     </button>
@@ -253,7 +253,7 @@ export const PdfOrganizerTool: React.FC = () => {
                       disabled={idx === pages.length - 1}
                       onClick={() => movePage(idx, 1)}
                       title="Move Right"
-                      className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 flex items-center justify-center cursor-pointer"
+                      className="p-1.5 rounded-lg border border-[#d8c6a2] hover:bg-[#f2e8d5] disabled:opacity-30 flex items-center justify-center cursor-pointer"
                     >
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
@@ -261,7 +261,7 @@ export const PdfOrganizerTool: React.FC = () => {
                       type="button"
                       onClick={() => rotatePage(idx)}
                       title="Rotate +90°"
-                      className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-blue-600 dark:text-sky-400 cursor-pointer"
+                      className="p-1.5 rounded-lg border border-[#d8c6a2] hover:bg-[#f2e8d5] flex items-center justify-center text-[#164e63] cursor-pointer"
                     >
                       <RotateCw className="w-3.5 h-3.5" />
                     </button>
@@ -271,8 +271,8 @@ export const PdfOrganizerTool: React.FC = () => {
                       title={p.deleted ? 'Restore page' : 'Delete page'}
                       className={`p-1.5 rounded-lg border flex items-center justify-center cursor-pointer ${
                         p.deleted
-                          ? 'border-emerald-300 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-400'
-                          : 'border-slate-200 dark:border-slate-700 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30'
+                          ? 'border-[#6eb08d] text-emerald-800 hover:bg-[#d2ebde]'
+                          : 'border-[#d8c6a2] text-[#9f1239] hover:bg-[#f9dada]'
                       }`}
                     >
                       {p.deleted ? <Undo2 className="w-3.5 h-3.5" /> : <Trash2 className="w-3.5 h-3.5" />}

@@ -237,15 +237,15 @@ export const ImageOptimizationStudio: React.FC<ImageOptimizationStudioProps> = (
   return (
     <div className="space-y-6">
       {/* Studio Controls */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 p-5 rounded-2xl border border-[#d8c6a2] bg-[#fbf7ef]">
         <div>
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
+          <label className="text-xs font-semibold text-[#3d3428] block mb-1.5">
             Output Format
           </label>
           <select
             value={format}
             onChange={(e) => setFormat(e.target.value as any)}
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-semibold text-slate-900 dark:text-white"
+            className="w-full px-3 py-2 rounded-lg border border-[#cbb68d] bg-white text-xs font-semibold text-[#1f1b16]"
           >
             <option value="webp">WebP (Recommended Web)</option>
             <option value="avif">AVIF (Modern High Efficiency)</option>
@@ -255,13 +255,13 @@ export const ImageOptimizationStudio: React.FC<ImageOptimizationStudioProps> = (
         </div>
 
         <div>
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
+          <label className="text-xs font-semibold text-[#3d3428] block mb-1.5">
             Max Width (Aspect-Safe)
           </label>
           <select
             value={maxWidth}
             onChange={(e) => setMaxWidth(Number(e.target.value))}
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-semibold text-slate-900 dark:text-white"
+            className="w-full px-3 py-2 rounded-lg border border-[#cbb68d] bg-white text-xs font-semibold text-[#1f1b16]"
           >
             <option value={0}>Keep Original Dimensions</option>
             <option value={2560}>Max 2560px wide</option>
@@ -272,9 +272,9 @@ export const ImageOptimizationStudio: React.FC<ImageOptimizationStudioProps> = (
         </div>
 
         <div>
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center justify-between mb-1.5">
+          <label className="text-xs font-semibold text-[#3d3428] flex items-center justify-between mb-1.5">
             <span>Quality</span>
-            <span className="font-mono text-blue-600 dark:text-sky-400 tabular-nums">{quality}%</span>
+            <span className="font-mono text-[#164e63] tabular-nums">{quality}%</span>
           </label>
           <input
             type="range"
@@ -283,15 +283,15 @@ export const ImageOptimizationStudio: React.FC<ImageOptimizationStudioProps> = (
             value={quality}
             onChange={(e) => setQuality(Number(e.target.value))}
             disabled={format === 'png'}
-            className="w-full accent-blue-600 dark:accent-sky-400"
+            className="w-full accent-emerald-700"
           />
           {format === 'png' && (
-            <span className="text-[10px] text-slate-500">PNG is lossless (slider ignored)</span>
+            <span className="text-[10px] text-[#6d5f49]">PNG is lossless (slider ignored)</span>
           )}
         </div>
 
         <div>
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
+          <label className="text-xs font-semibold text-[#3d3428] block mb-1.5">
             Batch Filename Prefix (Optional)
           </label>
           <input
@@ -299,18 +299,18 @@ export const ImageOptimizationStudio: React.FC<ImageOptimizationStudioProps> = (
             value={renamePrefix}
             onChange={(e) => setRenamePrefix(e.target.value)}
             placeholder="e.g. product-2026"
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs text-slate-900 dark:text-white"
+            className="w-full px-3 py-2 rounded-lg border border-[#cbb68d] bg-white text-xs text-[#1f1b16]"
           />
         </div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-        <label className="inline-flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+        <label className="inline-flex items-center gap-2 text-xs text-[#3d3428] cursor-pointer">
           <input
             type="checkbox"
             checked={stripMetadata}
             onChange={(e) => setStripMetadata(e.target.checked)}
-            className="accent-blue-600"
+            className="accent-emerald-700"
           />
           <span>Strip EXIF camera &amp; GPS headers cleanly via local canvas export (enabled automatically)</span>
         </label>
@@ -330,8 +330,8 @@ export const ImageOptimizationStudio: React.FC<ImageOptimizationStudioProps> = (
         }}
         className={`block rounded-2xl border-2 border-dashed p-8 text-center cursor-pointer transition-all ${
           isDraggingOver
-            ? 'border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/20 scale-[1.01]'
-            : 'border-slate-300 dark:border-slate-700 hover:border-blue-500 dark:hover:border-sky-400 bg-slate-50 dark:bg-slate-900/50'
+            ? 'border-emerald-700 bg-[#e5f3ec] scale-[1.01]'
+            : 'border-[#cbb68d] hover:border-emerald-700 bg-[#fbf7ef]'
         }`}
       >
         <input
@@ -345,17 +345,17 @@ export const ImageOptimizationStudio: React.FC<ImageOptimizationStudioProps> = (
             e.target.value = '';
           }}
         />
-        <UploadCloud className="w-8 h-8 text-blue-600 dark:text-sky-400 mx-auto mb-2" />
-        <p className="text-sm font-bold text-slate-900 dark:text-white">
+        <UploadCloud className="w-8 h-8 text-[#164e63] mx-auto mb-2" />
+        <p className="text-sm font-bold text-[#1f1b16]">
           Drop multiple images into Image Optimization Studio
         </p>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+        <p className="text-xs text-[#6d5f49] mt-1">
           Parallel Web Worker processing · Originals stay local in memory
         </p>
       </label>
 
       {errorMsg && (
-        <div className="rounded-xl border border-rose-200 dark:border-rose-500/40 bg-rose-50 dark:bg-rose-950/30 p-3 text-xs text-rose-700 dark:text-rose-200">
+        <div className="rounded-xl border border-[#dc9898] bg-[#fdecec] p-3 text-xs text-[#7a1f1f]">
           {errorMsg}
         </div>
       )}
@@ -385,7 +385,7 @@ export const ImageOptimizationStudio: React.FC<ImageOptimizationStudioProps> = (
               type="button"
               disabled={isProcessing}
               onClick={handleOptimizeAll}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 dark:bg-sky-500 dark:hover:bg-sky-400 text-white text-xs font-bold cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer disabled:opacity-60"
             >
               {isProcessing ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Sliders className="w-4 h-4" />}
               <span>
@@ -402,17 +402,17 @@ export const ImageOptimizationStudio: React.FC<ImageOptimizationStudioProps> = (
 
       {/* Results & Live Comparison */}
       {results.length > 0 && (
-        <div className="space-y-5 pt-4 border-t border-slate-200 dark:border-slate-800">
-          <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50/70 dark:bg-emerald-950/20">
-            <div className="text-xs text-slate-800 dark:text-slate-200 tabular-nums">
+        <div className="space-y-5 pt-4 border-t border-[#d8c6a2]">
+          <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl border border-[#6eb08d] bg-[#e5f3ec]">
+            <div className="text-xs text-[#1f1b16] tabular-nums">
               <strong>Total Batch Result:</strong> {formatFileSize(totalOrig)} →{' '}
-              <strong className="text-emerald-700 dark:text-emerald-400">{formatFileSize(totalOut)}</strong>{' '}
+              <strong className="text-emerald-800">{formatFileSize(totalOut)}</strong>{' '}
               ({savedPct >= 0 ? `-${savedPct}% saved` : `+${Math.abs(savedPct)}%`})
             </div>
             <button
               type="button"
               onClick={handleDownloadZip}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer"
             >
               <Archive className="w-4 h-4" />
               <span>Download All (.ZIP)</span>
@@ -420,16 +420,16 @@ export const ImageOptimizationStudio: React.FC<ImageOptimizationStudioProps> = (
           </div>
 
           {activeOrigUrl && activeResult && (
-            <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 space-y-3">
+            <div className="p-4 rounded-2xl border border-[#d8c6a2] bg-white space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-bold text-slate-900 dark:text-white">
+                <span className="text-xs font-bold text-[#1f1b16]">
                   Visual Inspector: {activeResult.convertedName} ({activeResult.width}×{activeResult.height}px)
                 </span>
                 {queue.filter((q) => q.status === 'completed').length > 1 && (
                   <select
                     value={activeCompareIdx}
                     onChange={(e) => setActiveCompareIdx(Number(e.target.value))}
-                    className="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs"
+                    className="px-2.5 py-1 rounded-lg border border-[#cbb68d] bg-white text-xs"
                   >
                     {queue.map((q, i) =>
                       q.results[0] ? (
@@ -455,19 +455,19 @@ export const ImageOptimizationStudio: React.FC<ImageOptimizationStudioProps> = (
             {results.map((r) => (
               <div
                 key={r.id}
-                className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between gap-3"
+                className="p-3.5 rounded-xl border border-[#d8c6a2] bg-white flex items-center justify-between gap-3"
               >
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-slate-900 dark:text-white truncate">{r.convertedName}</p>
-                  <p className="text-[11px] font-mono text-slate-500 tabular-nums">
+                  <p className="text-xs font-bold text-[#1f1b16] truncate">{r.convertedName}</p>
+                  <p className="text-[11px] font-mono text-[#6d5f49] tabular-nums">
                     {formatFileSize(r.originalSize)} → {formatFileSize(r.convertedSize)} · {r.width}×{r.height}px
                   </p>
-                  {r.note && <p className="text-[10px] text-amber-600 dark:text-amber-400 mt-0.5">{r.note}</p>}
+                  {r.note && <p className="text-[10px] text-[#7d4e08] mt-0.5">{r.note}</p>}
                 </div>
                 <button
                   type="button"
                   onClick={() => handleDownloadSingle(r)}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shrink-0 cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Save</span>

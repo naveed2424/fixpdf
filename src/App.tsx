@@ -38,6 +38,9 @@ import { ArrowLeft } from 'lucide-react';
 const DedicatedToolPage = lazy(() =>
   import('./components/DedicatedToolPage').then((m) => ({ default: m.DedicatedToolPage }))
 );
+const EditPdfTextTool = lazy(() =>
+  import('./components/tools/EditPdfTextTool').then((m) => ({ default: m.EditPdfTextTool }))
+);
 const BlogHub = lazy(() =>
   import('./components/BlogHub').then((m) => ({ default: m.BlogHub }))
 );
@@ -838,6 +841,23 @@ export default function App() {
                 onSelectToolSlug={handleSelectToolBySlug}
                 allTools={TOOLS_DATA}
                 onScrollToTools={scrollToTools}
+                featuredWorkspace={
+                  activeCategory === 'all' && !isToolsDirectoryRoute ? (
+                    <Suspense
+                      fallback={
+                        <div className="rounded-2xl border border-[#dccba8] bg-[#f6efe2] p-10 text-center text-xs font-mono text-emerald-800 shadow-2xl shadow-black/35">
+                          Loading browser-local PDF Text Editor...
+                        </div>
+                      }
+                    >
+                      <EditPdfTextTool
+                        embedded
+                        onBack={scrollToTools}
+                        onSelectToolSlug={handleSelectToolBySlug}
+                      />
+                    </Suspense>
+                  ) : undefined
+                }
               />
 
               <ToolsGrid

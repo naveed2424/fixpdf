@@ -109,15 +109,15 @@ export const OcrExtractTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="p-4 rounded-xl border border-blue-200 dark:border-sky-800/60 bg-blue-50/70 dark:bg-sky-950/30 flex items-start gap-3 text-xs text-slate-700 dark:text-slate-300">
-        <Info className="w-4 h-4 text-blue-600 dark:text-sky-400 shrink-0 mt-0.5" />
+      <div className="p-4 rounded-xl border border-[#9ab8cf] bg-[#e6f0f3] flex items-start gap-3 text-xs text-[#3d3428]">
+        <Info className="w-4 h-4 text-[#164e63] shrink-0 mt-0.5" />
         <p>
           <strong>How privacy & language data work:</strong> Your photo or PDF stays strictly in local browser memory. On the first run for a language, Tesseract.js fetches the trained OCR dictionary (~10–15 MB) from the public jsDelivr CDN into your browser cache.
         </p>
       </div>
 
       {/* Dropzone */}
-      <label className="block rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 hover:border-blue-500 dark:hover:border-sky-400 p-8 text-center cursor-pointer transition-colors">
+      <label className="block rounded-2xl border-2 border-dashed border-[#cbb68d] bg-[#fbf7ef] hover:border-emerald-700 p-8 text-center cursor-pointer transition-colors">
         <input
           type="file"
           accept="image/*,.pdf,application/pdf"
@@ -126,33 +126,33 @@ export const OcrExtractTool: React.FC = () => {
             if (e.target.files?.[0]) handleFilePick(e.target.files[0]);
           }}
         />
-        <UploadCloud className="w-8 h-8 text-blue-600 dark:text-sky-400 mx-auto mb-2" />
-        <p className="text-sm font-semibold text-slate-900 dark:text-white">
+        <UploadCloud className="w-8 h-8 text-[#164e63] mx-auto mb-2" />
+        <p className="text-sm font-semibold text-[#1f1b16]">
           {file ? `${file.name} (${formatFileSize(file.size)})` : 'Drop a photo, screenshot, or scanned PDF'}
         </p>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+        <p className="text-xs text-[#6d5f49] mt-1">
           Supports PNG, JPG, WebP, BMP, and single-page scans inside PDFs
         </p>
       </label>
 
       {errorMsg && (
-        <div className="p-3.5 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/30 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
+        <div className="p-3.5 rounded-xl border border-[#dc9898] bg-[#fdecec] text-xs text-[#7a1f1f] flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}
 
       {file && (
-        <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4">
+        <div className="p-5 rounded-2xl border border-[#d8c6a2] bg-white space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
             <div>
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
+              <label className="text-xs font-semibold text-[#3d3428] block mb-1.5">
                 Document Language
               </label>
               <select
                 value={ocrLang}
                 onChange={(e) => setOcrLang(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs text-slate-900 dark:text-slate-100"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbb68d] bg-white text-xs text-[#1f1b16]"
               >
                 {OCR_LANGUAGES.map((l) => (
                   <option key={l.code} value={l.code}>
@@ -164,7 +164,7 @@ export const OcrExtractTool: React.FC = () => {
 
             {isPdf && (
               <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
+                <label className="text-xs font-semibold text-[#3d3428] block mb-1.5">
                   PDF Page to Scan (1 – {pdfPageCount})
                 </label>
                 <input
@@ -173,7 +173,7 @@ export const OcrExtractTool: React.FC = () => {
                   max={pdfPageCount}
                   value={selectedPdfPage}
                   onChange={(e) => setSelectedPdfPage(Math.max(1, Math.min(pdfPageCount, Number(e.target.value) || 1)))}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs text-slate-900 dark:text-slate-100"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbb68d] bg-white text-xs text-[#1f1b16]"
                 />
               </div>
             )}
@@ -184,7 +184,7 @@ export const OcrExtractTool: React.FC = () => {
               type="button"
               onClick={runOcr}
               disabled={isRunning}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
             >
               {isRunning ? (
                 <>
@@ -202,13 +202,13 @@ export const OcrExtractTool: React.FC = () => {
 
           {isRunning && (
             <div className="space-y-1.5 pt-1">
-              <div className="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div className="w-full h-2 rounded-full bg-[#e3d5ba] overflow-hidden">
                 <div
-                  className="h-full bg-blue-600 dark:bg-sky-500 transition-all duration-200"
+                  className="h-full bg-emerald-700 transition-all duration-200"
                   style={{ width: `${progressPct}%` }}
                 />
               </div>
-              <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] font-mono text-[#6d5f49]">
                 {statusLabel} · {progressPct}%
               </p>
             </div>
@@ -217,9 +217,9 @@ export const OcrExtractTool: React.FC = () => {
       )}
 
       {extractedText && (
-        <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+        <div className="p-5 rounded-2xl border border-[#d8c6a2] bg-white space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="text-xs font-semibold text-slate-700 dark:text-slate-300 tabular-nums">
+            <div className="text-xs font-semibold text-[#3d3428] tabular-nums">
               Extracted {extractedText.length.toLocaleString()} characters
               {confidence !== null && ` · Mean confidence: ${confidence}%`}
             </div>
@@ -227,15 +227,15 @@ export const OcrExtractTool: React.FC = () => {
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#cbb68d] text-xs font-semibold text-[#1f1b16] hover:bg-[#f4ebda] cursor-pointer"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                {copied ? <Check className="w-3.5 h-3.5 text-emerald-800" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copied ? 'Copied' : 'Copy Text'}</span>
               </button>
               <button
                 type="button"
                 onClick={handleDownloadTxt}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download .TXT</span>
@@ -247,7 +247,7 @@ export const OcrExtractTool: React.FC = () => {
             value={extractedText}
             onChange={(e) => setExtractedText(e.target.value)}
             rows={12}
-            className="w-full p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-xs text-slate-900 dark:text-slate-100 leading-relaxed focus:outline-none focus:border-blue-500"
+            className="w-full p-4 rounded-xl border border-[#d8c6a2] bg-[#fbf7ef] font-mono text-xs text-[#1f1b16] leading-relaxed focus:outline-none focus:border-emerald-700"
           />
         </div>
       )}

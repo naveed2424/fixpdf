@@ -570,7 +570,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
 
   const wrapperClass = embedded
     ? 'space-y-5'
-    : 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 font-sans text-slate-200';
+    : 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 font-sans text-[#1f1b16]';
 
   return (
     <div className={wrapperClass}>
@@ -579,12 +579,12 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 text-xs font-mono text-slate-300 hover:border-emerald-500 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#d6c29d] bg-[#f6efe2] text-xs font-mono text-[#2a241b] hover:border-emerald-700 hover:bg-[#fbf7ef] cursor-pointer shadow-sm"
           >
-            <ArrowLeft className="w-3.5 h-3.5 text-emerald-400" />
+            <ArrowLeft className="w-3.5 h-3.5 text-emerald-700" />
             <span>Back to All Tools</span>
           </button>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-400">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-[#d6c29d] bg-[#f6efe2] text-[11px] font-mono text-emerald-800 shadow-sm">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>0 Bytes Uploaded · Browser-Local PDF Text Engine</span>
           </span>
@@ -592,14 +592,14 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
       )}
 
       {/* Compact Free Tier Status Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-950/90 text-xs">
-        <div className="flex flex-wrap items-center gap-3 text-slate-300">
-          <span className="inline-flex items-center gap-1.5 font-mono text-emerald-400 font-semibold">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl border border-[#dccba8] bg-[#f6efe2] text-xs shadow-sm">
+        <div className="flex flex-wrap items-center gap-3 text-[#3d3428]">
+          <span className="inline-flex items-center gap-1.5 font-mono text-emerald-800 font-semibold">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Zero Upload · Zero Watermark · No Sign-Up</span>
           </span>
-          <span className="text-slate-600 hidden sm:inline">|</span>
-          <span className="font-mono text-[11px] text-slate-400 tabular-nums">
+          <span className="text-[#c8b288] hidden sm:inline">|</span>
+          <span className="font-mono text-[11px] text-[#5c4f3d] tabular-nums">
             Free tier: {quota.tasksUsedThisHour}/{quota.maxTasksPerHour} exports this hour (resets in ~{quota.minutesUntilReset}m) · {PDF_FREE_TIER_LIMITS.maxPagesFree} pages / {PDF_FREE_TIER_LIMITS.maxFileSizeMbFree} MB guide
           </span>
         </div>
@@ -609,17 +609,17 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
             setProModalReason(null);
             setShowProModal(true);
           }}
-          className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-sky-400 hover:text-sky-300 cursor-pointer"
+          className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-[#164e63] hover:text-[#0e394a] cursor-pointer"
         >
           <Laptop className="w-3.5 h-3.5" />
           <span>Desktop App (Coming Soon)</span>
         </button>
       </div>
 
-      {/* Main Editor Workspace */}
+      {/* Main Editor Workspace — Warm Champagne Surface */}
       <section
         data-adsense-exclude="true"
-        className="rounded-2xl border border-slate-800 bg-slate-900/95 p-4 sm:p-6 shadow-xl space-y-4"
+        className="rounded-2xl border border-[#dccba8] bg-[#f6efe2] text-[#1f1b16] p-4 sm:p-6 shadow-2xl shadow-black/35 space-y-4"
       >
         {!file ? (
           <div
@@ -638,19 +638,19 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
             }}
             className={`p-8 sm:p-12 text-center rounded-2xl border-2 border-dashed transition-colors ${
               isDraggingFile
-                ? 'border-emerald-400 bg-emerald-950/25'
-                : 'border-sky-500/40 bg-slate-950/80 hover:border-emerald-400/60'
+                ? 'border-emerald-700 bg-[#e4f0e8]'
+                : 'border-[#c8b082] bg-[#fbf7ef] hover:border-emerald-700/70 hover:bg-[#f4ebda]'
             }`}
           >
-            <UploadCloud className="w-11 h-11 text-sky-400 mx-auto mb-3" />
-            <h2 className="text-lg sm:text-xl font-bold text-white mb-1.5">
+            <UploadCloud className="w-11 h-11 text-[#9a7228] mx-auto mb-3" />
+            <h2 className="text-lg sm:text-xl font-bold text-[#1f1b16] mb-1.5">
               Drop a PDF to Edit Existing Text Directly in Your Browser
             </h2>
-            <p className="text-xs sm:text-sm text-slate-400 max-w-xl mx-auto mb-5 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#544939] max-w-xl mx-auto mb-5 leading-relaxed">
               Click any detected line to replace text in place with auto-matched font family, size, ink color, and seamless background masking. Nothing leaves your device RAM.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
-              <label className="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs inline-flex items-center gap-2 cursor-pointer shadow-sm transition-colors">
+              <label className="px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs inline-flex items-center gap-2 cursor-pointer shadow-sm transition-colors">
                 <FileText className="w-4 h-4" />
                 <span>Choose PDF File</span>
                 <input
@@ -667,30 +667,30 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
               <button
                 type="button"
                 onClick={handleTrySample}
-                className="px-5 py-3 rounded-xl border border-sky-500/50 bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 font-semibold text-xs inline-flex items-center gap-2 cursor-pointer transition-colors"
+                className="px-5 py-3 rounded-xl border border-[#1e5f74]/35 bg-[#e6f0f3] hover:bg-[#d7e7ec] text-[#134252] font-semibold text-xs inline-flex items-center gap-2 cursor-pointer transition-colors"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Try Sample Invoice PDF</span>
               </button>
             </div>
-            <p className="text-[11px] font-mono text-slate-500 mt-4">
+            <p className="text-[11px] font-mono text-[#6d5f49] mt-4">
               Digital/vector PDFs support direct in-place text edits · Scanned image PDFs route cleanly to OCR
             </p>
           </div>
         ) : isLoading ? (
-          <div className="p-12 text-center space-y-3">
-            <RefreshCw className="w-7 h-7 text-sky-400 animate-spin mx-auto" />
-            <div className="text-sm font-semibold text-white">
+          <div className="p-12 text-center space-y-3 rounded-2xl bg-[#fbf7ef] border border-[#d8c6a2]">
+            <RefreshCw className="w-7 h-7 text-emerald-700 animate-spin mx-auto" />
+            <div className="text-sm font-semibold text-[#1f1b16]">
               Extracting text lines, fonts &amp; colors locally...
             </div>
-            <div className="text-xs font-mono text-slate-400 tabular-nums">
+            <div className="text-xs font-mono text-[#5f5240] tabular-nums">
               Page {loadProgress.done} of {loadProgress.total || '?'} · Browser RAM only
             </div>
           </div>
         ) : (
           <div className="space-y-4">
             {/* Primary Toolbar */}
-            <div className="flex flex-wrap items-center gap-1.5 p-2.5 rounded-xl border border-slate-800 bg-slate-950">
+            <div className="flex flex-wrap items-center gap-1.5 p-2.5 rounded-xl border border-[#d8c6a2] bg-[#efe5d2]">
               <button
                 type="button"
                 onClick={() => {
@@ -699,8 +699,8 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                 }}
                 className={`px-3 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                   mode === 'select-text'
-                    ? 'bg-emerald-500 text-slate-950'
-                    : 'bg-slate-900 border border-slate-700 text-slate-200 hover:border-emerald-500'
+                    ? 'bg-emerald-700 text-white shadow-sm'
+                    : 'bg-white border border-[#cbb68d] text-[#2a241b] hover:bg-[#f7f0e2] hover:border-[#9e8352]'
                 }`}
               >
                 <MousePointerClick className="w-3.5 h-3.5" />
@@ -710,41 +710,41 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
               <button
                 type="button"
                 onClick={() => addOverlay('text')}
-                className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 hover:border-sky-400 text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-2 rounded-lg bg-white border border-[#cbb68d] hover:bg-[#f7f0e2] hover:border-[#9e8352] text-[#2a241b] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
               >
-                <Type className="w-3.5 h-3.5 text-sky-400" />
+                <Type className="w-3.5 h-3.5 text-sky-700" />
                 <span>Add Text</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => addOverlay('highlight')}
-                className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 hover:border-amber-400 text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-2 rounded-lg bg-white border border-[#cbb68d] hover:bg-[#f7f0e2] hover:border-[#9e8352] text-[#2a241b] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
               >
-                <Highlighter className="w-3.5 h-3.5 text-amber-400" />
+                <Highlighter className="w-3.5 h-3.5 text-amber-600" />
                 <span>Highlight</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => addOverlay('whiteout')}
-                className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 hover:border-slate-500 text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-2 rounded-lg bg-white border border-[#cbb68d] hover:bg-[#f7f0e2] hover:border-[#9e8352] text-[#2a241b] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
               >
-                <Square className="w-3.5 h-3.5 text-slate-300" />
+                <Square className="w-3.5 h-3.5 text-[#5a4e3d]" />
                 <span>Whiteout</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setShowDrawSign(true)}
-                className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 hover:border-sky-400 text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-2 rounded-lg bg-white border border-[#cbb68d] hover:bg-[#f7f0e2] hover:border-[#9e8352] text-[#2a241b] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
               >
-                <PenTool className="w-3.5 h-3.5 text-sky-400" />
+                <PenTool className="w-3.5 h-3.5 text-sky-700" />
                 <span>Sign</span>
               </button>
 
-              <label className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 hover:border-emerald-400 text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
-                <ImageIcon className="w-3.5 h-3.5 text-emerald-400" />
+              <label className="px-3 py-2 rounded-lg bg-white border border-[#cbb68d] hover:bg-[#f7f0e2] hover:border-[#9e8352] text-[#2a241b] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+                <ImageIcon className="w-3.5 h-3.5 text-emerald-700" />
                 <span>Image</span>
                 <input
                   type="file"
@@ -754,14 +754,14 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                 />
               </label>
 
-              <div className="h-5 w-px bg-slate-800 mx-1 hidden sm:block" />
+              <div className="h-5 w-px bg-[#d2be98] mx-1 hidden sm:block" />
 
               <button
                 type="button"
                 onClick={handleUndo}
                 disabled={historyPast.length === 0}
                 title="Undo text edit (Ctrl+Z)"
-                className="p-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 disabled:opacity-35 hover:border-slate-500 cursor-pointer"
+                className="p-2 rounded-lg border border-[#cbb68d] bg-white text-[#3d3428] disabled:opacity-35 hover:border-[#9e8352] cursor-pointer"
               >
                 <Undo2 className="w-3.5 h-3.5" />
               </button>
@@ -770,7 +770,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                 onClick={handleRedo}
                 disabled={historyFuture.length === 0}
                 title="Redo text edit (Ctrl+Shift+Z)"
-                className="p-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 disabled:opacity-35 hover:border-slate-500 cursor-pointer"
+                className="p-2 rounded-lg border border-[#cbb68d] bg-white text-[#3d3428] disabled:opacity-35 hover:border-[#9e8352] cursor-pointer"
               >
                 <Redo2 className="w-3.5 h-3.5" />
               </button>
@@ -778,9 +778,9 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
               <button
                 type="button"
                 onClick={() => setShowGuides((g) => !g)}
-                className="px-2.5 py-2 rounded-lg border border-slate-700 bg-slate-900 text-[11px] font-mono text-slate-300 inline-flex items-center gap-1 cursor-pointer hover:border-slate-500"
+                className="px-2.5 py-2 rounded-lg border border-[#cbb68d] bg-white text-[11px] font-mono text-[#3d3428] inline-flex items-center gap-1 cursor-pointer hover:border-[#9e8352]"
               >
-                {showGuides ? <Eye className="w-3.5 h-3.5 text-sky-400" /> : <EyeOff className="w-3.5 h-3.5 text-slate-500" />}
+                {showGuides ? <Eye className="w-3.5 h-3.5 text-sky-700" /> : <EyeOff className="w-3.5 h-3.5 text-[#8a7b63]" />}
                 <span className="hidden md:inline">Text Boxes</span>
               </button>
 
@@ -800,7 +800,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                     setDownloadUrl(null);
                     setExportReport(null);
                   }}
-                  className="px-2.5 py-2 rounded-lg border border-slate-700 text-[11px] font-mono text-slate-400 hover:text-white cursor-pointer"
+                  className="px-2.5 py-2 rounded-lg border border-[#cbb68d] bg-[#f6efe2] text-[11px] font-mono text-[#5c4f3d] hover:text-[#1f1b16] hover:bg-white cursor-pointer"
                 >
                   New PDF
                 </button>
@@ -808,7 +808,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                   type="button"
                   disabled={isExporting}
                   onClick={() => executeExport(false)}
-                  className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 text-slate-950 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
+                  className="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>
@@ -824,11 +824,11 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
 
             {/* Scanned / Image-Only Page Honest Notice */}
             {activePage?.isLikelyScanned && (
-              <div className="p-3.5 rounded-xl border border-amber-500/40 bg-amber-950/30 flex flex-wrap items-center justify-between gap-3 text-xs">
-                <div className="flex items-start gap-2.5 text-amber-200 max-w-2xl">
-                  <ScanText className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+              <div className="p-3.5 rounded-xl border border-[#d4a74b] bg-[#fff5d9] flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div className="flex items-start gap-2.5 text-[#5b3f08] max-w-2xl">
+                  <ScanText className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-amber-300">Scanned or Image-Only Page Detected:</strong>{' '}
+                    <strong className="text-[#4a3104]">Scanned or Image-Only Page Detected:</strong>{' '}
                     Page {currentPage} contains fewer than 8 selectable characters, so existing text pixels cannot be edited directly. Use <strong>Whiteout + Add Text</strong> to cover lines visually, or extract text first with OCR.
                   </div>
                 </div>
@@ -836,7 +836,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                   <button
                     type="button"
                     onClick={() => onSelectToolSlug('ocr-extract-text')}
-                    className="px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs cursor-pointer shrink-0"
+                    className="px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs cursor-pointer shrink-0 shadow-sm"
                   >
                     Open OCR Tool →
                   </button>
@@ -845,16 +845,16 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
             )}
 
             {wasTruncated && (
-              <div className="p-3 rounded-xl border border-sky-500/40 bg-sky-950/25 text-xs text-sky-200">
+              <div className="p-3 rounded-xl border border-[#9ab8cf] bg-[#e8f1f7] text-xs text-[#1c3d57]">
                 Loaded the first {PDF_FREE_TIER_LIMITS.maxPagesFree} pages of {totalPdfPages} to protect browser memory.
               </div>
             )}
 
             {/* Selected In-Place Text Inspector */}
             {selectedRun && (
-              <div className="p-3.5 rounded-xl border border-emerald-500/40 bg-slate-950 space-y-3 text-xs">
+              <div className="p-3.5 rounded-xl border border-emerald-700/45 bg-[#fbf7ef] space-y-3 text-xs shadow-sm">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <label className="text-[11px] font-mono uppercase text-emerald-400 font-bold shrink-0">
+                  <label className="text-[11px] font-mono uppercase text-emerald-800 font-bold shrink-0">
                     Edit Line
                   </label>
                   <input
@@ -863,7 +863,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                     value={selectedRun.text}
                     onChange={(e) => updateRun(selectedRun.id, { text: e.target.value, deleted: false }, false)}
                     onFocus={() => pushHistorySnapshot(textRuns)}
-                    className="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 text-white focus:outline-none focus:border-emerald-400"
+                    className="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg border border-[#cbb68d] bg-white text-[#1f1b16] focus:outline-none focus:border-emerald-700"
                     placeholder="Type replacement text..."
                   />
                   {selectedRunFit && selectedRunFit.status === 'overflow' && (
@@ -872,14 +872,14 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                       onClick={() =>
                         updateRun(selectedRun.id, { overrideFontSize: selectedRunFit.suggestedFontSizePt })
                       }
-                      className="px-2.5 py-1.5 rounded-lg bg-amber-500/20 border border-amber-500/50 text-amber-300 font-semibold text-[11px] inline-flex items-center gap-1 cursor-pointer"
+                      className="px-2.5 py-1.5 rounded-lg bg-amber-100 border border-amber-500/70 text-amber-900 hover:bg-amber-200 font-semibold text-[11px] inline-flex items-center gap-1 cursor-pointer"
                     >
                       <AlertTriangle className="w-3.5 h-3.5" />
                       <span>Overflow · Fit {selectedRunFit.suggestedFontSizePt}pt</span>
                     </button>
                   )}
                   {selectedRunFit && selectedRunFit.status === 'shrunk' && (
-                    <span className="text-[11px] font-mono text-sky-300">
+                    <span className="text-[11px] font-mono text-[#164e63]">
                       Auto-fit → {selectedRunFit.suggestedFontSizePt}pt on export
                     </span>
                   )}
@@ -887,7 +887,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
 
                 <div className="flex flex-wrap items-center gap-2.5">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[11px] text-slate-400">Font:</span>
+                    <span className="text-[11px] text-[#5f5240]">Font:</span>
                     <select
                       aria-label="Font family override"
                       value={selectedRun.overrideFamily ?? 'auto'}
@@ -897,7 +897,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                           overrideFamily: v === 'auto' ? null : (v as MappedFontFamily)
                         });
                       }}
-                      className="px-2 py-1 rounded-lg border border-slate-700 bg-slate-900 text-slate-200 text-xs"
+                      className="px-2 py-1 rounded-lg border border-[#cbb68d] bg-white text-[#1f1b16] text-xs"
                     >
                       <option value="auto">Auto ({selectedRun.matchedFont.label})</option>
                       {FONT_FAMILY_OPTIONS.map((opt) => (
@@ -917,8 +917,8 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                     title="Toggle bold"
                     className={`p-1.5 rounded-lg border cursor-pointer ${
                       (selectedRun.overrideBold ?? selectedRun.matchedFont.bold)
-                        ? 'border-emerald-400 bg-emerald-500/20 text-emerald-300'
-                        : 'border-slate-700 bg-slate-900 text-slate-300'
+                        ? 'border-emerald-700 bg-emerald-700/15 text-emerald-900'
+                        : 'border-[#cbb68d] bg-white text-[#3d3428]'
                     }`}
                   >
                     <Bold className="w-3.5 h-3.5" />
@@ -933,15 +933,15 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                     title="Toggle italic"
                     className={`p-1.5 rounded-lg border cursor-pointer ${
                       (selectedRun.overrideItalic ?? selectedRun.matchedFont.italic)
-                        ? 'border-emerald-400 bg-emerald-500/20 text-emerald-300'
-                        : 'border-slate-700 bg-slate-900 text-slate-300'
+                        ? 'border-emerald-700 bg-emerald-700/15 text-emerald-900'
+                        : 'border-[#cbb68d] bg-white text-[#3d3428]'
                     }`}
                   >
                     <Italic className="w-3.5 h-3.5" />
                   </button>
 
                   <div className="flex items-center gap-1">
-                    <span className="text-[11px] text-slate-400">Size:</span>
+                    <span className="text-[11px] text-[#5f5240]">Size:</span>
                     <input
                       type="number"
                       min={5}
@@ -954,21 +954,21 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                           updateRun(selectedRun.id, { overrideFontSize: val });
                         }
                       }}
-                      className="w-16 px-2 py-1 rounded-lg border border-slate-700 bg-slate-900 text-white text-xs tabular-nums"
+                      className="w-16 px-2 py-1 rounded-lg border border-[#cbb68d] bg-white text-[#1f1b16] text-xs tabular-nums"
                     />
                   </div>
 
-                  <label className="inline-flex items-center gap-1 text-[11px] text-slate-400 cursor-pointer">
+                  <label className="inline-flex items-center gap-1 text-[11px] text-[#5f5240] cursor-pointer">
                     <span>Ink</span>
                     <input
                       type="color"
                       value={selectedRun.colorHex}
                       onChange={(e) => updateRun(selectedRun.id, { colorHex: e.target.value }, false)}
-                      className="w-6 h-6 rounded cursor-pointer border border-slate-700 bg-transparent"
+                      className="w-6 h-6 rounded cursor-pointer border border-[#cbb68d] bg-white"
                     />
                   </label>
 
-                  <label className="inline-flex items-center gap-1 text-[11px] text-slate-400 cursor-pointer">
+                  <label className="inline-flex items-center gap-1 text-[11px] text-[#5f5240] cursor-pointer">
                     <span>Cover</span>
                     <input
                       type="color"
@@ -976,26 +976,26 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                       onChange={(e) =>
                         updateRun(selectedRun.id, { backgroundColorHex: e.target.value }, false)
                       }
-                      className="w-6 h-6 rounded cursor-pointer border border-slate-700 bg-transparent"
+                      className="w-6 h-6 rounded cursor-pointer border border-[#cbb68d] bg-white"
                     />
                   </label>
 
-                  <label className="inline-flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer">
+                  <label className="inline-flex items-center gap-1.5 text-[11px] text-[#3d3428] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={selectedRun.autoFitWidth}
                       onChange={(e) => updateRun(selectedRun.id, { autoFitWidth: e.target.checked })}
-                      className="accent-emerald-500"
+                      className="accent-emerald-700"
                     />
                     <span>Auto-fit width</span>
                   </label>
 
                   <div className="flex items-center gap-0.5 ml-1">
-                    <span className="text-[10px] text-slate-500 mr-1">Nudge:</span>
+                    <span className="text-[10px] text-[#6d5f49] mr-1">Nudge:</span>
                     <button
                       type="button"
                       onClick={() => updateRun(selectedRun.id, { offsetXPt: selectedRun.offsetXPt - 1 })}
-                      className="p-1 rounded border border-slate-700 hover:border-slate-500 cursor-pointer"
+                      className="p-1 rounded border border-[#cbb68d] bg-white text-[#3d3428] hover:border-[#8f7443] cursor-pointer"
                       title="Move left 1pt"
                     >
                       <ArrowLeft className="w-3 h-3" />
@@ -1003,7 +1003,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                     <button
                       type="button"
                       onClick={() => updateRun(selectedRun.id, { offsetYPt: selectedRun.offsetYPt + 1 })}
-                      className="p-1 rounded border border-slate-700 hover:border-slate-500 cursor-pointer"
+                      className="p-1 rounded border border-[#cbb68d] bg-white text-[#3d3428] hover:border-[#8f7443] cursor-pointer"
                       title="Move up 1pt"
                     >
                       <ArrowUp className="w-3 h-3" />
@@ -1011,7 +1011,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                     <button
                       type="button"
                       onClick={() => updateRun(selectedRun.id, { offsetYPt: selectedRun.offsetYPt - 1 })}
-                      className="p-1 rounded border border-slate-700 hover:border-slate-500 cursor-pointer"
+                      className="p-1 rounded border border-[#cbb68d] bg-white text-[#3d3428] hover:border-[#8f7443] cursor-pointer"
                       title="Move down 1pt"
                     >
                       <ArrowDown className="w-3 h-3" />
@@ -1019,7 +1019,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                     <button
                       type="button"
                       onClick={() => updateRun(selectedRun.id, { offsetXPt: selectedRun.offsetXPt + 1 })}
-                      className="p-1 rounded border border-slate-700 hover:border-slate-500 cursor-pointer"
+                      className="p-1 rounded border border-[#cbb68d] bg-white text-[#3d3428] hover:border-[#8f7443] cursor-pointer"
                       title="Move right 1pt"
                     >
                       <ArrowRight className="w-3 h-3" />
@@ -1042,7 +1042,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                           deleted: false
                         })
                       }
-                      className="px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:text-white inline-flex items-center gap-1 cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg border border-[#cbb68d] bg-white text-[#3d3428] hover:text-[#1f1b16] hover:bg-[#f2e8d5] inline-flex items-center gap-1 cursor-pointer"
                     >
                       <RotateCcw className="w-3 h-3" />
                       <span>Reset</span>
@@ -1050,7 +1050,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                     <button
                       type="button"
                       onClick={() => updateRun(selectedRun.id, { deleted: !selectedRun.deleted })}
-                      className="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 inline-flex items-center gap-1 cursor-pointer font-semibold"
+                      className="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 hover:bg-rose-200 inline-flex items-center gap-1 cursor-pointer font-semibold"
                     >
                       <Trash2 className="w-3 h-3" />
                       <span>{selectedRun.deleted ? 'Restore' : 'Delete Line'}</span>
@@ -1062,10 +1062,10 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
 
             {/* Selected Overlay Properties */}
             {selectedOverlay && (
-              <div className="flex flex-wrap items-center gap-3 p-3 rounded-xl border border-sky-500/40 bg-slate-950 text-xs">
+              <div className="flex flex-wrap items-center gap-3 p-3 rounded-xl border border-[#8eb0c7] bg-[#fbf7ef] text-xs shadow-sm">
                 {selectedOverlay.kind === 'text' && (
                   <>
-                    <span className="text-[11px] font-mono uppercase text-sky-400 font-bold">New Text</span>
+                    <span className="text-[11px] font-mono uppercase text-[#164e63] font-bold">New Text</span>
                     <input
                       type="text"
                       value={selectedOverlay.text || ''}
@@ -1073,7 +1073,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                         const val = e.target.value;
                         setOverlays((prev) => prev.map((o) => (o.id === selectedOverlay.id ? { ...o, text: val } : o)));
                       }}
-                      className="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900 text-white min-w-[180px]"
+                      className="px-2.5 py-1 rounded-lg border border-[#cbb68d] bg-white text-[#1f1b16] min-w-[180px]"
                     />
                     <input
                       type="number"
@@ -1086,7 +1086,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                           prev.map((o) => (o.id === selectedOverlay.id ? { ...o, fontSize: val } : o))
                         );
                       }}
-                      className="w-16 px-2 py-1 rounded-lg border border-slate-700 bg-slate-900 text-white"
+                      className="w-16 px-2 py-1 rounded-lg border border-[#cbb68d] bg-white text-[#1f1b16]"
                     />
                     <input
                       type="color"
@@ -1097,11 +1097,11 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                           prev.map((o) => (o.id === selectedOverlay.id ? { ...o, colorHex: val } : o))
                         );
                       }}
-                      className="w-6 h-6 rounded cursor-pointer"
+                      className="w-6 h-6 rounded cursor-pointer border border-[#cbb68d] bg-white"
                     />
                   </>
                 )}
-                <label className="inline-flex items-center gap-1.5 text-slate-400">
+                <label className="inline-flex items-center gap-1.5 text-[#5f5240]">
                   <span>Width</span>
                   <input
                     type="range"
@@ -1114,6 +1114,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                         prev.map((o) => (o.id === selectedOverlay.id ? { ...o, widthPercent: w } : o))
                       );
                     }}
+                    className="accent-emerald-700"
                   />
                 </label>
                 <button
@@ -1122,7 +1123,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                     setOverlays((prev) => prev.filter((o) => o.id !== selectedOverlay.id));
                     setSelectedOverlayId(null);
                   }}
-                  className="ml-auto px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 font-semibold inline-flex items-center gap-1 cursor-pointer"
+                  className="ml-auto px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 hover:bg-rose-200 font-semibold inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Trash2 className="w-3 h-3" />
                   <span>Remove</span>
@@ -1132,10 +1133,10 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
 
             {/* Download & Export Verification Banner */}
             {downloadUrl && exportReport && (
-              <div className="p-4 rounded-xl border border-emerald-500/40 bg-emerald-950/30 space-y-2.5">
+              <div className="p-4 rounded-xl border border-[#6eb08d] bg-[#e5f3ec] space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="text-xs text-emerald-200 flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <div className="text-xs text-[#124229] flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
                     <span>
                       <strong>Compiled in browser RAM:</strong> {exportReport.editedRunsCount} text line(s) edited,{' '}
                       {exportReport.deletedRunsCount} deleted, {exportReport.addedOverlaysCount} overlay(s) added ·{' '}
@@ -1145,21 +1146,21 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                   <a
                     href={downloadUrl}
                     download={file.name.replace(/\.pdf$/i, '') + '-text-edited-fixpdf.pdf'}
-                    className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs inline-flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs inline-flex items-center gap-1.5 shadow-sm"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Download Edited PDF</span>
                   </a>
                 </div>
                 {exportReport.overflowWarnings.length > 0 && (
-                  <div className="text-[11px] font-mono text-amber-300 space-y-0.5 pl-6">
+                  <div className="text-[11px] font-mono text-amber-800 space-y-0.5 pl-6">
                     {exportReport.overflowWarnings.slice(0, 4).map((w, i) => (
                       <div key={i}>• {w}</div>
                     ))}
                   </div>
                 )}
                 {exportReport.nonWinAnsiCharacters > 0 && (
-                  <div className="text-[11px] font-mono text-amber-300 pl-6">
+                  <div className="text-[11px] font-mono text-amber-800 pl-6">
                     • Note: {exportReport.nonWinAnsiCharacters} non-Latin character(s) were replaced with &ldquo;?&rdquo; because standard PDF built-in fonts only cover Latin/WinAnsi glyphs.
                   </div>
                 )}
@@ -1167,7 +1168,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
             )}
 
             {errorMsg && (
-              <div className="p-3 rounded-xl border border-rose-500/40 bg-rose-950/30 text-xs text-rose-200">
+              <div className="p-3 rounded-xl border border-[#dc9898] bg-[#fdecec] text-xs text-[#7a1f1f]">
                 {errorMsg}
               </div>
             )}
@@ -1175,7 +1176,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
             {/* Page Controls & Zoom */}
             {activePage && (
               <div className="space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#544939]">
                   <span className="tabular-nums">
                     Page {currentPage} of {pageLimitCount || pages.length} ·{' '}
                     {isLoadingPage ? 'Loading page...' : `${pageRuns.length} editable text run(s) detected`}
@@ -1184,7 +1185,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                     <button
                       type="button"
                       onClick={() => setZoom((z) => Math.max(0.75, Number((z - 0.15).toFixed(2))))}
-                      className="p-1.5 rounded-lg border border-slate-700 bg-slate-950 hover:border-slate-500 cursor-pointer"
+                      className="p-1.5 rounded-lg border border-[#cbb68d] bg-white text-[#2a241b] hover:border-[#8f7443] cursor-pointer"
                       aria-label="Zoom out"
                     >
                       <ZoomOut className="w-3.5 h-3.5" />
@@ -1193,12 +1194,12 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                     <button
                       type="button"
                       onClick={() => setZoom((z) => Math.min(2, Number((z + 0.15).toFixed(2))))}
-                      className="p-1.5 rounded-lg border border-slate-700 bg-slate-950 hover:border-slate-500 cursor-pointer"
+                      className="p-1.5 rounded-lg border border-[#cbb68d] bg-white text-[#2a241b] hover:border-[#8f7443] cursor-pointer"
                       aria-label="Zoom in"
                     >
                       <ZoomIn className="w-3.5 h-3.5" />
                     </button>
-                    <div className="h-4 w-px bg-slate-800 mx-1" />
+                    <div className="h-4 w-px bg-[#d2be98] mx-1" />
                     <button
                       type="button"
                       disabled={currentPage <= 1}
@@ -1208,7 +1209,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                         await ensurePageLoaded(next, true);
                         setCurrentPage(next);
                       }}
-                      className="p-1.5 rounded-lg border border-slate-700 bg-slate-950 disabled:opacity-35 cursor-pointer"
+                      className="p-1.5 rounded-lg border border-[#cbb68d] bg-white text-[#2a241b] disabled:opacity-35 hover:border-[#8f7443] cursor-pointer"
                       aria-label="Previous page"
                     >
                       <ChevronLeft className="w-3.5 h-3.5" />
@@ -1222,7 +1223,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                         await ensurePageLoaded(next, true);
                         setCurrentPage(next);
                       }}
-                      className="p-1.5 rounded-lg border border-slate-700 bg-slate-950 disabled:opacity-35 cursor-pointer"
+                      className="p-1.5 rounded-lg border border-[#cbb68d] bg-white text-[#2a241b] disabled:opacity-35 hover:border-[#8f7443] cursor-pointer"
                       aria-label="Next page"
                     >
                       <ChevronRight className="w-3.5 h-3.5" />
@@ -1230,8 +1231,8 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                   </div>
                 </div>
 
-                {/* Scrollable Canvas Stage */}
-                <div className="overflow-auto rounded-xl border border-slate-800 bg-slate-950/90 p-3 sm:p-5 max-h-[760px]">
+                {/* Scrollable Canvas Stage — Warm Deeper Champagne Surround */}
+                <div className="overflow-auto rounded-xl border border-[#d2be98] bg-[#e7d9be] p-3 sm:p-5 max-h-[760px]">
                   <div
                     ref={pageContainerRef}
                     onMouseMove={handleCanvasMouseMove}
@@ -1242,7 +1243,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                       setSelectedOverlayId(null);
                     }}
                     style={{ width: `${Math.round(zoom * 100)}%`, maxWidth: zoom === 1 ? '820px' : 'none' }}
-                    className="relative mx-auto bg-white shadow-2xl select-none"
+                    className="relative mx-auto bg-white shadow-xl select-none ring-1 ring-[#c8b288]/70"
                   >
                     <img
                       src={activePage.dataUrl}
@@ -1377,10 +1378,10 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                           }}
                           className={`px-2.5 py-1 rounded-lg border text-[11px] font-mono cursor-pointer transition-colors ${
                             pageNum === currentPage
-                              ? 'border-emerald-400 bg-emerald-500/20 text-emerald-300 font-bold'
+                              ? 'border-emerald-700 bg-emerald-700 text-white font-bold'
                               : loadedPagesRef.current.has(pageNum)
-                                ? 'border-slate-700 bg-slate-900 text-slate-200 hover:border-slate-500'
-                                : 'border-slate-800 bg-slate-950 text-slate-500 hover:text-slate-300'
+                                ? 'border-[#cbb68d] bg-white text-[#2a241b] hover:border-emerald-700'
+                                : 'border-[#d8c6a2] bg-[#efe5d2] text-[#6d5f49] hover:text-[#1f1b16] hover:bg-white'
                           }`}
                         >
                           {pageNum}
@@ -1397,8 +1398,8 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
 
       {/* Honest Limits Disclosure + Desktop App (Coming Soon) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="rounded-2xl border border-amber-500/30 bg-amber-950/15 p-5 space-y-2 text-xs text-slate-300 leading-relaxed">
-          <div className="flex items-center gap-2 font-bold text-amber-300">
+        <div className="rounded-2xl border border-[#d8be89] bg-[#f9f0de] p-5 space-y-2 text-xs text-[#3d3324] leading-relaxed shadow-sm">
+          <div className="flex items-center gap-2 font-bold text-[#7d4e08]">
             <AlertTriangle className="w-4 h-4 shrink-0" />
             <span>Honest Disclosures &amp; Technical Limits</span>
           </div>
@@ -1410,8 +1411,8 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
           </p>
         </div>
 
-        <div className="rounded-2xl border border-sky-500/30 bg-sky-950/20 p-5 space-y-2.5 text-xs text-slate-300 leading-relaxed">
-          <div className="flex items-center gap-2 font-bold text-sky-300">
+        <div className="rounded-2xl border border-[#ccb994] bg-[#f2eada] p-5 space-y-2.5 text-xs text-[#3d3324] leading-relaxed shadow-sm">
+          <div className="flex items-center gap-2 font-bold text-[#164e63]">
             <Laptop className="w-4 h-4 shrink-0" />
             <span>Offline Desktop App (Coming Soon)</span>
           </div>
@@ -1424,7 +1425,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
               setProModalReason(null);
               setShowProModal(true);
             }}
-            className="text-sky-400 hover:text-sky-300 font-semibold underline cursor-pointer"
+            className="text-[#164e63] hover:text-[#0d3544] font-semibold underline cursor-pointer"
           >
             Compare Free Browser vs. Desktop Roadmap →
           </button>
@@ -1433,19 +1434,19 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
 
       {/* Draw Signature Modal */}
       {showDrawSign && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75">
-          <div className="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-5 space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70">
+          <div className="w-full max-w-md rounded-2xl border border-[#d4bf96] bg-[#faf4e8] text-[#1f1b16] p-5 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-white">Draw Signature</h3>
+              <h3 className="text-base font-bold text-[#1f1b16]">Draw Signature</h3>
               <input
                 type="color"
                 value={signInkColor}
                 onChange={(e) => setSignInkColor(e.target.value)}
-                className="w-7 h-7 rounded cursor-pointer"
+                className="w-7 h-7 rounded cursor-pointer border border-[#cbb68d] bg-white"
                 aria-label="Signature ink color"
               />
             </div>
-            <div className="rounded-xl bg-white p-2 border border-slate-300">
+            <div className="rounded-xl bg-white p-2 border border-[#cbb68d]">
               <canvas
                 ref={drawCanvasRef}
                 width={420}
@@ -1469,7 +1470,7 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                     ctx.clearRect(0, 0, drawCanvasRef.current.width, drawCanvasRef.current.height);
                   }
                 }}
-                className="text-slate-400 hover:text-white cursor-pointer"
+                className="text-[#5f5240] hover:text-[#1f1b16] cursor-pointer"
               >
                 Clear
               </button>
@@ -1477,14 +1478,14 @@ export const EditPdfTextTool: React.FC<EditPdfTextToolProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowDrawSign(false)}
-                  className="px-3.5 py-2 rounded-lg text-slate-400 hover:text-white cursor-pointer"
+                  className="px-3.5 py-2 rounded-lg text-[#5f5240] hover:text-[#1f1b16] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={commitSignature}
-                  className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold cursor-pointer shadow-sm"
                 >
                   Place Signature
                 </button>

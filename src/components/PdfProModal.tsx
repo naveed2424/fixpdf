@@ -32,21 +32,21 @@ export const PdfProModal: React.FC<PdfProModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl rounded-2xl border border-slate-700 bg-slate-950 text-slate-100 shadow-2xl overflow-hidden"
+        className="w-full max-w-2xl rounded-2xl border border-[#d4bf96] bg-[#faf4e8] text-[#1f1b16] shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 p-6 border-b border-slate-800 bg-slate-900/70">
+        <div className="flex items-start justify-between gap-4 p-6 border-b border-[#d8c6a2] bg-[#efe5d2]">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-emerald-800 font-semibold">
               <Laptop className="w-3.5 h-3.5" />
               <span>Free Browser Tier &amp; Offline Desktop Preview</span>
             </div>
-            <h2 id="fixpdf-pro-modal-title" className="text-xl font-extrabold text-white tracking-tight">
+            <h2 id="fixpdf-pro-modal-title" className="text-xl font-extrabold text-[#1f1b16] tracking-tight">
               {isLimitHit
                 ? `You've used ${tasksUsedThisHour}/${PDF_FREE_TIER_LIMITS.maxTasksPerHour} free exports this hour`
                 : 'fixpdf Free vs. Planned Pro & Desktop'}
             </h2>
-            <p className="text-xs text-slate-400 leading-relaxed max-w-lg">
+            <p className="text-xs text-[#544939] leading-relaxed max-w-lg">
               {triggerReason
                 ? triggerReason
                 : isLimitHit
@@ -58,61 +58,61 @@ export const PdfProModal: React.FC<PdfProModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-2 rounded-lg text-[#5c4f3d] hover:text-[#1f1b16] hover:bg-[#e7d9be] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         <div className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-3">
+          <div className="rounded-xl border border-[#d8c6a2] bg-white p-4 space-y-3 shadow-sm">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-bold text-white">Free Browser Tier</span>
-              <span className="text-xs font-mono font-bold text-emerald-400">$0</span>
+              <span className="text-sm font-bold text-[#1f1b16]">Free Browser Tier</span>
+              <span className="text-xs font-mono font-bold text-emerald-800">$0</span>
             </div>
-            <ul className="space-y-2 text-xs text-slate-300">
+            <ul className="space-y-2 text-xs text-[#3d3428]">
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
                 <span>{PDF_FREE_TIER_LIMITS.maxTasksPerHour} guided exports / hour (auto-resets)</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
                 <span>Up to {PDF_FREE_TIER_LIMITS.maxPagesFree} pages / {PDF_FREE_TIER_LIMITS.maxFileSizeMbFree} MB guide</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
                 <span>No sign-up &amp; zero output watermarks</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
                 <span>100% browser-local RAM processing</span>
               </li>
             </ul>
           </div>
 
-          <div className="rounded-xl border border-sky-500/40 bg-sky-950/25 p-4 space-y-3">
+          <div className="rounded-xl border border-[#9ab8cf] bg-[#e8f1f7] p-4 space-y-3 shadow-sm">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-bold text-white inline-flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-sky-400" />
+              <span className="text-sm font-bold text-[#13384c] inline-flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-[#164e63]" />
                 <span>Pro &amp; Desktop</span>
               </span>
-              <span className="text-[11px] font-mono font-semibold text-sky-300">Coming Soon</span>
+              <span className="text-[11px] font-mono font-semibold text-[#164e63]">Coming Soon</span>
             </div>
-            <ul className="space-y-2 text-xs text-slate-200">
+            <ul className="space-y-2 text-xs text-[#1c3d57]">
               <li className="flex items-start gap-2">
-                <ShieldCheck className="w-3.5 h-3.5 text-sky-400 shrink-0 mt-0.5" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#164e63] shrink-0 mt-0.5" />
                 <span>Unlimited hourly tasks &amp; batch editing</span>
               </li>
               <li className="flex items-start gap-2">
-                <ShieldCheck className="w-3.5 h-3.5 text-sky-400 shrink-0 mt-0.5" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#164e63] shrink-0 mt-0.5" />
                 <span>Offline Windows, macOS &amp; Linux desktop app</span>
               </li>
               <li className="flex items-start gap-2">
-                <ShieldCheck className="w-3.5 h-3.5 text-sky-400 shrink-0 mt-0.5" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#164e63] shrink-0 mt-0.5" />
                 <span>Zero network required for legal/HR teams</span>
               </li>
               <li className="flex items-start gap-2">
-                <ShieldCheck className="w-3.5 h-3.5 text-sky-400 shrink-0 mt-0.5" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#164e63] shrink-0 mt-0.5" />
                 <span>Expanded embedded font &amp; OCR workflows</span>
               </li>
             </ul>
@@ -122,7 +122,7 @@ export const PdfProModal: React.FC<PdfProModalProps> = ({
         <div className="px-6 pb-6 flex flex-wrap items-center justify-between gap-3">
           <a
             href="mailto:Afzal460@gmail.com?subject=fixpdf%20Desktop%20%26%20Pro%20Early%20Access"
-            className="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs inline-flex items-center gap-2 transition-colors"
+            className="px-4 py-2.5 rounded-xl bg-[#164e63] hover:bg-[#0e394a] text-white font-bold text-xs inline-flex items-center gap-2 transition-colors shadow-sm"
           >
             <Mail className="w-3.5 h-3.5" />
             <span>Request Early Access</span>
@@ -136,7 +136,7 @@ export const PdfProModal: React.FC<PdfProModalProps> = ({
                   onContinueFree();
                   onClose();
                 }}
-                className="px-4 py-2.5 rounded-xl border border-emerald-500/50 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2.5 rounded-xl border border-[#6eb08d] bg-[#e5f3ec] hover:bg-[#d2ebde] text-[#124229] font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <span>Continue Free (Early Access)</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -145,7 +145,7 @@ export const PdfProModal: React.FC<PdfProModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-2.5 rounded-xl border border-slate-700 text-xs text-slate-400 hover:text-white cursor-pointer"
+              className="px-3.5 py-2.5 rounded-xl border border-[#cbb68d] bg-white text-xs text-[#3d3428] hover:text-[#1f1b16] hover:bg-[#efe5d2] cursor-pointer"
             >
               Close
             </button>

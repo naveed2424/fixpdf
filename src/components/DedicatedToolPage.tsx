@@ -1100,17 +1100,21 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
         </div>
       </header>
 
-      {/* Interactive Tool Workspace */}
+      {/* Interactive Tool Workspace — Warm Champagne Surface for All Tools */}
       <section
         data-adsense-exclude="true"
-        className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-md mb-12 text-slate-900 dark:text-slate-100"
+        className={
+          tool.id === 'edit-pdf-text'
+            ? 'mb-12 space-y-5'
+            : 'rounded-2xl border border-[#dccba8] bg-[#f6efe2] p-5 sm:p-8 shadow-2xl shadow-black/35 mb-12 text-[#1f1b16]'
+        }
       >
         <ToolTryItPreview tool={tool} hasRealFiles={files.length > 0} />
 
         {SPECIALIZED_TOOL_IDS.has(tool.id) ? (
           <Suspense
             fallback={
-              <div className="py-12 text-center text-xs font-mono text-emerald-400">
+              <div className="py-12 text-center text-xs font-mono text-emerald-800 bg-[#fbf7ef] rounded-xl border border-[#d8c6a2]">
                 Loading {tool.name} studio...
               </div>
             }
@@ -1119,18 +1123,18 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
           </Suspense>
         ) : (
           <>
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
-              <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Zap className="w-4 h-4 text-blue-600 dark:text-sky-400" />
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#d8c6a2]">
+              <h2 className="text-base sm:text-lg font-bold text-[#1f1b16] flex items-center gap-2">
+                <Zap className="w-4 h-4 text-emerald-700" />
                 <span>Interactive Conversion Studio</span>
               </h2>
-              <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-mono text-[#5c4f3d]">
                 Free · Client-Side
               </span>
             </div>
 
             {errorMsg && (
-              <div className="mb-5 p-3.5 rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-950/30 text-xs text-rose-700 dark:text-rose-200 flex items-start gap-2">
+              <div className="mb-5 p-3.5 rounded-xl border border-[#dc9898] bg-[#fdecec] text-xs text-[#7a1f1f] flex items-start gap-2">
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{errorMsg}</span>
               </div>
@@ -1148,8 +1152,8 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
               onClick={() => fileInputRef.current?.click()}
               className={`rounded-xl border-2 border-dashed p-8 text-center transition-all cursor-pointer group mb-6 ${
                 isDraggingOver
-                  ? 'border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/20 scale-[1.01]'
-                  : 'border-blue-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/60 hover:border-blue-500'
+                  ? 'border-emerald-700 bg-[#e4f0e8] scale-[1.01]'
+                  : 'border-[#c8b082] bg-[#fbf7ef] hover:border-emerald-700/70 hover:bg-[#f4ebda]'
               }`}
             >
               <input
@@ -1161,15 +1165,15 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
                 className="hidden"
               />
               <div className="flex flex-col items-center justify-center gap-2">
-                <div className="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center group-hover:scale-105 transition-transform">
+                <div className="w-12 h-12 rounded-xl bg-emerald-700 text-white flex items-center justify-center group-hover:scale-105 transition-transform shadow-sm">
                   <UploadCloud className="w-6 h-6" />
                 </div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                <h3 className="text-base font-bold text-[#1f1b16]">
                   {files.length === 0
                     ? t('dropTitle')
                     : `${files.length} file(s) staged — drop or click to add more`}
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 font-mono">
+                <p className="text-xs text-[#5c4f3d] font-mono">
                   Accepted: {tool.acceptedFileTypes.join(', ')} · Parallel Web Worker Queue
                 </p>
               </div>
@@ -1195,11 +1199,11 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
 
             {/* Tool Options */}
             {(tool.options.supportsDpi || tool.options.supportsBackground || tool.options.supportsQuality) && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 mb-6 text-xs font-mono">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 p-4 rounded-xl bg-[#efe5d2] border border-[#d8c6a2] mb-6 text-xs font-mono">
                 {tool.options.supportsDpi && (
                   <div className="space-y-1.5">
-                    <label className="text-slate-800 dark:text-slate-200 flex items-center gap-1.5 font-semibold">
-                      <Sliders className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400" />
+                    <label className="text-[#2a241b] flex items-center gap-1.5 font-semibold">
+                      <Sliders className="w-3.5 h-3.5 text-emerald-700" />
                       <span>{t('dpi')}:</span>
                     </label>
                     <div className="grid grid-cols-3 gap-1">
@@ -1214,8 +1218,8 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
                           onClick={() => setSettings({ ...settings, dpi: dpiOpt.val })}
                           className={`p-1.5 rounded-lg text-center transition-colors cursor-pointer ${
                             settings.dpi === dpiOpt.val
-                              ? 'bg-blue-600 text-white font-bold'
-                              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                              ? 'bg-emerald-700 text-white font-bold shadow-sm'
+                              : 'bg-white text-[#2a241b] border border-[#cbb68d] hover:bg-[#f7f0e2]'
                           }`}
                         >
                           {dpiOpt.label}
@@ -1227,8 +1231,8 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
 
                 {tool.options.supportsBackground && (
                   <div className="space-y-1.5">
-                    <label className="text-slate-800 dark:text-slate-200 flex items-center gap-1.5 font-semibold">
-                      <Layers className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400" />
+                    <label className="text-[#2a241b] flex items-center gap-1.5 font-semibold">
+                      <Layers className="w-3.5 h-3.5 text-emerald-700" />
                       <span>{t('background')}:</span>
                     </label>
                     <div className="grid grid-cols-2 gap-1">
@@ -1237,8 +1241,8 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
                         onClick={() => setSettings({ ...settings, backgroundColor: 'transparent' })}
                         className={`p-1.5 rounded-lg text-center transition-colors cursor-pointer ${
                           settings.backgroundColor === 'transparent'
-                            ? 'bg-blue-600 text-white font-bold'
-                            : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                            ? 'bg-emerald-700 text-white font-bold shadow-sm'
+                            : 'bg-white text-[#2a241b] border border-[#cbb68d] hover:bg-[#f7f0e2]'
                         }`}
                       >
                         {t('transparent')}
@@ -1248,8 +1252,8 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
                         onClick={() => setSettings({ ...settings, backgroundColor: 'white' })}
                         className={`p-1.5 rounded-lg text-center transition-colors cursor-pointer ${
                           settings.backgroundColor === 'white'
-                            ? 'bg-blue-600 text-white font-bold'
-                            : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                            ? 'bg-emerald-700 text-white font-bold shadow-sm'
+                            : 'bg-white text-[#2a241b] border border-[#cbb68d] hover:bg-[#f7f0e2]'
                         }`}
                       >
                         {t('white')}
@@ -1260,12 +1264,12 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
 
                 {tool.options.supportsQuality && (
                   <div className="space-y-1.5">
-                    <div className="flex items-center justify-between text-slate-800 dark:text-slate-200">
+                    <div className="flex items-center justify-between text-[#2a241b]">
                       <label className="flex items-center gap-1.5 font-semibold">
-                        <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400" />
+                        <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
                         <span>{t('quality')}:</span>
                       </label>
-                      <span className="text-blue-600 dark:text-sky-400 font-bold tabular-nums">
+                      <span className="text-emerald-800 font-bold tabular-nums">
                         {settings.quality}%
                       </span>
                     </div>
@@ -1276,7 +1280,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
                       step="5"
                       value={settings.quality}
                       onChange={(e) => setSettings({ ...settings, quality: parseInt(e.target.value, 10) })}
-                      className="w-full accent-blue-600 cursor-pointer"
+                      className="w-full accent-emerald-700 cursor-pointer"
                     />
                   </div>
                 )}
@@ -1285,7 +1289,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
 
             {/* Action Row */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-mono text-[#5c4f3d]">
                 Processed locally on background Web Workers ({concurrency} concurrent threads)
               </span>
 
@@ -1294,8 +1298,8 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
                 disabled={files.length === 0 || isConverting}
                 className={`w-full sm:w-auto px-7 py-3 rounded-xl font-mono text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                   files.length === 0 || isConverting
-                    ? 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
-                    : 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm'
+                    ? 'bg-[#e3d5ba] text-[#8a7b63] cursor-not-allowed'
+                    : 'bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm'
                 }`}
               >
                 {isConverting ? (
@@ -1320,10 +1324,10 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
 
             {isConverting && isMultiMergeTool && (
               <div className="mt-4 space-y-1">
-                <div className="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
-                  <div className="bg-blue-600 h-2 transition-all duration-300" style={{ width: `${progress}%` }} />
+                <div className="w-full bg-[#e0d0b2] rounded-full h-2 overflow-hidden">
+                  <div className="bg-emerald-700 h-2 transition-all duration-300" style={{ width: `${progress}%` }} />
                 </div>
-                <div className="flex justify-between text-[11px] font-mono text-slate-500">
+                <div className="flex justify-between text-[11px] font-mono text-[#5c4f3d]">
                   <span>{progressMsg}</span>
                   <span className="tabular-nums">{progress}%</span>
                 </div>
@@ -1332,11 +1336,11 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
 
             {/* Results */}
             {convertedResults.length > 0 && (
-              <div className="mt-8 pt-8 border-t border-slate-200 dark:border-slate-800">
+              <div className="mt-8 pt-8 border-t border-[#d8c6a2]">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4">
                   <div>
-                    <h4 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                      <CheckCircle className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                    <h4 className="text-base font-bold text-[#1f1b16] flex items-center gap-2">
+                      <CheckCircle className="w-5 h-5 text-emerald-700" />
                       <span>
                         {t('readyForDownload')} ({convertedResults.length})
                       </span>
@@ -1347,7 +1351,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
                     <button
                       onClick={handleDownloadAllZip}
                       disabled={isZipping}
-                      className="flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 font-mono text-xs font-semibold cursor-pointer"
+                      className="flex items-center gap-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 font-mono text-xs font-semibold cursor-pointer shadow-sm"
                     >
                       <Archive className="w-4 h-4" />
                       <span>{isZipping ? 'Packaging ZIP...' : t('downloadAllZip')}</span>
@@ -1359,9 +1363,9 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
                   {convertedResults.map((res) => (
                     <div
                       key={res.id}
-                      className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 flex flex-col justify-between"
+                      className="rounded-xl border border-[#d8c6a2] bg-[#fbf7ef] p-3.5 flex flex-col justify-between shadow-sm"
                     >
-                      <div className="relative aspect-video rounded-lg bg-white dark:bg-slate-900 overflow-hidden mb-3 border border-slate-200 dark:border-slate-800 flex items-center justify-center p-1">
+                      <div className="relative aspect-video rounded-lg bg-white overflow-hidden mb-3 border border-[#cbb68d] flex items-center justify-center p-1">
                         <img src={res.previewUrl} alt={res.convertedName} className="max-h-full max-w-full object-contain" />
                         {res.pageNumber && (
                           <span className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-slate-900/80 text-white font-mono text-[10px]">
@@ -1371,10 +1375,10 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
                       </div>
 
                       <div>
-                        <div className="font-mono text-xs text-slate-900 dark:text-white truncate font-semibold mb-1">
+                        <div className="font-mono text-xs text-[#1f1b16] truncate font-semibold mb-1">
                           {res.convertedName}
                         </div>
-                        <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 mb-2 tabular-nums">
+                        <div className="flex items-center justify-between text-[11px] font-mono text-[#5c4f3d] mb-2 tabular-nums">
                           <span>{formatFileSize(res.convertedSize)}</span>
                           {res.width && res.height && (
                             <span>
@@ -1383,7 +1387,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
                           )}
                         </div>
                         {res.note && (
-                          <p className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 mb-2.5 leading-snug">
+                          <p className="text-[11px] font-mono text-emerald-800 mb-2.5 leading-snug">
                             {res.note}
                           </p>
                         )}
@@ -1391,7 +1395,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
 
                       <button
                         onClick={() => handleDownloadSingle(res)}
-                        className="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-mono text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="w-full py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-mono text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span className={hasUiDict ? 'notranslate' : ''} translate={hasUiDict ? 'no' : 'yes'}>{t('download')}</span>
@@ -1401,7 +1405,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
                 </div>
 
                 {matrixTextArt && (
-                  <div className="mt-6 p-4 rounded-xl bg-slate-900 border border-slate-700">
+                  <div className="mt-6 p-4 rounded-xl bg-slate-900 border border-[#cbb68d] shadow-inner">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-xs font-mono text-emerald-400 font-bold">
                         {tool.id === 'image-matrix-art'

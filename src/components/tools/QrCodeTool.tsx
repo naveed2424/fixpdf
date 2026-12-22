@@ -96,8 +96,8 @@ export const QrCodeTool: React.FC = () => {
               onClick={() => setMode(t.id)}
               className={`px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer ${
                 mode === t.id
-                  ? 'bg-blue-600 text-white border-blue-600'
-                  : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                  ? 'bg-emerald-700 text-white border-emerald-700'
+                  : 'bg-white text-[#3d3428] border-[#d8c6a2]'
               }`}
             >
               {t.label}
@@ -106,16 +106,16 @@ export const QrCodeTool: React.FC = () => {
         </div>
 
         {/* Inputs */}
-        <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 space-y-3 text-xs">
+        <div className="p-5 rounded-2xl border border-[#d8c6a2] bg-[#fbf7ef] space-y-3 text-xs">
           {mode === 'url' && (
             <div>
-              <label className="font-semibold block mb-1.5 text-slate-700 dark:text-slate-300">Destination URL</label>
+              <label className="font-semibold block mb-1.5 text-[#3d3428]">Destination URL</label>
               <input
                 type="url"
                 value={urlValue}
                 onChange={(e) => setUrlValue(e.target.value)}
                 placeholder="https://example.com"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbb68d] bg-white text-sm"
               />
             </div>
           )}
@@ -129,7 +129,7 @@ export const QrCodeTool: React.FC = () => {
                   value={wifiSsid}
                   onChange={(e) => setWifiSsid(e.target.value)}
                   placeholder="GuestWiFi"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 rounded-xl border border-[#cbb68d] bg-white"
                 />
               </div>
               <div>
@@ -137,7 +137,7 @@ export const QrCodeTool: React.FC = () => {
                 <select
                   value={wifiSec}
                   onChange={(e) => setWifiSec(e.target.value as any)}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 rounded-xl border border-[#cbb68d] bg-white"
                 >
                   <option value="WPA">WPA / WPA2 / WPA3</option>
                   <option value="WEP">WEP</option>
@@ -152,7 +152,7 @@ export const QrCodeTool: React.FC = () => {
                     value={wifiPass}
                     onChange={(e) => setWifiPass(e.target.value)}
                     placeholder="Wi-Fi password"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-full px-3 py-2 rounded-xl border border-[#cbb68d] bg-white"
                   />
                 </div>
               )}
@@ -168,7 +168,7 @@ export const QrCodeTool: React.FC = () => {
                   value={vName}
                   onChange={(e) => setVName(e.target.value)}
                   placeholder="Alex Morgan"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 rounded-xl border border-[#cbb68d] bg-white"
                 />
               </div>
               <div>
@@ -178,7 +178,7 @@ export const QrCodeTool: React.FC = () => {
                   value={vOrg}
                   onChange={(e) => setVOrg(e.target.value)}
                   placeholder="fixpdf Studio"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 rounded-xl border border-[#cbb68d] bg-white"
                 />
               </div>
               <div>
@@ -188,7 +188,7 @@ export const QrCodeTool: React.FC = () => {
                   value={vPhone}
                   onChange={(e) => setVPhone(e.target.value)}
                   placeholder="+1 555 0100"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 rounded-xl border border-[#cbb68d] bg-white"
                 />
               </div>
               <div>
@@ -198,7 +198,7 @@ export const QrCodeTool: React.FC = () => {
                   value={vEmail}
                   onChange={(e) => setVEmail(e.target.value)}
                   placeholder="hello@example.com"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 rounded-xl border border-[#cbb68d] bg-white"
                 />
               </div>
             </div>
@@ -212,12 +212,12 @@ export const QrCodeTool: React.FC = () => {
                 value={textValue}
                 onChange={(e) => setTextValue(e.target.value)}
                 placeholder="Enter note, serial code, or message..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbb68d] bg-white"
               />
             </div>
           )}
 
-          <div className="flex flex-wrap items-center gap-6 pt-3 border-t border-slate-200 dark:border-slate-800">
+          <div className="flex flex-wrap items-center gap-6 pt-3 border-t border-[#d8c6a2]">
             <label className="flex items-center gap-2">
               <span className="font-semibold">Foreground:</span>
               <input type="color" value={darkColor} onChange={(e) => setDarkColor(e.target.value)} className="w-8 h-8 rounded cursor-pointer" />
@@ -231,21 +231,21 @@ export const QrCodeTool: React.FC = () => {
       </div>
 
       {/* Live QR Output */}
-      <div className="lg:col-span-5 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col items-center justify-center text-center space-y-4">
+      <div className="lg:col-span-5 p-6 rounded-2xl border border-[#d8c6a2] bg-white flex flex-col items-center justify-center text-center space-y-4">
         {errorMsg ? (
-          <p className="text-xs text-rose-600">{errorMsg}</p>
+          <p className="text-xs text-[#9f1239]">{errorMsg}</p>
         ) : assets ? (
           <>
             <img
               src={assets.pngDataUrl}
               alt="Generated QR code"
-              className="w-56 h-56 rounded-xl border border-slate-200 dark:border-slate-700 p-2 bg-white"
+              className="w-56 h-56 rounded-xl border border-[#d8c6a2] p-2 bg-white"
             />
             <div className="flex flex-wrap justify-center gap-2.5">
               <a
                 href={assets.pngDataUrl}
                 download={`fixpdf-qr-${mode}.png`}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download PNG</span>
@@ -253,7 +253,7 @@ export const QrCodeTool: React.FC = () => {
               <button
                 type="button"
                 onClick={downloadSvg}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-900 dark:text-white text-xs font-bold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#cbb68d] hover:bg-[#f4ebda] text-[#1f1b16] text-xs font-bold cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download Vector SVG</span>
@@ -261,7 +261,7 @@ export const QrCodeTool: React.FC = () => {
             </div>
           </>
         ) : (
-          <div className="py-12 text-slate-400 space-y-2">
+          <div className="py-12 text-[#5c4f3d] space-y-2">
             <QrCode className="w-10 h-10 mx-auto" />
             <p className="text-xs">Enter details on the left to generate a crisp QR code</p>
           </div>

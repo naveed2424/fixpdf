@@ -71,27 +71,27 @@ export const BatchQueuePanel: React.FC<BatchQueuePanelProps> = ({
       : 0;
 
   return (
-    <div className="mb-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/70 p-4 space-y-3">
+    <div className="mb-6 rounded-xl border border-[#d8c6a2] bg-[#fbf7ef] p-4 space-y-3 shadow-sm">
       {/* Header Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-2.5 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-2.5 border-b border-[#d8c6a2]">
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="text-xs font-mono font-bold text-slate-800 dark:text-slate-100">
+          <span className="text-xs font-mono font-bold text-[#1f1b16]">
             {queueTitle} ({items.length})
           </span>
           {!isMultiInputMergeTool && (completedCount > 0 || processingCount > 0 || failedCount > 0) && (
             <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono tabular-nums">
               {processingCount > 0 && (
-                <span className="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-sky-300 border border-blue-200 dark:border-blue-800">
+                <span className="px-2 py-0.5 rounded bg-[#e6f0f3] text-[#134252] border border-[#1e5f74]/30">
                   {processingCount} Active
                 </span>
               )}
               {completedCount > 0 && (
-                <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                <span className="px-2 py-0.5 rounded bg-[#e5f3ec] text-[#124229] border border-[#6eb08d]">
                   {completedCount}/{items.length} Done
                 </span>
               )}
               {failedCount > 0 && (
-                <span className="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
+                <span className="px-2 py-0.5 rounded bg-[#fdecec] text-[#7a1f1f] border border-[#dc9898]">
                   {failedCount} Failed
                 </span>
               )}
@@ -101,18 +101,18 @@ export const BatchQueuePanel: React.FC<BatchQueuePanelProps> = ({
 
         <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
           {!isMultiInputMergeTool && (
-            <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
-              <Cpu className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[#cbb68d] text-[#3d3428]">
+              <Cpu className="w-3.5 h-3.5 text-emerald-700" />
               <span className="hidden sm:inline">Workers:</span>
               <select
                 value={concurrency}
                 disabled={isRunning}
                 onChange={(e) => onChangeConcurrency(Number(e.target.value))}
                 aria-label="Parallel Web Workers"
-                className="bg-transparent font-bold text-slate-900 dark:text-white focus:outline-none cursor-pointer disabled:opacity-60"
+                className="bg-transparent font-bold text-[#1f1b16] focus:outline-none cursor-pointer disabled:opacity-60"
               >
                 {workerOptions.map((n) => (
-                  <option key={n} value={n} className="bg-white dark:bg-slate-900">
+                  <option key={n} value={n} className="bg-white text-[#1f1b16]">
                     {n} {n === 1 ? 'Thread' : 'Threads'}
                   </option>
                 ))}
@@ -124,7 +124,7 @@ export const BatchQueuePanel: React.FC<BatchQueuePanelProps> = ({
             <button
               type="button"
               onClick={onAddMoreFiles}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-blue-500 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#cbb68d] bg-white text-[#2a241b] hover:border-emerald-700 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Files</span>
@@ -157,7 +157,7 @@ export const BatchQueuePanel: React.FC<BatchQueuePanelProps> = ({
             <button
               type="button"
               onClick={onClearQueue}
-              className="px-2.5 py-1 rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer"
+              className="px-2.5 py-1 rounded-lg text-rose-700 hover:bg-rose-100 cursor-pointer"
             >
               {clearLabel}
             </button>
@@ -168,13 +168,13 @@ export const BatchQueuePanel: React.FC<BatchQueuePanelProps> = ({
       {/* Aggregate Progress Bar while running or partially completed */}
       {!isMultiInputMergeTool && (isRunning || (completedCount > 0 && completedCount < items.length)) && (
         <div className="space-y-1">
-          <div className="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+          <div className="w-full h-2 rounded-full bg-[#e0d0b2] overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-blue-600 to-emerald-500 transition-all duration-200"
+              className="h-full bg-gradient-to-r from-[#164e63] to-emerald-700 transition-all duration-200"
               style={{ width: `${overallPct}%` }}
             />
           </div>
-          <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">
+          <div className="flex items-center justify-between text-[11px] font-mono text-[#5c4f3d] tabular-nums">
             <span>
               {isRunning
                 ? `Parallel execution across up to ${Math.min(concurrency, items.length)} Web Worker(s)`
@@ -200,54 +200,54 @@ export const BatchQueuePanel: React.FC<BatchQueuePanelProps> = ({
               key={item.id}
               className={`rounded-xl border p-3 transition-colors ${
                 item.status === 'processing'
-                  ? 'border-blue-400 dark:border-sky-500/60 bg-blue-50/50 dark:bg-sky-950/20'
+                  ? 'border-[#1e5f74]/50 bg-[#e8f1f7]'
                   : item.status === 'failed'
-                  ? 'border-rose-300 dark:border-rose-500/50 bg-rose-50/50 dark:bg-rose-950/20'
+                  ? 'border-[#dc9898] bg-[#fdecec]'
                   : item.status === 'completed'
-                  ? 'border-emerald-200 dark:border-emerald-800/60 bg-white dark:bg-slate-900'
-                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'
+                  ? 'border-[#6eb08d] bg-white'
+                  : 'border-[#d8c6a2] bg-white'
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   {item.status === 'processing' ? (
-                    <Loader2 className="w-4 h-4 text-blue-600 dark:text-sky-400 animate-spin shrink-0" />
+                    <Loader2 className="w-4 h-4 text-[#164e63] animate-spin shrink-0" />
                   ) : item.status === 'completed' ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
                   ) : item.status === 'failed' ? (
-                    <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
+                    <AlertTriangle className="w-4 h-4 text-rose-700 shrink-0" />
                   ) : (
-                    <FileText className="w-4 h-4 text-slate-400 shrink-0" />
+                    <FileText className="w-4 h-4 text-[#6d5f49] shrink-0" />
                   )}
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="truncate font-semibold text-slate-900 dark:text-slate-100">
+                      <span className="truncate font-semibold text-[#1f1b16]">
                         {item.file.name}
                       </span>
                       {item.status === 'processing' && item.workerIndex && (
-                        <span className="shrink-0 px-1.5 py-0.5 rounded text-[10px] bg-blue-600/10 text-blue-700 dark:text-sky-300 border border-blue-500/20">
+                        <span className="shrink-0 px-1.5 py-0.5 rounded text-[10px] bg-[#d7e7ec] text-[#134252] border border-[#1e5f74]/25">
                           Worker #{item.workerIndex}
                         </span>
                       )}
                       {item.status === 'completed' && item.durationMs !== undefined && (
-                        <span className="shrink-0 px-1.5 py-0.5 rounded text-[10px] bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 tabular-nums">
+                        <span className="shrink-0 px-1.5 py-0.5 rounded text-[10px] bg-[#e5f3ec] text-[#124229] border border-[#6eb08d] tabular-nums">
                           {item.usedWorkerThread ? `Worker · ${item.durationMs}ms` : `${item.durationMs}ms`}
                         </span>
                       )}
                       {item.status === 'cancelled' && (
-                        <span className="shrink-0 px-1.5 py-0.5 rounded text-[10px] bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        <span className="shrink-0 px-1.5 py-0.5 rounded text-[10px] bg-[#efe5d2] text-[#5c4f3d]">
                           Stopped
                         </span>
                       )}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums mt-0.5">
+                    <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#5c4f3d] tabular-nums mt-0.5">
                       <span>{formatFileSize(item.file.size)}</span>
                       {item.status === 'completed' && item.results.length > 0 && (
                         <>
                           <span>→</span>
-                          <span className="font-semibold text-slate-800 dark:text-slate-200">
+                          <span className="font-semibold text-[#1f1b16]">
                             {item.results.length > 1
                               ? `${item.results.length} outputs (${formatFileSize(outputBytes)})`
                               : formatFileSize(outputBytes)}
@@ -256,8 +256,8 @@ export const BatchQueuePanel: React.FC<BatchQueuePanelProps> = ({
                             <span
                               className={
                                 deltaPct <= 0
-                                  ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
-                                  : 'text-amber-600 dark:text-amber-400'
+                                  ? 'text-emerald-800 font-semibold'
+                                  : 'text-amber-800 font-semibold'
                               }
                             >
                               ({deltaPct > 0 ? `+${deltaPct}%` : `${deltaPct}%`})
@@ -266,10 +266,10 @@ export const BatchQueuePanel: React.FC<BatchQueuePanelProps> = ({
                         </>
                       )}
                       {item.status === 'processing' && item.progressMessage && (
-                        <span className="text-blue-600 dark:text-sky-400 truncate">{item.progressMessage}</span>
+                        <span className="text-[#164e63] truncate">{item.progressMessage}</span>
                       )}
                       {item.status === 'failed' && item.error && (
-                        <span className="text-rose-600 dark:text-rose-300 truncate">{item.error}</span>
+                        <span className="text-[#7a1f1f] truncate">{item.error}</span>
                       )}
                     </div>
                   </div>
@@ -282,8 +282,8 @@ export const BatchQueuePanel: React.FC<BatchQueuePanelProps> = ({
                       onClick={() => onInspectItem(index)}
                       className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] cursor-pointer ${
                         inspectedIndex === index
-                          ? 'bg-blue-600 text-white border-blue-600'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+                          ? 'bg-emerald-700 text-white border-emerald-700'
+                          : 'bg-[#efe5d2] text-[#2a241b] border-[#cbb68d]'
                       }`}
                     >
                       <Eye className="w-3 h-3" />
@@ -295,7 +295,7 @@ export const BatchQueuePanel: React.FC<BatchQueuePanelProps> = ({
                     <button
                       type="button"
                       onClick={() => onDownloadSingle(primaryResult)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-semibold cursor-pointer"
                     >
                       <Download className="w-3 h-3" />
                       <span>Save</span>
@@ -318,7 +318,7 @@ export const BatchQueuePanel: React.FC<BatchQueuePanelProps> = ({
                     <button
                       type="button"
                       onClick={() => onRemoveItem(item.id)}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer"
+                      className="p-1.5 rounded-lg text-[#6d5f49] hover:text-rose-700 hover:bg-rose-100 cursor-pointer"
                       aria-label={`Remove ${item.file.name}`}
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -328,9 +328,9 @@ export const BatchQueuePanel: React.FC<BatchQueuePanelProps> = ({
               </div>
 
               {item.status === 'processing' && (
-                <div className="mt-2 w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div className="mt-2 w-full h-1.5 rounded-full bg-[#e0d0b2] overflow-hidden">
                   <div
-                    className="h-full bg-blue-600 dark:bg-sky-400 transition-all duration-150"
+                    className="h-full bg-emerald-700 transition-all duration-150"
                     style={{ width: `${item.progress}%` }}
                   />
                 </div>

@@ -35,6 +35,7 @@ interface HeroSectionProps {
   onSelectToolSlug: (slug: string) => void;
   allTools: ToolDefinition[];
   onScrollToTools: () => void;
+  featuredWorkspace?: React.ReactNode;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
@@ -46,7 +47,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onSelectTool,
   onSelectToolSlug,
   allTools,
-  onScrollToTools
+  onScrollToTools,
+  featuredWorkspace
 }) => {
   const [isDragging, setIsDragging] = useState(false);
   const [highlightedIdx, setHighlightedIdx] = useState(0);
@@ -164,32 +166,34 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </>
               )}
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-3 mb-5">
-              <button
-                type="button"
-                onClick={() => onSelectToolSlug('edit-pdf-text')}
-                className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow-sm cursor-pointer transition-colors"
-              >
-                <FilePenLine className="w-4 h-4" />
-                <span>{normLang === 'zh' ? '立即编辑 PDF 文字（免费）' : 'Edit PDF Text Free'}</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={onScrollToTools}
-                className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/90 dark:bg-slate-900/90 hover:border-blue-400 text-slate-800 dark:text-slate-200 font-semibold text-xs sm:text-sm cursor-pointer transition-colors"
-              >
-                {normLang === 'zh' ? '浏览全部 119 款工具' : 'Browse All 119 Tools'}
-              </button>
-            </div>
+            {!featuredWorkspace && (
+              <div className="flex flex-wrap items-center justify-center gap-3 mb-5">
+                <button
+                  type="button"
+                  onClick={() => onSelectToolSlug('edit-pdf-text')}
+                  className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow-sm cursor-pointer transition-colors"
+                >
+                  <FilePenLine className="w-4 h-4" />
+                  <span>{normLang === 'zh' ? '立即编辑 PDF 文字（免费）' : 'Edit PDF Text Free'}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={onScrollToTools}
+                  className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/90 dark:bg-slate-900/90 hover:border-blue-400 text-slate-800 dark:text-slate-200 font-semibold text-xs sm:text-sm cursor-pointer transition-colors"
+                >
+                  {normLang === 'zh' ? '浏览全部 119 款工具' : 'Browse All 119 Tools'}
+                </button>
+              </div>
+            )}
           </>
         );
       })()}
-      <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mb-7">
+      <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mb-6">
         Maintained by <strong className="text-slate-700 dark:text-slate-200">Naveed Afzal</strong> · Updated <time dateTime="2026-12-22">2026-12-22</time> · 0 Bytes Uploaded · Chrome, Safari, Firefox &amp; Edge
       </p>
 
-      {/* Primary Dropzone */}
+      {/* Primary Multi-Format File Input */}
       <input
         ref={fileInputRef}
         type="file"
@@ -199,37 +203,61 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         accept=".pdf,.png,.jpg,.jpeg,.webp,.svg,.avif,.ico,.bmp,.gif,.heic"
       />
 
-      <div
-        data-adsense-exclude="true"
-        onDragOver={handleDragOver}
-        onDragLeave={handleDragLeave}
-        onDrop={handleDrop}
-        onClick={() => fileInputRef.current?.click()}
-        className={`relative group rounded-2xl border-2 border-dashed p-8 transition-all cursor-pointer mb-6 ${
-          isDragging
-            ? 'border-blue-600 bg-blue-50 dark:bg-sky-950/50 scale-[1.01]'
-            : 'border-blue-300 dark:border-slate-700 bg-white/95 dark:bg-slate-900/90 hover:border-blue-500 shadow-lg'
-        }`}
-      >
-        <div className="flex flex-col items-center justify-center gap-3">
-          <div className="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-            <UploadCloud className="w-7 h-7" />
-          </div>
-          <div>
-            <h2 className={`text-base sm:text-lg font-bold text-slate-900 dark:text-white ${hasUiDict ? 'notranslate' : ''}`} translate={hasUiDict ? 'no' : 'yes'}>
-              {t('dropTitle')}
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-              Drop any photo, SVG, GIF, or PDF to inspect its file signature and launch compatible tools automatically.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
-              PNG · JPG · WEBP · AVIF · SVG · HEIC · GIF · PDF
-            </span>
+      {featuredWorkspace ? (
+        <div className="mb-7 text-left">
+          {featuredWorkspace}
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-xs font-mono">
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-900/90 hover:border-emerald-400 text-slate-200 cursor-pointer transition-colors"
+            >
+              <UploadCloud className="w-3.5 h-3.5 text-emerald-400" />
+              <span>{normLang === 'zh' ? '上传图片 / SVG / HEIC 自动识别' : 'Have an image, SVG, GIF, or HEIC? Auto-detect tool'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onSelectToolSlug('edit-pdf-text')}
+              className="inline-flex items-center gap-1 text-sky-400 hover:text-sky-300 underline cursor-pointer"
+            >
+              <span>{normLang === 'zh' ? '查看编辑 PDF 使用指南与 FAQ' : 'Full PDF editor guide & FAQ'}</span>
+              <ArrowRight className="w-3 h-3" />
+            </button>
           </div>
         </div>
-      </div>
+      ) : (
+        <div
+          data-adsense-exclude="true"
+          onDragOver={handleDragOver}
+          onDragLeave={handleDragLeave}
+          onDrop={handleDrop}
+          onClick={() => fileInputRef.current?.click()}
+          className={`relative group rounded-2xl border-2 border-dashed p-8 transition-all cursor-pointer mb-6 ${
+            isDragging
+              ? 'border-blue-600 bg-blue-50 dark:bg-sky-950/50 scale-[1.01]'
+              : 'border-blue-300 dark:border-slate-700 bg-white/95 dark:bg-slate-900/90 hover:border-blue-500 shadow-lg'
+          }`}
+        >
+          <div className="flex flex-col items-center justify-center gap-3">
+            <div className="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+              <UploadCloud className="w-7 h-7" />
+            </div>
+            <div>
+              <h2 className={`text-base sm:text-lg font-bold text-slate-900 dark:text-white ${hasUiDict ? 'notranslate' : ''}`} translate={hasUiDict ? 'no' : 'yes'}>
+                {t('dropTitle')}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                Drop any photo, SVG, GIF, or PDF to inspect its file signature and launch compatible tools automatically.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+                PNG · JPG · WEBP · AVIF · SVG · HEIC · GIF · PDF
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Live Tool Search Bar */}
       <div className="relative max-w-xl mx-auto mb-8">
