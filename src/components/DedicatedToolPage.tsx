@@ -37,6 +37,7 @@ import {
 import { getLocalizedToolCategory, hasBlogDictionary } from '../data/blogI18n';
 import { rescanDomTranslation } from '../services/autoTranslation';
 import { getToolDeepGuide, getEnrichedToolSpecs } from '../data/toolContentEnrichment';
+import { getToolSeoTarget } from '../data/toolSeoTargets';
 import { EDITORIAL_IMAGES } from '../data/editorialAssets';
 import { getToolClosestMedia, resolveAbsoluteMediaUrl } from '../utils/toolMediaMapper';
 import { SocialShareBar } from './SocialShareBar';
@@ -1050,7 +1051,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
               <strong className="text-emerald-700 dark:text-emerald-400 font-mono uppercase tracking-wider text-[11px] mr-1.5">
                 Direct Answer:
               </strong>
-              <span>{enrichedSpecs.directAnswer}</span>
+              <span>{normLang === 'en' ? getToolSeoTarget(tool).directAnswer : enrichedSpecs.directAnswer}</span>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-500 dark:text-slate-400 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">

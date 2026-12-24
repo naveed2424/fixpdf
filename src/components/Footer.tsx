@@ -282,14 +282,6 @@ export const Footer: React.FC<FooterProps> = ({
           <a href="/ads.txt" target="_blank" rel="noreferrer" className="hover:text-blue-600 dark:hover:text-sky-400 underline">
             ads.txt
           </a>
-          <span>·</span>
-          <a
-            href="/__growth-admin"
-            rel="nofollow"
-            className="hover:text-emerald-700 dark:hover:text-emerald-400 underline font-medium"
-          >
-            Growth Center
-          </a>
         </div>
       </div>
     </footer>

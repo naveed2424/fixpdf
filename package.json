@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "tsx server.ts",
     "generate:sitemaps": "node scripts/generate-sitemaps.mjs",
+    "prerender:tools": "node scripts/prerender-tool-pages.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",

@@ -229,6 +229,9 @@ function fixpdfDynamicSitemapPlugin(): Plugin {
         writeMultiLocaleSitemapsToDir(publicDir, generated);
         if (fs.existsSync(distDir)) {
           writeMultiLocaleSitemapsToDir(distDir, generated);
+          const { prerenderToolPages } = await import('./scripts/prerender-tool-pages.mjs');
+          const { written } = await prerenderToolPages(__dirname, distDir);
+          console.log(`[fixpdf-prerender] Generated ${written} static tool HTML pages in dist/`);
         }
       } catch (err) {
         console.warn('[fixpdf-dynamic-sitemap] Build-time generation skipped:', err);

@@ -246,6 +246,43 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
               </div>
             </div>
 
+            {/* Owner Admin Panel & AI Growth Center (Yellow Access Card) */}
+            <div className="rounded-2xl border-2 border-amber-400 bg-amber-300/90 dark:bg-amber-400 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+              <div className="flex items-start gap-3">
+                <span className="p-2.5 rounded-xl bg-slate-950 text-amber-300 shrink-0">
+                  <Lock className="w-5 h-5" />
+                </span>
+                <div>
+                  <h2 className="text-base font-extrabold text-slate-950">
+                    Admin Panel &amp; AI Growth Center
+                  </h2>
+                  <p className="text-xs text-amber-950/90 mt-0.5 leading-relaxed">
+                    Private passcode-protected control center for SEO audits, SHA-256 task approvals, Content Studio outlines, and AI budget guardrails.
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                {onNavigatePath ? (
+                  <button
+                    onClick={() => onNavigatePath('/admin')}
+                    className="px-5 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-amber-300 text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
+                  >
+                    <ShieldCheck className="w-4 h-4" />
+                    <span>Open Admin Panel →</span>
+                  </button>
+                ) : (
+                  <a
+                    href="/admin"
+                    rel="nofollow"
+                    className="px-5 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-amber-300 text-xs font-bold inline-flex items-center gap-2 transition-colors"
+                  >
+                    <ShieldCheck className="w-4 h-4" />
+                    <span>Open Admin Panel →</span>
+                  </a>
+                )}
+              </div>
+            </div>
+
             {/* Verified Platform Metrics */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-5 border-y border-slate-200 dark:border-slate-800">
               <div>
@@ -404,6 +441,24 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
                   >
                     Testing Methodology &amp; Diagnostics →
                   </button>
+                )}
+                {onNavigatePath ? (
+                  <button
+                    onClick={() => onNavigatePath('/admin')}
+                    className="px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 border border-amber-500 inline-flex items-center gap-1.5 font-bold cursor-pointer"
+                  >
+                    <Lock className="w-3.5 h-3.5" />
+                    <span>Admin Panel &amp; Growth Center →</span>
+                  </button>
+                ) : (
+                  <a
+                    href="/admin"
+                    rel="nofollow"
+                    className="px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 border border-amber-500 inline-flex items-center gap-1.5 font-bold"
+                  >
+                    <Lock className="w-3.5 h-3.5" />
+                    <span>Admin Panel &amp; Growth Center →</span>
+                  </a>
                 )}
               </div>
             </div>

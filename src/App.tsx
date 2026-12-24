@@ -62,6 +62,9 @@ const AutoDetectionModal = lazy(() =>
 const LegalPagesModal = lazy(() =>
   import('./components/LegalPagesModal').then((m) => ({ default: m.LegalPagesModal }))
 );
+const AdminPanelPage = lazy(() =>
+  import('./components/AdminPanelPage').then((m) => ({ default: m.AdminPanelPage }))
+);
 
 let cachedBlogPosts: BlogPost[] | null = null;
 async function loadBlogPostsLazy(): Promise<BlogPost[]> {
@@ -72,35 +75,27 @@ async function loadBlogPostsLazy(): Promise<BlogPost[]> {
 }
 
 async function applyToolSeoMetadata(found: ToolDefinition, canonicalToolPath: string) {
-  updatePageSeo({
-    title: `${found.name} | fixpdf`,
-    description: found.shortDescription,
-    canonicalPath: canonicalToolPath,
-    breadcrumbs: [
-      { name: 'Home', url: '/' },
-      { name: found.categoryName, url: `/category/${found.category}` },
-      { name: found.name, url: canonicalToolPath }
-    ],
-    softwareApp: {
-      name: found.name,
-      description: found.shortDescription,
-      category: found.categoryName,
-      dateModified: '2026-12-20'
-    }
-  });
+  const [
+    { getToolClosestMedia, resolveAbsoluteMediaUrl },
+    { getEnrichedToolSpecs, getToolDeepGuide },
+    { getToolSeoTarget }
+  ] = await Promise.all([
+    import('./utils/toolMediaMapper'),
+    import('./data/toolContentEnrichment'),
+    import('./data/toolSeoTargets')
+  ]);
 
-  const [{ getToolClosestMedia, resolveAbsoluteMediaUrl }, { getEnrichedToolSpecs, getToolDeepGuide }] =
-    await Promise.all([
-      import('./utils/toolMediaMapper'),
-      import('./data/toolContentEnrichment')
-    ]);
-
+  const seoTarget = getToolSeoTarget(found);
   const specs = getEnrichedToolSpecs(found);
   const deepGuide = getToolDeepGuide(found);
   const toolOgImage = resolveAbsoluteMediaUrl(getToolClosestMedia(found).imageUrl);
+  const mergedKeywords = Array.from(
+    new Set([seoTarget.primaryKeyword, ...seoTarget.secondaryKeywords, ...specs.longTailKeywords])
+  ).slice(0, 12);
+
   updatePageSeo({
-    title: `${found.name} | fixpdf`,
-    description: found.shortDescription,
+    title: seoTarget.seoTitle,
+    description: seoTarget.seoDescription,
     canonicalPath: canonicalToolPath,
     ogImage: toolOgImage,
     breadcrumbs: [
@@ -110,20 +105,20 @@ async function applyToolSeoMetadata(found: ToolDefinition, canonicalToolPath: st
     ],
     softwareApp: {
       name: found.name,
-      description: found.shortDescription,
+      description: seoTarget.seoDescription,
       category: found.categoryName,
-      dateModified: '2026-12-20'
+      dateModified: '2026-12-24'
     },
     article: {
       headline: deepGuide.editorialTitle,
-      description: deepGuide.llmSummary,
+      description: seoTarget.directAnswer,
       datePublished: deepGuide.publishedDate,
-      dateModified: '2026-12-20',
-      keywords: specs.longTailKeywords
+      dateModified: '2026-12-24',
+      keywords: mergedKeywords
     },
     howTo: {
       name: `How to Use ${found.name} (${found.fromFormat} to ${found.toFormat})`,
-      description: found.shortDescription,
+      description: seoTarget.seoDescription,
       steps: specs.steps
     },
     faqs: specs.faq
@@ -156,6 +151,7 @@ export type AppView =
   | 'blog-post'
   | 'company-page'
   | 'methodology'
+  | 'admin'
   | 'not-found';
 
 const DIRECT_TOOL_PATHS = new Set([
@@ -255,6 +251,9 @@ function getInitialRouteSnapshot(): InitialRouteSnapshot {
   }
   if (pathname === '/methodology' || pathname === '/feedback' || pathname === '/diagnostics') {
     return { view: 'methodology', category: 'all', tool: null, postSlug: null, companyPage: 'about', isToolsDirectory: false };
+  }
+  if (pathname === '/admin') {
+    return { view: 'admin', category: 'all', tool: null, postSlug: null, companyPage: 'about', isToolsDirectory: false };
   }
   if (segments.length === 1) {
     const resolvedCompany = COMPANY_PAGE_PATHS.has(segments[0] as CompanyPageType)
@@ -590,6 +589,19 @@ export default function App() {
       return;
     }
 
+    // Private Admin Panel & AI Growth Center (noindex, protected by server-side auth)
+    if (pathname === '/admin') {
+      setActiveView('admin');
+      setActiveTool(null);
+      updatePageSeo({
+        title: 'Admin Panel & AI Growth Center | fixpdf',
+        description: 'Private administration workspace for fixpdf.',
+        canonicalPath: '/admin',
+        noindex: true
+      });
+      return;
+    }
+
     // Company & Legal routes (including standard AdSense reviewer URL aliases)
     const resolvedCompany =
       segments.length === 1
@@ -808,6 +820,13 @@ export default function App() {
                 key={`${currentLang}-methodology`}
                 onBackToHome={handleBackToAllTools}
                 onNavigatePrivacyCenter={() => navigateTo('/privacy-center')}
+              />
+            )}
+
+            {activeView === 'admin' && (
+              <AdminPanelPage
+                onBackToHome={handleBackToAllTools}
+                onNavigateAbout={() => navigateTo('/about')}
               />
             )}
           </Suspense>
