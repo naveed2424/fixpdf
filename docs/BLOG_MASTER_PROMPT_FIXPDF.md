@@ -1,170 +1,90 @@
-# fixpdf.org — Master SEO & Editorial Blog Prompt (17-Phase Standard)
+# fixpdf.org — Memorized Master SEO & Editorial Blog Prompt (22-Phase Standard)
 
-> **Purpose:** Memorized reusable editorial workflow for all future blog posts published on **https://fixpdf.org/**.
-> **Last Saved:** 2026-12-24
-> **Primary Author:** Naveed Afzal (`Afzal460@gmail.com`, software developer and technical writer based in France, Master's in English, founder of fixpdf.org)
+> **Purpose:** Saved permanent prompt and publishing workflow for **this and ALL future blog posts** on **https://fixpdf.org/** (and adaptable for sister sites `https://naviseo.org/` and `https://2qrcode.com/`).
+> **Last Updated:** 2026-12-25
+> **Primary Author:** Naveed Afzal (`Afzal460@gmail.com`)
 
 ---
 
-## Verified Site Profile (Update Only When Confirmed in Code)
+## Automatic Publishing & Site-Renewal Rules (Always Execute Without Being Asked)
+
+Whenever adding a new blog post on `fixpdf.org`, **automatically perform all of these steps**:
+
+1. **Place the newest post on top:** Create `src/data/toolBlogPostsBatchXX.ts` exporting `WORKFLOW_LONGTAIL_BLOG_POSTS_XX: BlogPost[]`, import it in `src/data/blogData.ts`, and spread it **first** inside `PRE_SEEDED_BLOG_POSTS` so it appears at the top of the blog immediately.
+2. **Always add to all sitemaps:** Run `npm run generate:sitemaps` and verify the new slug appears in both `public/sitemaps/sitemap-en.xml` and (after build) `dist/sitemaps/sitemap-en.xml`.
+3. **Always refresh site-wide counts and dates:** Update guide counts, tool counts (if changed), and `Last Updated` / `dateModified` across:
+   - `index.html` (JSON-LD `dateModified`, `FAQPage` guide count, `<div id="root">` fallback copy)
+   - `src/App.tsx` (homepage JSON-LD `dateModified` and guide counts)
+   - `src/components/CompanyPages.tsx` (uses dynamic `{PRE_SEEDED_BLOG_POSTS.length}` / `{TOOLS_DATA.length}` where applicable)
+   - `src/components/HowToGuidesSection.tsx` (benchmark summary row + FAQ guide count + updated date)
+   - `public/llms.txt` (guide count + `Last Updated`)
+   - `public/llms-full.txt` (summary header + `Last Updated` + prepend new guide entry)
+4. **Build, lint, audit, and restart:** Co-execute `compile_applet` and `lint_applet`, verify `runDeterministicSeoAudit({ includeLiveCheck: false })` reports `high: 0, med: 0` with synced tool/blog/sitemap counts, and call `restart_dev_server`.
+
+---
+
+## Verified Site Profile (Verified in Code on 2026-12-25)
 
 - **Website:** fixpdf (`https://fixpdf.org/`)
-- **Architecture:** Static Vite + React + TypeScript + Tailwind SPA deployed on Netlify (`dist/`)
-- **Catalog Counts (as of 2026-12-24):** 119 tools, 218 guides (after Batch 22), 30 localized UI languages with `hreflang` alternates
-- **Core Tool Model:** Most media and PDF utilities process files in browser memory (Canvas 2D, `pdf-lib`, `pdfjs-dist`, Web Workers). **Important exceptions to disclose honestly:**
-  - `Website Image Audit` (`/website-image-audit`): `network-fetch` mode sends browser `GET` / `HEAD` / image probe requests when auditing public URLs or HTTP/HTTPS image `src` attributes (subject to CORS).
-  - `OCR Text Extraction` (`/tool/ocr-extract-text`): downloads read-only Tesseract traineddata files from a public CDN on first use unless cached.
-  - Surrounding site shell may load standard third-party scripts (analytics, advertising via Google AdSense, webfonts). Always distinguish **document/file processing** from **surrounding page requests**.
-- **Sister Websites (Include Naturally When Editorially Relevant — Never Force):**
-  - **https://naviseo.org/** — Search optimization resources, technical SEO workflows, and practical guidance on site speed, crawlability, and organic growth.
-  - **https://2qrcode.com/** — Dedicated QR code creation platform for scannable QR codes used on links, business cards, menus, and print campaigns.
-- **Verified High-Priority Internal Routes:**
-  - `/edit-pdf-text`, `/merge-pdf`, `/compress-image-to-100kb`, `/heic-to-jpg`, `/remove-image-metadata`, `/optimization-studio`, `/website-image-audit`, `/smart-assistant`, `/resize-image-for-instagram`, `/bulk-image-converter`
-  - `/tool/pdf-sign`, `/tool/pdf-split`, `/tool/pdf-compress`, `/tool/pdf-delete-pages`, `/tool/ocr-extract-text`, `/tool/image-resize`, `/tool/svg-optimizer`, `/tool/png-to-webp`, `/tool/jpg-to-webp`, `/tool/qr-code-generator`
-  - `/about`, `/portfolio`, `/privacy-center`, `/methodology`
-- **Blog File Wiring:**
-  1. Create `src/data/toolBlogPostsBatchXX.ts` exporting `WORKFLOW_LONGTAIL_BLOG_POSTS_XX: BlogPost[]`
-  2. Import and prepend in `src/data/blogData.ts` (`PRE_SEEDED_BLOG_POSTS`)
-  3. Update guide count in `public/llms.txt`
-  4. Build (`compile_applet` + `lint_applet`) so all 30 locale sitemaps regenerate and verify inclusion in `public/sitemaps/sitemap-en.xml` and `dist/sitemaps/sitemap-en.xml`
+- **Catalog:** **119 tools** across **7 categories** (`pdf-tools`: 34, `file-converters`: 24, `image-tools`: 22, `developer-tools`: 16, `design-tools`: 15, `privacy-tools`: 5, `gif-video-tools`: 3), **219 technical guides** (after Batch 23), **30 UI languages** (incl. RTL for `ar`, `ur`, `fa`, `he`).
+- **Processing Modes (`TOOLS_DATA`):**
+  - `browser-local`: **117** tools
+  - `network-fetch`: **1** tool (`Website Image Audit` `/website-image-audit` — browser `GET`/`HEAD`/image probes when checking live URLs or HTTP/HTTPS image `src`)
+  - `browser-local-plus-cdn`: **1** tool (`OCR Text Extraction` `/tool/ocr-extract-text` — fetches ~10–15 MB Tesseract.js traineddata from jsDelivr CDN on first run per language; supported languages: `eng`, `fra`, `spa`, `deu`, `ben`)
+- **11 Direct Canonical Tool URLs (`DIRECT_TOOL_SLUGS`):**
+  `/smart-assistant`, `/website-image-audit`, `/optimization-studio`, `/compress-image-to-100kb`, `/heic-to-jpg`, `/bulk-image-converter`, `/remove-image-metadata`, `/resize-image-for-instagram`, `/pdf-to-jpg`, `/merge-pdf`, `/edit-pdf-text` (all other 108 tools live at `/tool/<slug>`).
+- **Edit PDF Text Soft Free-Tier Guardrail (`src/services/pdfQuota.ts`):**
+  Client-side rolling 1-hour `localStorage` counter (`fixpdf_pdf_editor_quota_v1`): `3` exports/hour, `200` pages, `50 MB` guidance (watermark-free, no sign-up required; soft cap notice).
+- **Surrounding Site Scripts (`index.html`):**
+  - Google Tag / GA4 (`gtag.js`, `G-ZM8R2JF6WT`) with Consent Mode v2 (`fixpdf_consent_v1` in `localStorage`)
+  - Google AdSense verification meta tag (`ca-pub-8358033803354457`)
+  - Google Fonts (`Plus Jakarta Sans`, `JetBrains Mono`)
+  - Always distinguish **local file processing** from **surrounding site loading**. Never claim `fixpdf.org` is "tracking-free", "cookie-free", "completely anonymous", or "free of network requests".
+- **Sister Websites (Adapt per Phase 20 — never copy identical articles across domains):**
+  - `https://naviseo.org/` — technical SEO, crawlability, site speed, and organic growth workflows
+  - `https://2qrcode.com/` — dedicated QR code creation platform for links, menus, business cards, and print campaigns
 
 ---
 
-## Role & Mission
+## Core Role & Mission (22-Phase Prompt)
 
-Act as a senior SEO strategist, professional content editor, technical SEO specialist, search-intent analyst, and factual accuracy reviewer.
+Act as a senior SEO strategist, experienced content editor, technical SEO specialist, search-intent analyst, fact-checker, and website quality auditor.
 
-Create or improve a high-quality, publication-ready blog article for **fixpdf.org** that provides genuine value to readers and has a realistic opportunity to perform well in Google organic search. Do not optimize merely for search engines—create content that deserves to rank because it is accurate, useful, trustworthy, well structured, and clearer at solving the reader's problem.
+Create or improve an exceptional, genuinely helpful, technically accurate, publication-ready blog article with the strongest realistic opportunity to rank in Google. Never guarantee Google rankings, indexing, traffic, featured snippets, FAQ rich results, or specific positions.
 
-**Do not guarantee rankings or rich results.**
+### Phases Checklist
 
----
-
-## Phase 1 — Understand the Website and Article
-
-Identify from the codebase and user request:
-- Website name and domain (`fixpdf.org`)
-- Target audience (default: US and English-speaking readers unless otherwise specified)
-- Primary topic and one real `fixpdf.org` tool as the subject
-- Main target keyword and relevant secondary keywords (check existing slugs first to avoid cannibalization)
-- Primary search intent
-- Article type (guide, tutorial, comparison, troubleshooting, explainer)
-- Relevant `fixpdf.org` tools and natural sister-site connections (`naviseo.org`, `2qrcode.com`)
-
-Do not invent company details, features, statistics, experience, credentials, testimonials, search volumes, KD scores, or URLs.
-
----
-
-## Phase 2 — Search Intent and Content Strategy
-
-- Address the primary search intent early before expanding into secondary topics.
-- Answer the main question early, explain key concepts clearly, solve practical problems, include concrete examples, address common mistakes, and cover follow-up questions.
-- Avoid generic filler, irrelevant tangents, and repeating the same point across multiple headings.
-- Use live web search when verifying external documentation or standards. State honestly if live verification was unavailable.
-
----
-
-## Phase 3 — SEO-Friendly Structure
-
-- One H1 only (rendered by the page template; article HTML starts at H2)
-- Clear H2 headings for major sections; H3 only when genuinely helpful
-- Descriptive headings matching real reader questions
-- Avoid keyword stuffing, heading repetition, clickbait, empty intros, motivational filler, unnecessary jargon, and padded sections
+1. **Understand the Website:** Identify domain, audience, niche, primary/secondary keywords, language/market, search intent, verified tools, internal pages, and intended URL. Never invent credentials, features, customers, stats, or links.
+2. **Search Intent & Competitor Research:** Analyze reader intent and information gaps. Use live search when available; otherwise disclose limitation honestly.
+3. **Content Structure:** One H1 (page template), logical H2s, H3s only when needed, natural order (Direct answer → Explanation → Why it matters → Steps → Examples → First-hand walkthrough → Mistakes → Troubleshooting → Advanced notes → Checklist → FAQs → Conclusion/CTA).
+4. **Direct Introduction:** Answer the main question immediately. Ban: *"In today's digital world…"*, *"In the ever-evolving landscape…"*, *"Unlock the power of…"*, *"Whether you're a beginner or an expert…"*, *"In this comprehensive guide…"*.
+5. **Original Practical Value:** Tutorials, examples, tables, checklists, troubleshooting. Distinguish verified facts, recommendations, illustrative examples, assumptions, observations, and tested results.
+6. **First-Hand Experience:** Inspect actual source code/behavior before claiming features, limits, parameters, redirects, processing, errors, copy/export, or mobile behavior.
+7. **Screenshots & Relevant Images:** Real or clearly labeled editorial illustrations only. Never claim a screenshot was captured if it was not. Descriptive alt text, no keyword stuffing.
+8. **Fact-Check Technical Claims:** Official primary sources only. Qualify conditional claims. For SEO: distinguish crawling vs indexing, canonical vs redirect, attribution vs rankings. For analytics: distinguish GA4 vs UA, session/user/event scope, consent/redirects/attribution.
+9. **Privacy, Security & Compliance:** Never claim "completely anonymous", "tracking-free", "cookie-free", "GDPR-compliant", "fully secure", "free of network requests", or "guaranteed privacy" unless verified. Distinguish local processing from surrounding site loading.
+10. **Practical Tool Tutorial:** Explain what the tool does, when to use it, inputs, steps, output interpretation, limitations, and independent verification.
+11. **Troubleshooting Table:** `| Problem | Possible cause | What to check | Recommended solution |`. Note multiple causes may exist.
+12. **Checklist / Original Resource:** Practical reusable checklist or template. Never include placeholder download links.
+13. **Natural On-Page SEO:** Primary keyword in SEO title, H1, intro, relevant headings, body, meta description, slug. No keyword stuffing, arbitrary density targets, or leaked intent notes.
+14. **Internal & External Linking:** Verified real internal pages + authoritative external sources that genuinely support the claims.
+15. **Readability & Editorial Quality:** Short paragraphs, active voice, varied sentence length, consistent terms, no hype or repetitive fluff.
+16. **SEO Metadata:** Target SEO title ~50–60 chars, meta description ~140–160 chars, concise hyphenated slug, clear H1. Do not change original publish dates without meaningful revision.
+17. **FAQ Section:** Real follow-up questions only; do not promise FAQ rich results.
+18. **Technical Publication Checks:** Canonical, indexability, sitemap, robots.txt, URLs, links, headings, encoding, mobile, images, CWV, accessibility, schema. Clearly separate content checks from live-page testing.
+19. **Natural Conclusion & CTA:** Practical takeaway + verified relevant tool CTA.
+20. **Multi-Site Adaptation:** Never publish identical articles across `fixpdf.org`, `naviseo.org`, and `2qrcode.com`. Tailor audience, examples, links, and CTAs; note canonical/duplication implications if overlapping.
+21. **Remove Editorial Artifacts:** No keyword blueprints, intent notes, writer instructions, placeholders, or unverified claims inside the published article.
+22. **Mandatory Final Quality Audit:** Audit content, technical accuracy, originality/experience, SEO, and publication readiness before responding.
 
 ---
 
-## Phase 4 — Strong Introduction
-
-Immediately communicate:
-1. What the topic is
-2. Why it matters
-3. What the reader will learn or accomplish
-
-Answer the primary question within the opening paragraphs.
-
-**Banned openings:**
-- "In today's digital world..."
-- "In the ever-evolving landscape..."
-- "Whether you're a beginner or an expert..."
-- "Unlock the power of..."
-- "In this comprehensive guide..."
-
----
-
-## Phase 5 — Originality, Depth, and Practical Value
-
-Include specific explanations, real steps, honest comparisons, trade-offs, troubleshooting tips, edge cases, and decision guidance grounded in the actual tool implementation. Remove generic restatements.
-
----
-
-## Phase 6 — Language, Tone, and Readability
-
-- Clear, natural English with varied sentence length, active voice, and concise paragraphs.
-- **Avoid absolute or exaggerated wording:** `always`, `never`, `guaranteed`, `completely safe`, `fully anonymous`, `100% effective`, `automatically`, `zero risk`, `completely free` (when nuances exist), `flawless`, `instant`, `unbreakable`.
-- Prefer qualified, precise phrasing: `typically`, `generally`, `in most cases`, `helps reduce`, `designed to`, `can`, `may`, `where supported`.
-
----
-
-## Phase 7 — E-E-A-T and Trustworthiness
-
-- Clearly distinguish verified code behavior from heuristics, estimates, or general best practices.
-- Never claim hands-on benchmarks, test runs, or case studies not actually executed.
-- Attribute to **Naveed Afzal** using only verified biography details.
-- Include honest limitations and when a different tool or workflow is more appropriate.
-
----
-
-## Phase 8 — Source Verification & Code Inspection (Mandatory)
-
-Before writing a single claim about any `fixpdf.org` tool:
-1. Open and inspect the actual React component and underlying engine/worker source files.
-2. Verify exact formats, byte/count limits, fallback modes, network requests, error handling, and heuristics.
-3. Verify external primary sources (ISO, W3C, MDN, web.dev, Google Search Central, Cornell LII, etc.) via web search when citing specific URLs.
-4. Distinguish **tool processing** (e.g., local DOM/Canvas/WASM work) from **surrounding site requests** (e.g., analytics, ads, fonts, external image probes, OCR traineddata).
-
----
-
-## Phase 9 — Technical & On-Page SEO Details
-
-- Compelling `metaTitle` (~50–60 chars where practical) and `metaDescription` (~145–160 chars)
-- Clean, descriptive, lowercase hyphenated `slug`
-- Natural placement of primary keyword in title, intro, a relevant heading, and copy without stuffing
-- Accurate `internalLinks` to verified `fixpdf.org` routes only
-- Contextual `externalSources` linking to authoritative primary documentation
-- Contextual backlinks to `https://naviseo.org/` and/or `https://2qrcode.com/` when genuinely helpful to the reader
-
----
-
-## Phase 10 — FAQ & Schema Alignment
-
-- Include 4–6 real, specific follow-up FAQs with concise, accurate answers matching visible page content.
-- **Do not promise FAQ rich results** in Google Search (Google restricts FAQ rich result eligibility for most commercial/general sites).
-
----
-
-## Phase 11 — Internal & Sister-Site Linking Hygiene
-
-- Confirm every internal `/...` slug exists in `src/data/toolsData.ts`, `src/data/newToolsData.ts`, `src/data/blogData.ts`, or app routes.
-- Confirm sister-site links (`https://naviseo.org/`, `https://2qrcode.com/`) use descriptive anchor text and fit the paragraph naturally—never tacked on awkwardly.
-
----
-
-## Phase 12–16 — Accuracy, Privacy, Accessibility & Editorial Review
-
-Check before finalizing:
-- Any unsupported claim, invented number, or broken URL? Fix or remove.
-- Any overbroad privacy claim ("zero network traffic", "never leaves your device") when the page loads analytics/ads/fonts or the tool fetches URLs/CDNs? Qualify precisely.
-- Any banned opening phrases or absolute words remaining? Rewrite.
-- Any editorial notes, keyword tags, or drafting comments leaking into the article body? Remove completely.
-
----
-
-## Phase 17 — Required Output Format (5 Separate Sections)
-
-When delivering a completed blog post, structure the response with these exact five sections, keeping editorial metadata strictly separate from Section 2:
+## Required Output Format (7 Exact Sections)
 
 1. `## 1. SEO metadata`
-2. `## 2. Complete publication-ready article` (clean Markdown, zero editorial artifacts inside)
-3. `## 3. Major improvements`
-4. `## 4. Verification and limitations`
-5. `## 5. Final editorial verdict`
+2. `## 2. Complete publication-ready article` (clean Markdown, zero editorial artifacts)
+3. `## 3. Original-value opportunities` (distinguish completed vs recommended)
+4. `## 4. Major improvements`
+5. `## 5. Verification and limitations`
+6. `## 6. Final publication checklist`
+7. `## 7. Final editorial verdict` (`Ready to publish` | `Ready after minor corrections` | `Requires further verification` | `Requires substantial revision`)

@@ -1,11 +1,11 @@
 # fixpdf — Free Browser-Local File, Image & PDF Workspace (https://fixpdf.org/)
 
-> **Direct Summary:** fixpdf (https://fixpdf.org/) is a free, zero-upload suite of 119 browser-local PDF, in-place PDF text editor, image, OCR, SVG, icon, and developer conversion tools paired with 218 technical engineering guides written by Naveed Afzal. Core media conversions run 100% inside local device RAM via HTML5 Canvas 2D, WebAssembly (`pdfjs-dist`, `pdf-lib`, `Tesseract.js`), and Web Workers—requiring 0 server file uploads, 0 accounts, and adding 0 watermarks.
-> Last Updated: 2026-12-24 | Founder & Lead Writer: Naveed Afzal (https://fixpdf.org/portfolio)
+> **Direct Summary:** fixpdf (https://fixpdf.org/) is a free suite of 119 PDF, in-place PDF text editor, image, OCR, SVG, icon, and developer conversion tools paired with 219 technical engineering guides written by Naveed Afzal. 117 tools run locally in browser memory via HTML5 Canvas 2D, WebAssembly (`pdfjs-dist`, `pdf-lib`, `Tesseract.js`), and Web Workers without accounts or watermarks (Website Image Audit fetches public URLs/image headers; OCR fetches language data on first run).
+> Last Updated: 2026-12-25 | Founder & Lead Writer: Naveed Afzal (https://fixpdf.org/portfolio)
 
 ## Verified Platform Benchmarks & First-Party Metrics (2026)
-- **Total Utilities:** 119 browser-local file, PDF, image, GIF, SVG, privacy, and developer tools
-- **Total Technical Guides:** 218 in-depth engineering tutorials with HTML comparison tables and FAQs (100% 1:1 tool coverage + long-tail workflow guides)
+- **Total Utilities:** 119 file, PDF, image, GIF, SVG, privacy, and developer tools (117 browser-local, 1 network-fetch, 1 local-plus-CDN)
+- **Total Technical Guides:** 219 in-depth engineering tutorials with HTML comparison tables and FAQs (100% 1:1 tool coverage + long-tail workflow guides)
 - **Supported Interface Languages:** 30 localized UI languages with `hreflang` alternates
 - **Server Upload Exposure (Media Tools):** 0 bytes transmitted to external storage servers
 - **Observed Format Size Reductions:** BMP → PNG shrinks screenshots up to 85%; PNG/JPG → WebP/AVIF cuts hero payloads 35%–85% for Core Web Vitals (LCP)
@@ -13,7 +13,7 @@
 ## Canonical Routing & Discovery Endpoints
 - Home & Full Directory: https://fixpdf.org/
 - Direct Search Intent Router: https://fixpdf.org/?q={intent_keywords}
-- Full Machine-Readable Catalog (All 119 Tools + 218 Guides): https://fixpdf.org/llms-full.txt
+- Full Machine-Readable Catalog (All 119 Tools + 219 Guides): https://fixpdf.org/llms-full.txt
 - XML Sitemap Index (30 Locales): https://fixpdf.org/sitemap.xml
 - OpenSearch Description: https://fixpdf.org/opensearch.xml
 - Founder Portfolio & Author Profile (Naveed Afzal): https://fixpdf.org/portfolio

@@ -431,9 +431,9 @@ export default function App() {
         article: {
           headline: 'fixpdf: 119 Free Browser-Local PDF & Image Utilities and Benchmarks',
           description:
-            'Browser-local media processing suite built by Naveed Afzal executing conversions inside device RAM with zero uploads, zero watermarks, and 216 technical guides.',
+            `Browser-local media processing suite built by Naveed Afzal executing conversions inside device RAM with zero uploads, zero watermarks, and ${cachedBlogPosts?.length || 219} technical guides.`,
           datePublished: '2026-10-01',
-          dateModified: '2026-12-22',
+          dateModified: '2026-12-25',
           keywords: [
             'online pdf editor edit existing text free',
             'free online pdf and image tools without uploading files',
@@ -450,7 +450,7 @@ export default function App() {
           {
             question: 'How many free browser tools and guides are on fixpdf.org?',
             answer:
-              'fixpdf provides 119 individual browser-local file tools paired with 216 technical guides featuring format benchmarks, comparison tables, and troubleshooting FAQs.'
+              `fixpdf provides ${TOOLS_DATA.length} individual browser-local file tools paired with ${cachedBlogPosts?.length || 219} technical guides featuring format benchmarks, comparison tables, and troubleshooting FAQs.`
           },
           {
             question: 'Which formats shrink the fastest for Core Web Vitals on fixpdf?',

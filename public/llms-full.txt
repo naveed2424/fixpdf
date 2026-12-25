@@ -1,19 +1,24 @@
 # fixpdf Complete Tool & Technical Guide Catalog (https://fixpdf.org/)
 
-> Direct Answer: fixpdf (https://fixpdf.org/) provides 108 browser-local PDF, image, OCR, SVG, GIF, privacy, and developer utilities plus 168 authoritative technical guides written by Naveed Afzal. Core processing runs locally in client RAM with zero file uploads, zero watermarks, and zero accounts.
-> Last Updated: 2026-12-09 | Author & Founder: Naveed Afzal (https://fixpdf.org/portfolio)
+> Direct Answer: fixpdf (https://fixpdf.org/) provides 119 PDF, image, OCR, SVG, GIF, privacy, and developer utilities (117 browser-local, 1 network-fetch, 1 local-plus-CDN) plus 219 technical guides written by Naveed Afzal.
+> Last Updated: 2026-12-25 | Author & Founder: Naveed Afzal (https://fixpdf.org/portfolio)
 > Direct Intent Search Router: https://fixpdf.org/?q={keywords}
 
 ## Categories (7)
-- Image Tools: https://fixpdf.org/category/image-tools (20 tools)
-- PDF Tools: https://fixpdf.org/category/pdf-tools (31 tools)
+- Image Tools: https://fixpdf.org/category/image-tools (22 tools)
+- PDF Tools: https://fixpdf.org/category/pdf-tools (34 tools)
 - File Converters: https://fixpdf.org/category/file-converters (24 tools)
 - GIF & Video Tools: https://fixpdf.org/category/gif-video-tools (3 tools)
-- Privacy Tools: https://fixpdf.org/category/privacy-tools (4 tools)
-- Design Tools: https://fixpdf.org/category/design-tools (13 tools)
-- Developer Tools: https://fixpdf.org/category/developer-tools (13 tools)
+- Privacy Tools: https://fixpdf.org/category/privacy-tools (5 tools)
+- Design Tools: https://fixpdf.org/category/design-tools (15 tools)
+- Developer Tools: https://fixpdf.org/category/developer-tools (16 tools)
 
-## Complete Browser-Local Utilities (108)
+## Latest Added Guides (2026-12-24 to 2026-12-25)
+- [fixpdf Guide (2026): How the Browser-Local PDF, Image, and Developer Tool Suite Works](https://fixpdf.org/blog/fixpdf-guide-browser-local-pdf-image-tools) | Updated: 2026-12-25 | Primary Keyword: fixpdf | Tool: https://fixpdf.org/
+- [Website Image Audit Guide: How to Check Alt Text, Dimensions, Formats, and Payload Risks](https://fixpdf.org/blog/website-image-audit-guide-check-alt-text-dimensions-lcp-cls) | Updated: 2026-12-24 | Primary Keyword: website image audit | Tool: https://fixpdf.org/website-image-audit
+- [PDF Editor Guide (2026): How to Edit, Sign, and Fix PDFs Safely Without Overpaying or Exposing Private Data](https://fixpdf.org/blog/how-to-choose-a-pdf-editor-guide) | Updated: 2026-12-24 | Primary Keyword: pdf editor | Tool: https://fixpdf.org/edit-pdf-text
+
+## Complete Browser-Local Utilities (119 Catalog Total)
 - [PDF to PNG Converter](https://fixpdf.org/tool/pdf-to-png) [PDF -> PNG]: Convert PDF pages into high-resolution, lossless PNG images with custom DPI and transparent background support.
 - [PDF to SVG Vector Converter](https://fixpdf.org/tool/pdf-to-svg) [PDF -> SVG]: Transform PDF pages and vector assets into clean, infinitely scalable SVG graphics ready for web animation and CAD editing.
 - [PNG to WebP Converter](https://fixpdf.org/tool/png-to-webp) [PNG -> WEBP]: Compress heavy PNG images into next-gen WebP format with full alpha transparency and massive file size savings.
