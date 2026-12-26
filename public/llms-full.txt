@@ -1,7 +1,7 @@
 # fixpdf Complete Tool & Technical Guide Catalog (https://fixpdf.org/)
 
-> Direct Answer: fixpdf (https://fixpdf.org/) provides 119 PDF, image, OCR, SVG, GIF, privacy, and developer utilities (117 browser-local, 1 network-fetch, 1 local-plus-CDN) plus 219 technical guides written by Naveed Afzal.
-> Last Updated: 2026-12-25 | Author & Founder: Naveed Afzal (https://fixpdf.org/portfolio)
+> Direct Answer: fixpdf (https://fixpdf.org/) provides 119 PDF, image, OCR, SVG, GIF, privacy, and developer utilities (117 browser-local, 1 network-fetch, 1 local-plus-CDN) plus 220 technical guides written by Naveed Afzal.
+> Last Updated: 2026-12-26 | Author & Founder: Naveed Afzal (https://fixpdf.org/portfolio)
 > Direct Intent Search Router: https://fixpdf.org/?q={keywords}
 
 ## Categories (7)
@@ -13,7 +13,8 @@
 - Design Tools: https://fixpdf.org/category/design-tools (15 tools)
 - Developer Tools: https://fixpdf.org/category/developer-tools (16 tools)
 
-## Latest Added Guides (2026-12-24 to 2026-12-25)
+## Latest Added Guides (2026-12-24 to 2026-12-26)
+- [How to Resize Images for Instagram, YouTube, LinkedIn, and Pinterest Without Stretching or Bad Crops](https://fixpdf.org/blog/resize-image-for-instagram-youtube-linkedin-guide) | Updated: 2026-12-26 | Primary Keyword: resize image for instagram | Tool: https://fixpdf.org/resize-image-for-instagram
 - [fixpdf Guide (2026): How the Browser-Local PDF, Image, and Developer Tool Suite Works](https://fixpdf.org/blog/fixpdf-guide-browser-local-pdf-image-tools) | Updated: 2026-12-25 | Primary Keyword: fixpdf | Tool: https://fixpdf.org/
 - [Website Image Audit Guide: How to Check Alt Text, Dimensions, Formats, and Payload Risks](https://fixpdf.org/blog/website-image-audit-guide-check-alt-text-dimensions-lcp-cls) | Updated: 2026-12-24 | Primary Keyword: website image audit | Tool: https://fixpdf.org/website-image-audit
 - [PDF Editor Guide (2026): How to Edit, Sign, and Fix PDFs Safely Without Overpaying or Exposing Private Data](https://fixpdf.org/blog/how-to-choose-a-pdf-editor-guide) | Updated: 2026-12-24 | Primary Keyword: pdf editor | Tool: https://fixpdf.org/edit-pdf-text
