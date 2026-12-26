@@ -25,7 +25,7 @@ export const WORKFLOW_LONGTAIL_BLOG_POSTS_23: BlogPost[] = [
       name: 'Naveed Afzal',
       role: 'Founder, Software Engineer & Technical Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Software developer and technical writer based in France (Master’s in English), founder of fixpdf.org.'
+      bio: 'Multilingual creator and founder of fixpdf.org with 15 years of hands-on computer and web experience.'
     },
     primaryKeyword: 'fixpdf',
     secondaryKeywords: [

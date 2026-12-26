@@ -10,7 +10,8 @@
     <script>
       (function() {
         try {
-          var saved = localStorage.getItem('matrix_preferred_lang') || localStorage.getItem('fixpdf_site_lang');
+          var isManual = localStorage.getItem('fixpdf_lang_manual') === '1';
+          var saved = isManual ? (localStorage.getItem('matrix_preferred_lang') || localStorage.getItem('fixpdf_site_lang')) : null;
           if (saved) {
             var code = saved.toLowerCase().split('-')[0];
             if (saved.toLowerCase().indexOf('zh') === 0) code = 'zh';

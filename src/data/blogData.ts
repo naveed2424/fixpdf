@@ -3145,7 +3145,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       name: 'Naveed Afzal',
       role: 'Technologist, Full-Stack Developer & Systems Architect',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Pioneering client-side web computing, AI-assisted graphic workflows, and privacy-preserving browser utilities with over 20 years of technical expertise.'
+      bio: 'Multilingual creator and founder of fixpdf.org with 15 years of hands-on computer and web experience.'
     },
     primaryKeyword: 'how AI is changing our daily life',
     secondaryKeywords: [

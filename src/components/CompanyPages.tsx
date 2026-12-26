@@ -188,7 +188,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
               <div className="lg:col-span-6 relative min-h-[280px] sm:min-h-[340px] bg-slate-900">
                 <img
                   src="/assets/aistudio/Portrait_professionnel_au_bureau_parisien_2e8850fa.png"
-                  alt="Naveed Afzal — Founder, Software Engineer & Technical Writer in Paris studio office"
+                  alt="Naveed Afzal — Founder, fixpdf"
                   referrerPolicy="no-referrer"
                   decoding="async"
                   className="w-full h-full object-cover object-top"
@@ -212,7 +212,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
                     <a href="https://fixpdf.org/" className="text-blue-600 dark:text-sky-400 underline font-semibold">
                       fixpdf.org
                     </a>
-                    <strong>)</strong> was founded by <strong>Naveed Afzal</strong> — a software developer, technical writer (Master&apos;s in English), and digital infrastructure specialist based in France (originally from Wah Cantt) with over 20 years of hands-on web architecture and search engineering experience.
+                    <strong>)</strong> was founded by <strong>Naveed Afzal</strong> — a multilingual creator with <strong>15 years of hands-on computer and web experience</strong>.
                   </p>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                     We created fixpdf so everyday users, students, e-commerce teams, and developers never have to trade away confidential photos or legal PDFs to cloud servers, deceptive download buttons, or paywalls just to compress an image or reorder a document.

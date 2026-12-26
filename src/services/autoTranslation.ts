@@ -97,6 +97,167 @@ export function detectBrowserLanguage(): string {
 
 export const LANGUAGE_STORAGE_KEY = 'matrix_preferred_lang';
 const LEGACY_LANGUAGE_STORAGE_KEY = 'fixpdf_site_lang';
+export const LANGUAGE_MANUAL_FLAG_KEY = 'fixpdf_lang_manual';
+const GEO_CACHE_KEY = 'fixpdf_geo_lang_v1';
+const GEO_CACHE_TTL_MS = 10 * 60 * 1000;
+
+const COUNTRY_TO_LANG: Record<string, string> = {
+  FR: 'fr', MC: 'fr', BE: 'fr', LU: 'fr', SN: 'fr', CI: 'fr', CM: 'fr',
+  DE: 'de', AT: 'de', CH: 'de', LI: 'de',
+  ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es', EC: 'es',
+  GT: 'es', CU: 'es', DO: 'es', BO: 'es', VE: 'es', UY: 'es', PY: 'es',
+  CR: 'es', PA: 'es', HN: 'es', SV: 'es', NI: 'es', PR: 'es',
+  IT: 'it', SM: 'it', VA: 'it',
+  PT: 'pt', BR: 'pt', AO: 'pt', MZ: 'pt',
+  SA: 'ar', AE: 'ar', EG: 'ar', MA: 'ar', DZ: 'ar', TN: 'ar', IQ: 'ar',
+  JO: 'ar', KW: 'ar', QA: 'ar', BH: 'ar', OM: 'ar', LB: 'ar', SY: 'ar',
+  YE: 'ar', LY: 'ar', SD: 'ar',
+  PK: 'ur',
+  NL: 'nl',
+  RU: 'ru', BY: 'ru', KZ: 'ru', KG: 'ru',
+  CN: 'zh', TW: 'zh', HK: 'zh', MO: 'zh', SG: 'zh',
+  JP: 'ja',
+  IN: 'hi',
+  BD: 'bn',
+  TR: 'tr',
+  PL: 'pl',
+  KR: 'ko',
+  ID: 'id',
+  VN: 'vi',
+  TH: 'th',
+  UA: 'uk',
+  IR: 'fa', AF: 'fa',
+  IL: 'he',
+  MY: 'ms', BN: 'ms',
+  GR: 'el', CY: 'el',
+  SE: 'sv',
+  CZ: 'cs',
+  RO: 'ro', MD: 'ro',
+  PH: 'tl',
+  KE: 'sw', TZ: 'sw', UG: 'sw',
+  US: 'en', GB: 'en', CA: 'en', AU: 'en', NZ: 'en', IE: 'en', ZA: 'en'
+};
+
+const TIMEZONE_PREFIX_TO_LANG: Array<[RegExp, string]> = [
+  [/^Europe\/(Berlin|Busingen|Vienna|Zurich|Vaduz)$/i, 'de'],
+  [/^Europe\/(Paris|Monaco|Brussels|Luxembourg)$/i, 'fr'],
+  [/^Europe\/(Madrid|Ceuta|Canary)$/i, 'es'],
+  [/^America\/(Mexico_City|Cancun|Merida|Monterrey|Tijuana|Bogota|Lima|Santiago|Argentina|Caracas|Guayaquil|La_Paz|Montevideo|Asuncion|Guatemala|Havana|Santo_Domingo|Costa_Rica|Panama|Tegucigalpa|El_Salvador|Managua)/i, 'es'],
+  [/^Europe\/(Rome|San_Marino|Vatican)$/i, 'it'],
+  [/^(Europe\/Lisbon|Atlantic\/(Azores|Madeira)|America\/(Sao_Paulo|Rio_Branco|Fortaleza|Recife|Bahia|Manaus|Belem|Cuiaba|Porto_Velho))/i, 'pt'],
+  [/^Europe\/Amsterdam$/i, 'nl'],
+  [/^Europe\/(Moscow|Kaliningrad|Samara|Yekaterinburg|Novosibirsk|Krasnoyarsk|Irkutsk|Vladivostok|Minsk)$/i, 'ru'],
+  [/^Europe\/Warsaw$/i, 'pl'],
+  [/^Europe\/Istanbul$/i, 'tr'],
+  [/^Europe\/(Kyiv|Kiev)$/i, 'uk'],
+  [/^Europe\/Athens$/i, 'el'],
+  [/^Europe\/Stockholm$/i, 'sv'],
+  [/^Europe\/Prague$/i, 'cs'],
+  [/^Europe\/Bucharest$/i, 'ro'],
+  [/^Asia\/Karachi$/i, 'ur'],
+  [/^Asia\/(Riyadh|Dubai|Cairo|Baghdad|Kuwait|Qatar|Bahrain|Muscat|Amman|Beirut|Damascus|Aden|Jerusalem)/i, 'ar'],
+  [/^Africa\/(Cairo|Casablanca|Algiers|Tunis|Tripoli|Khartoum)$/i, 'ar'],
+  [/^Asia\/Jerusalem$/i, 'he'],
+  [/^Asia\/(Tehran|Kabul)$/i, 'fa'],
+  [/^Asia\/Tokyo$/i, 'ja'],
+  [/^Asia\/Seoul$/i, 'ko'],
+  [/^Asia\/(Shanghai|Chongqing|Urumqi|Hong_Kong|Macau|Taipei)$/i, 'zh'],
+  [/^Asia\/(Kolkata|Calcutta)$/i, 'hi'],
+  [/^Asia\/Dhaka$/i, 'bn'],
+  [/^Asia\/(Jakarta|Pontianak|Makassar|Jayapura)$/i, 'id'],
+  [/^Asia\/(Ho_Chi_Minh|Saigon)$/i, 'vi'],
+  [/^Asia\/Bangkok$/i, 'th'],
+  [/^Asia\/Kuala_Lumpur$/i, 'ms'],
+  [/^Asia\/Manila$/i, 'tl'],
+  [/^Africa\/(Nairobi|Dar_es_Salaam|Kampala)$/i, 'sw']
+];
+
+function isSearchCrawler(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  return /bot|crawl|spider|slurp|googlebot|bingbot|duckduckbot|yandex|baiduspider|facebookexternalhit|twitterbot/i.test(
+    navigator.userAgent || ''
+  );
+}
+
+export function detectTimezoneLanguage(): string | null {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (!tz) return null;
+    // Check Hebrew before generic Asia/Jerusalem Arabic rule
+    if (/^Asia\/Jerusalem$/i.test(tz)) return 'he';
+    for (const [pattern, code] of TIMEZONE_PREFIX_TO_LANG) {
+      if (pattern.test(tz)) return code;
+    }
+  } catch {
+    // ignore Intl errors
+  }
+  return null;
+}
+
+export function countryCodeToLanguage(countryCode: string | null | undefined): string | null {
+  if (!countryCode) return null;
+  const iso = countryCode.trim().toUpperCase();
+  const mapped = COUNTRY_TO_LANG[iso];
+  return mapped ? fromGoogleLangCode(mapped) : null;
+}
+
+function readCachedGeoLang(): string | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.sessionStorage.getItem(GEO_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { lang?: string; ts?: number };
+    if (
+      typeof parsed.lang === 'string' &&
+      typeof parsed.ts === 'number' &&
+      Date.now() - parsed.ts < GEO_CACHE_TTL_MS
+    ) {
+      return fromGoogleLangCode(parsed.lang);
+    }
+  } catch {
+    // ignore sessionStorage errors
+  }
+  return null;
+}
+
+function writeCachedGeoLang(langCode: string): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.setItem(GEO_CACHE_KEY, JSON.stringify({ lang: langCode, ts: Date.now() }));
+  } catch {
+    // ignore sessionStorage errors
+  }
+}
+
+async function detectGeoCountryLanguage(): Promise<string | null> {
+  const cached = readCachedGeoLang();
+  if (cached) return cached;
+
+  const endpoints = [
+    { url: 'https://get.geojs.io/v1/ip/country.json', field: 'country' },
+    { url: 'https://api.country.is/', field: 'country' }
+  ];
+
+  for (const ep of endpoints) {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 2500);
+    try {
+      const res = await fetch(ep.url, { signal: controller.signal, credentials: 'omit' });
+      window.clearTimeout(timer);
+      if (!res.ok) continue;
+      const data = (await res.json()) as Record<string, unknown>;
+      const iso = typeof data[ep.field] === 'string' ? (data[ep.field] as string) : null;
+      const mapped = countryCodeToLanguage(iso);
+      if (mapped) {
+        writeCachedGeoLang(mapped);
+        return mapped;
+      }
+    } catch {
+      window.clearTimeout(timer);
+    }
+  }
+  return null;
+}
 
 function readStoredLanguage(): string | null {
   if (typeof window === 'undefined') return null;
@@ -114,18 +275,30 @@ function readStoredLanguage(): string | null {
   return null;
 }
 
-function writeStoredLanguage(uiCode: string): void {
+export function hasManualLanguagePreference(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(LANGUAGE_MANUAL_FLAG_KEY) === '1' && readStoredLanguage() !== null;
+  } catch {
+    return false;
+  }
+}
+
+function writeStoredLanguage(uiCode: string, isManual = true): void {
   if (typeof window === 'undefined') return;
   try {
     window.localStorage.setItem(LANGUAGE_STORAGE_KEY, uiCode);
     window.localStorage.setItem(LEGACY_LANGUAGE_STORAGE_KEY, uiCode);
+    if (isManual) {
+      window.localStorage.setItem(LANGUAGE_MANUAL_FLAG_KEY, '1');
+    }
   } catch {
     // ignore quota / storage access errors
   }
 }
 
 export function hasSavedLanguagePreference(): boolean {
-  return readStoredLanguage() !== null;
+  return hasManualLanguagePreference();
 }
 
 export function applyDocumentLanguageMeta(langCode: string): string {
@@ -167,6 +340,7 @@ export function subscribeLanguageStorage(onChange: (langCode: string) => void): 
 export function getSavedLanguage(): string {
   if (typeof window === 'undefined') return 'en';
 
+  // 1. Explicit URL query override (?lang=de, ?lang=fr, etc.)
   try {
     const params = new URLSearchParams(window.location.search);
     const paramLang = params.get('lang');
@@ -176,7 +350,6 @@ export function getSavedLanguage(): string {
         (l) => l.code === normalized || l.googleCode.toLowerCase() === paramLang.toLowerCase()
       );
       if (isSupported) {
-        writeStoredLanguage(normalized);
         return normalized;
       }
     }
@@ -184,16 +357,25 @@ export function getSavedLanguage(): string {
     // ignore URL parsing error
   }
 
-  const saved = readStoredLanguage();
-  if (saved) return fromGoogleLangCode(saved);
-
-  const match = document.cookie.match(/googtrans=\/en\/([a-zA-Z_-]+)/);
-  if (match && match[1]) {
-    const fromCookie = fromGoogleLangCode(match[1]);
-    writeStoredLanguage(fromCookie);
-    return fromCookie;
+  // 2. Explicit visitor-selected preference (stays locked until visitor changes it)
+  if (hasManualLanguagePreference()) {
+    const saved = readStoredLanguage();
+    if (saved) return fromGoogleLangCode(saved);
   }
 
+  // 3. Cached Geo-IP country language for current browsing session
+  const cachedGeo = readCachedGeoLang();
+  if (cachedGeo && !isSearchCrawler()) {
+    return cachedGeo;
+  }
+
+  // 4. Region timezone match (catches Germany/France/etc. even on English OS browsers)
+  if (!isSearchCrawler()) {
+    const tzLang = detectTimezoneLanguage();
+    if (tzLang && tzLang !== 'en') return tzLang;
+  }
+
+  // 5. Browser preferred language list
   return detectBrowserLanguage();
 }
 
@@ -576,13 +758,15 @@ function ensureDomObserver() {
 /**
  * Apply a language change site-wide (React i18n dictionaries + Full DOM Text/Attr Translation)
  */
-export function applySiteLanguage(langCode: string) {
+export function applySiteLanguage(langCode: string, isManual = true) {
   try {
     const uiCode = applyDocumentLanguageMeta(langCode);
     const gCode = toGoogleLangCode(uiCode);
 
     currentTargetLang = uiCode;
-    writeStoredLanguage(uiCode);
+    if (isManual) {
+      writeStoredLanguage(uiCode, true);
+    }
     setGoogleTransCookie(gCode);
 
     if (activeRescanTimer !== null) {
@@ -629,22 +813,27 @@ export function rescanDomTranslation(langCode: string, delayMs = 140) {
 }
 
 /**
- * Initialize Auto-translation engine on app mount while respecting persisted localStorage preference
+ * Initialize Auto-translation engine on app mount.
+ * Manual visitor selections stay locked until changed; otherwise auto-detects by
+ * country (Geo-IP), region timezone, and browser language automatically.
  */
 export function initAutoTranslate(onLanguageDetected?: (lang: string) => void) {
   if (typeof window === 'undefined' || window.__matrixAutoTranslateInit) return;
   window.__matrixAutoTranslateInit = true;
 
+  let hasUrlLangParam = false;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    hasUrlLangParam = Boolean(params.get('lang'));
+  } catch {
+    // ignore
+  }
+
   const targetInitialLang = getSavedLanguage();
-  const hasExplicitSaved = hasSavedLanguagePreference();
+  const hasManualPref = hasManualLanguagePreference();
 
   currentTargetLang = targetInitialLang;
   applyDocumentLanguageMeta(targetInitialLang);
-
-  // Persist initial auto-detected or explicit preference cleanly if not already saved
-  if (!hasExplicitSaved && targetInitialLang !== 'en') {
-    writeStoredLanguage(targetInitialLang);
-  }
 
   if (onLanguageDetected) {
     onLanguageDetected(targetInitialLang);
@@ -659,5 +848,20 @@ export function initAutoTranslate(onLanguageDetected?: (lang: string) => void) {
     }, 220);
   } else {
     setGoogleTransCookie('en');
+  }
+
+  // If visitor has NOT manually chosen a language (and no ?lang= URL param / crawler),
+  // confirm visitor's actual country via fast Geo-IP so e.g. Germany -> German, France -> French
+  // even when connecting on an English-OS browser or VPN.
+  if (!hasManualPref && !hasUrlLangParam && !isSearchCrawler()) {
+    void detectGeoCountryLanguage().then((geoLang) => {
+      if (!geoLang || hasManualLanguagePreference()) return;
+      if (geoLang !== currentTargetLang) {
+        applySiteLanguage(geoLang, false);
+        if (onLanguageDetected) {
+          onLanguageDetected(geoLang);
+        }
+      }
+    });
   }
 }
