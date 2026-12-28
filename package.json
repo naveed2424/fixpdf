@@ -8,6 +8,7 @@
     "generate:sitemaps": "node scripts/generate-sitemaps.mjs",
     "prerender:tools": "node scripts/prerender-tool-pages.mjs",
     "build": "vite build",
+    "deploy": "npm run build && wrangler deploy",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
@@ -43,6 +44,7 @@
     "esbuild": "^0.28.2",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "wrangler": "^4.177.0"
   }
 }

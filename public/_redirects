@@ -1,6 +1,3 @@
-http://fixpdf.org/*            https://fixpdf.org/:splat    301!
-https://www.fixpdf.org/*        https://fixpdf.org/:splat    301!
-http://www.fixpdf.org/*         https://fixpdf.org/:splat    301!
 /tool/smart-assistant           /smart-assistant             301
 /tool/website-image-audit       /website-image-audit         301
 /tool/optimization-studio       /optimization-studio         301
