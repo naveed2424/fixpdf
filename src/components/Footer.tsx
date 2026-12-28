@@ -50,7 +50,7 @@ export const Footer: React.FC<FooterProps> = ({
             <ShieldCheck className="w-4 h-4 shrink-0" />
             <span>{navT.browserLocal}</span>
           </div>
-          <div className="pt-1">
+          <div className="pt-1 space-y-1.5">
             <a
               href="https://fixpdf.org/"
               target="_blank"
@@ -60,6 +60,29 @@ export const Footer: React.FC<FooterProps> = ({
               <span>fixpdf.org</span>
               <ExternalLink className="w-3 h-3" />
             </a>
+            <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1">
+              <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                Sister Sites
+              </span>
+              <a
+                href="https://naviseo.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1 text-[11px] text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-sky-400 hover:underline"
+              >
+                <span>naviseo.org</span>
+                <ExternalLink className="w-2.5 h-2.5" />
+              </a>
+              <a
+                href="https://2qrcode.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1 text-[11px] text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-sky-400 hover:underline"
+              >
+                <span>2qrcode.com</span>
+                <ExternalLink className="w-2.5 h-2.5" />
+              </a>
+            </div>
           </div>
         </div>
 
@@ -144,12 +167,16 @@ export const Footer: React.FC<FooterProps> = ({
               </button>
             </li>
             <li>
-              <button
-                onClick={onNavigateBlog}
-                className="hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer text-left"
+              <a
+                href="/blog"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigateBlog();
+                }}
+                className="hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer text-left font-semibold"
               >
-                Guides &amp; Articles
-              </button>
+                Blog &amp; Guides
+              </a>
             </li>
             <li>
               <button

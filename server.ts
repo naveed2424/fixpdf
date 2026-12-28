@@ -26,7 +26,7 @@ async function startServer() {
   } else {
     const distDir = path.resolve(process.cwd(), 'dist');
     if (fs.existsSync(distDir)) {
-      app.use(express.static(distDir));
+      app.use(express.static(distDir, { extensions: ['html'] }));
       app.use((req, res) => {
         if (req.path.startsWith('/api/')) {
           res.status(404).json({ error: 'Not found' });

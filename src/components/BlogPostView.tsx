@@ -69,7 +69,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
       document.head.appendChild(blogScriptEl);
     }
 
-    const lastUpdated = post.publishedDate > '2026-12-20' ? post.publishedDate : '2026-12-20';
+    const lastUpdated = post.publishedDate > '2026-12-28' ? post.publishedDate : '2026-12-28';
 
     const articleSchema = {
       '@context': 'https://schema.org',
@@ -198,14 +198,18 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
     <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 font-sans text-slate-800 dark:text-slate-200">
       {/* Breadcrumb */}
       <nav className="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400 mb-6 pb-4 border-b border-slate-200 dark:border-slate-800">
-        <button
-          onClick={onBackToBlog}
+        <a
+          href="/blog"
+          onClick={(e) => {
+            e.preventDefault();
+            onBackToBlog();
+          }}
           className={`hover:text-blue-600 dark:hover:text-sky-400 transition-colors inline-flex items-center gap-1.5 cursor-pointer ${hasBlogDict ? 'notranslate' : ''}`}
           translate={hasBlogDict ? 'no' : 'yes'}
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>{tb('backToAllGuides')}</span>
-        </button>
+        </a>
 
         <div className="flex items-center gap-2">
           {sharedToast && (
@@ -243,7 +247,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
         </span>
         <span>·</span>
         <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-          Updated: <time dateTime={post.publishedDate > '2026-12-20' ? post.publishedDate : '2026-12-20'}>{post.publishedDate > '2026-12-20' ? post.publishedDate : '2026-12-20'}</time>
+          Updated: <time dateTime={post.publishedDate > '2026-12-28' ? post.publishedDate : '2026-12-28'}>{post.publishedDate > '2026-12-28' ? post.publishedDate : '2026-12-28'}</time>
         </span>
         <span>·</span>
         <span className="flex items-center gap-1">
@@ -585,14 +589,67 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
           {tb('ctaSub')}
         </p>
         <div className="pt-2">
-          <button
-            onClick={() => onNavigatePath(post.ctaLink || '/')}
+          <a
+            href={post.ctaLink || '/'}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigatePath(post.ctaLink || '/');
+            }}
             className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs cursor-pointer ${hasBlogDict ? 'notranslate' : ''}`}
             translate={hasBlogDict ? 'no' : 'yes'}
           >
             <span>{tb('openToolWorkspace')}</span>
             <ChevronRight className="w-4 h-4" />
-          </button>
+          </a>
+        </div>
+      </div>
+
+      {/* Companion / Sister Sites */}
+      <div className="my-10 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/70 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+            Companion Sites by Naveed Afzal
+          </h4>
+          <a
+            href="/blog"
+            onClick={(e) => {
+              e.preventDefault();
+              onBackToBlog();
+            }}
+            className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
+          >
+            Browse all guides on /blog
+          </a>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <a
+            href="https://naviseo.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 hover:border-emerald-500 transition-colors flex items-center justify-between gap-2"
+          >
+            <div>
+              <span className="font-bold text-slate-900 dark:text-white block">naviseo.org</span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                Technical SEO, crawlability, indexing &amp; site-speed resources
+              </span>
+            </div>
+            <ExternalLink className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+          </a>
+          <a
+            href="https://2qrcode.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 hover:border-emerald-500 transition-colors flex items-center justify-between gap-2"
+          >
+            <div>
+              <span className="font-bold text-slate-900 dark:text-white block">2qrcode.com</span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                Dedicated QR code generator for links, menus, cards &amp; print
+              </span>
+            </div>
+            <ExternalLink className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+          </a>
         </div>
       </div>
 

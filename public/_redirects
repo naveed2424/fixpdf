@@ -9,6 +9,7 @@
 /tool/pdf-to-jpg                /pdf-to-jpg                  301
 /tool/merge-pdf                  /merge-pdf                   301
 /tool/edit-pdf-text              /edit-pdf-text               301
+/edit-pdf-online                 /edit-pdf-text               301
 /tools                           /                            301
 /tools/smart-assistant           /smart-assistant             301
 /tools/website-image-audit       /website-image-audit         301

@@ -84,7 +84,7 @@ export const WORKFLOW_LONGTAIL_BLOG_POSTS_23: BlogPost[] = [
             <tr>
               <td class="p-3 font-semibold text-white"><a href="/category/pdf-tools" class="underline">PDF Tools</a></td>
               <td class="p-3 tabular-nums">34</td>
-              <td class="p-3"><a href="/edit-pdf-text">Edit PDF Text</a>, <a href="/merge-pdf">Merge PDF</a>, <a href="/tool/pdf-split">Split PDF</a>, <a href="/tool/pdf-compress">Compress PDF</a>, <a href="/tool/pdf-sign">Sign PDF</a></td>
+              <td class="p-3"><a href="/edit-pdf-text">Edit PDF Text</a>, <a href="/merge-pdf">Merge PDF</a>, <a href="/tool/split-pdf">Split PDF</a>, <a href="/tool/pdf-compress">Compress PDF</a>, <a href="/tool/fill-and-sign-pdf">Sign PDF</a></td>
               <td class="p-3">Fixing typos in digital PDFs, combining packets, extracting pages, shrinking scans, adding visual signatures.</td>
             </tr>
             <tr>
@@ -231,7 +231,7 @@ export const WORKFLOW_LONGTAIL_BLOG_POSTS_23: BlogPost[] = [
               <td class="p-3 font-semibold text-white">Large PDF feels slow or tab reloads</td>
               <td class="p-3">Browser memory pressure from high-DPI pages or big batches</td>
               <td class="p-3">Check file size (MB), page count, and open background tabs</td>
-              <td class="p-3">Split the file first with <a href="/tool/pdf-split">Split PDF</a> or process smaller batches on desktop RAM.</td>
+              <td class="p-3">Split the file first with <a href="/tool/split-pdf">Split PDF</a> or process smaller batches on desktop RAM.</td>
             </tr>
           </tbody>
         </table>

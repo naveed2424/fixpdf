@@ -99,11 +99,11 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
       title: 'Edit PDF Online Free – No Sign-Up, No Upload | fixpdf',
       description:
         'Edit text, add images, sign and annotate PDFs right in your browser. Free, no watermark, and nothing is uploaded.',
-      canonicalPath: '/edit-pdf-online',
+      canonicalPath: '/edit-pdf-text',
       breadcrumbs: [
         { name: 'Home', url: '/' },
         { name: 'PDF Tools', url: '/category/pdf-tools' },
-        { name: 'Edit PDF Online', url: '/edit-pdf-online' }
+        { name: 'Edit PDF Text', url: '/edit-pdf-text' }
       ],
       softwareApp: {
         name: 'Edit PDF Online for Free | fixpdf',

@@ -33,7 +33,7 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://fixpdf.org/?lang=ro" />
     <xhtml:link rel="alternate" hreflang="tl" href="https://fixpdf.org/?lang=tl" />
     <xhtml:link rel="alternate" hreflang="sw" href="https://fixpdf.org/?lang=sw" />
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -70,7 +70,7 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://fixpdf.org/blog?lang=ro" />
     <xhtml:link rel="alternate" hreflang="tl" href="https://fixpdf.org/blog?lang=tl" />
     <xhtml:link rel="alternate" hreflang="sw" href="https://fixpdf.org/blog?lang=sw" />
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -112,7 +112,7 @@
       <image:title>Edit PDF Text Online</image:title>
       <image:caption>Direct browser-local PDF text editing with zero uploads and zero watermarks</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -154,7 +154,7 @@
       <image:title>PDF to PNG Converter</image:title>
       <image:caption>High-DPI page-by-page PDF to lossless PNG rendering pipeline</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -196,7 +196,7 @@
       <image:title>PDF to SVG Vector Converter</image:title>
       <image:caption>Precision vector path and Bezier geometry export from PDF to SVG</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -238,7 +238,7 @@
       <image:title>PNG to WebP Converter</image:title>
       <image:caption>Alpha-preserving PNG to WebP web payload optimization</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -280,7 +280,7 @@
       <image:title>JPG to PNG Converter</image:title>
       <image:caption>Artifact-free JPEG to lossless PNG conversion workflow</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -322,7 +322,7 @@
       <image:title>SVG to PNG Converter</image:title>
       <image:caption>Anti-aliased SVG vector rasterization into high-DPI PNG</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -364,7 +364,7 @@
       <image:title>PNG to ICO Favicon Generator</image:title>
       <image:caption>Multi-layer Windows icon and browser favicon.ico builder</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -406,7 +406,7 @@
       <image:title>Images to PDF Document Converter</image:title>
       <image:caption>Combine scans, receipts, and photos into one paginated PDF</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -448,7 +448,7 @@
       <image:title>Smart Image Compressor</image:title>
       <image:caption>Perceptually lossless visual image compression slider</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -490,7 +490,7 @@
       <image:title>Matrix Code &amp; ASCII Art Generator</image:title>
       <image:caption>Katakana &amp; binary ASCII Matrix phosphor art renderer</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -532,7 +532,7 @@
       <image:title>PDF to JPG Converter</image:title>
       <image:caption>Fast browser-local PDF page extraction to universal JPEG photos</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -574,7 +574,7 @@
       <image:title>PNG to SVG Vectorizer</image:title>
       <image:caption>Adaptive threshold raster-to-SVG vectorization curve engine</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -616,7 +616,7 @@
       <image:title>WebP to PNG Converter</image:title>
       <image:caption>Full-alpha WebP to desktop-ready lossless PNG decoding</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -658,7 +658,7 @@
       <image:title>JPG to WebP Converter</image:title>
       <image:caption>JPG to WebP Converter browser-local processing studio</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -700,7 +700,7 @@
       <image:title>Image Resizer &amp; Dimensions Scaler</image:title>
       <image:caption>Exact pixel width and height bicubic image resizer</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -742,7 +742,7 @@
       <image:title>Image Crop Tool</image:title>
       <image:caption>Pixel-accurate canvas cropping for avatars and widescreen banners</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -784,7 +784,7 @@
       <image:title>Grayscale &amp; Black/White Filter</image:title>
       <image:caption>High-contrast monochrome grayscale conversion for print and portraits</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -826,7 +826,7 @@
       <image:title>Image Rotate &amp; Flip Tool</image:title>
       <image:caption>Instant orientation rotation without JPEG degradation</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -868,7 +868,7 @@
       <image:title>Image to BMP Converter</image:title>
       <image:caption>Embedded display &amp; industrial hardware 24-bit BMP export</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -910,7 +910,7 @@
       <image:title>Fill &amp; Sign PDF</image:title>
       <image:caption>Private client-side signature drawing, typing, and placement on PDFs</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -952,7 +952,7 @@
       <image:title>Crop PDF Margins</image:title>
       <image:caption>Auto-trim PDF CropBox geometry for tablets and e-readers</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -994,7 +994,7 @@
       <image:title>Merge PDF Files</image:title>
       <image:caption>Unlimited browser-local PDF concatenation and page ordering</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -1036,7 +1036,7 @@
       <image:title>Split &amp; Extract PDF Pages</image:title>
       <image:caption>Visual page thumbnail picker for exact PDF range extraction</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -1078,7 +1078,7 @@
       <image:title>Delete PDF Pages</image:title>
       <image:caption>Interactive thumbnail deletion keeping remaining vector pages intact</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -1120,7 +1120,7 @@
       <image:title>Rotate PDF Pages</image:title>
       <image:caption>Lossless page rotation preserving selectable document text</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -1162,7 +1162,7 @@
       <image:title>Watermark PDF</image:title>
       <image:caption>Adjustable opacity, angle, and color vector PDF watermarking</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -1204,7 +1204,7 @@
       <image:title>PDF to Text Extractor</image:title>
       <image:caption>Instant page-by-page plain text extraction for LLM and data reuse</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -1246,7 +1246,7 @@
       <image:title>PDF Metadata &amp; Author Editor</image:title>
       <image:caption>Edit or purge document catalog metadata tags privately</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -1288,7 +1288,7 @@
       <image:title>PDF Page Numbering &amp; Bates Stamp</image:title>
       <image:caption>Sequential vector page numbering &amp; legal Bates stamp engine</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -1330,7 +1330,7 @@
       <image:title>PDF Form &amp; Annotation Flattener</image:title>
       <image:caption>Convert editable PDF form layers into immutable static geometry</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -1372,7 +1372,7 @@
       <image:title>Monochrome Black &amp; White PDF Converter</image:title>
       <image:caption>Toner-saving grayscale transformation for courts and laser printers</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -1414,7 +1414,7 @@
       <image:title>Dark Mode &amp; Color Inverted PDF</image:title>
       <image:caption>Eye-friendly dark mode inversion for late-night reading &amp; CAD plans</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -1456,7 +1456,7 @@
       <image:title>PDF Page Organizer &amp; Reverse Order</image:title>
       <image:caption>One-click reverse and custom PDF sequence correction</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -1498,7 +1498,7 @@
       <image:title>EXIF Metadata &amp; Privacy Stripper</image:title>
       <image:caption>One-click private EXIF GPS and camera metadata sanitizer</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -1540,7 +1540,7 @@
       <image:title>Social Media Aspect Ratio Padder</image:title>
       <image:caption>Smart border letterbox padding for exact social aspect ratios</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -1582,7 +1582,7 @@
       <image:title>Negative &amp; Color Invert Tool</image:title>
       <image:caption>Hardware-accelerated negative and inverted high-contrast filter</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -1624,7 +1624,7 @@
       <image:title>Sepia Tone &amp; Vintage Film Studio</image:title>
       <image:caption>Classic archival sepia chemical tone photographic emulation</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -1666,7 +1666,7 @@
       <image:title>Exposure, Brightness &amp; Contrast Enhancer</image:title>
       <image:caption>Balanced exposure lift and dynamic shadow/highlight tuning</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -1708,7 +1708,7 @@
       <image:title>1-Bit Binary Silhouette &amp; Stencil Maker</image:title>
       <image:caption>Crisp 1-bit binary threshold stencil &amp; laser-engraving mask</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -1750,7 +1750,7 @@
       <image:title>Privacy Blur &amp; Face Redactor</image:title>
       <image:caption>Irreversible local pixelation and Gaussian privacy redaction</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -1792,7 +1792,7 @@
       <image:title>Smart Image Sharpening &amp; Detail Enhancer</image:title>
       <image:caption>Precision convolution unsharp-mask clarity enhancement</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -1834,7 +1834,7 @@
       <image:title>Print DPI Density Changer (72 to 600 DPI)</image:title>
       <image:caption>Physical print DPI header injection (72, 150, 300, and 600 DPI)</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -1876,7 +1876,7 @@
       <image:title>Custom Border &amp; Instant Frame Studio</image:title>
       <image:caption>Balanced instant print frame border and subtle drop spacing</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -1918,7 +1918,7 @@
       <image:title>Batch Image Watermark &amp; Stamp</image:title>
       <image:caption>Customizable opacity and tiled copyright protection stamps</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -1960,7 +1960,7 @@
       <image:title>Horizontal &amp; Vertical Mirror Tool</image:title>
       <image:caption>Lossless horizontal mirror reflection for selfies and layouts</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -2002,7 +2002,7 @@
       <image:title>Duotone &amp; Matrix Green Tint Studio</image:title>
       <image:caption>Luminance-mapped duotone color grade studio</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -2044,7 +2044,7 @@
       <image:title>Color Key to Transparent PNG Maker</image:title>
       <image:caption>Chroma key background removal with feathered alpha edges</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -2086,7 +2086,7 @@
       <image:title>Smart File Assistant</image:title>
       <image:caption>Automated header inspection and format routing studio</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
@@ -2128,7 +2128,7 @@
       <image:title>Website Image Audit</image:title>
       <image:caption>Automated webpage media weight and next-gen format diagnostics</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
@@ -2170,7 +2170,7 @@
       <image:title>Image Optimization Studio</image:title>
       <image:caption>Live visual quality comparison across modern web codecs</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
@@ -2212,7 +2212,7 @@
       <image:title>Compress Image to Exact Target Size (100KB / 200KB / 500KB)</image:title>
       <image:caption>Precision kilobyte-target compression for portal upload rules</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -2254,7 +2254,7 @@
       <image:title>Bulk Image Converter (Batch ZIP)</image:title>
       <image:caption>Multi-threaded Web Worker batch converter with instant ZIP export</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -2296,7 +2296,7 @@
       <image:title>Social Media Image Resizer</image:title>
       <image:caption>One-click aspect presets for Instagram posts, reels, and thumbnails</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -2338,7 +2338,7 @@
       <image:title>EXIF Metadata Viewer &amp; Remover</image:title>
       <image:caption>Inspect and permanently strip sensitive photo metadata before sharing</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -2380,7 +2380,7 @@
       <image:title>HEIC to JPG / PNG Converter</image:title>
       <image:caption>On-device iOS HEIC photo conversion without cloud uploads</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -2422,7 +2422,7 @@
       <image:title>PDF Compressor (Lossless &amp; Compact)</image:title>
       <image:caption>Client-side PDF object deduplication and stream compression</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -2464,7 +2464,7 @@
       <image:title>PDF Organizer (Reorder, Rotate &amp; Delete Pages)</image:title>
       <image:caption>Visual PDF page sequence manager with instant rotation &amp; deletion</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -2506,7 +2506,7 @@
       <image:title>OCR Image &amp; Scanned PDF Text Extractor</image:title>
       <image:caption>On-device Tesseract WebAssembly OCR across images and scanned PDFs</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -2548,7 +2548,7 @@
       <image:title>Favicon Generator &amp; HTML Package</image:title>
       <image:caption>Full cross-browser favicon icon pack and HTML manifest generator</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -2590,7 +2590,7 @@
       <image:title>App Icon Generator (iOS &amp; Android)</image:title>
       <image:caption>One-click Xcode &amp; Android Studio density app icon generator</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -2632,7 +2632,7 @@
       <image:title>QR Code Generator (URL, Wi-Fi &amp; Contact Card)</image:title>
       <image:caption>SVG and high-DPI PNG QR code studio for URLs, Wi-Fi, and vCards</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -2674,7 +2674,7 @@
       <image:title>Color Picker &amp; Image Palette Generator</image:title>
       <image:caption>Dominant brand palette extraction with one-click CSS variable export</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -2716,7 +2716,7 @@
       <image:title>SVG Optimizer &amp; Security Sanitizer</image:title>
       <image:caption>SVGO-style path precision compression and security sanitization</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -2758,7 +2758,7 @@
       <image:title>Image-to-Base64 &amp; Data URI Converter</image:title>
       <image:caption>Zero-request inline Base64 Data URI string &amp; CSS snippet builder</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -2800,7 +2800,7 @@
       <image:title>GIF Maker from Images</image:title>
       <image:caption>Multi-frame image timeline compiler with custom frame-delay timing</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -2842,7 +2842,7 @@
       <image:title>GIF Compressor</image:title>
       <image:caption>Lossy palette reduction and frame optimization for fast Discord/Slack GIFs</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -2884,7 +2884,7 @@
       <image:title>Image Upscaler (2x / 3x / 4x + Edge Sharpen)</image:title>
       <image:caption>Multi-pass upscaling with anti-aliasing edge refinement</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -2926,7 +2926,7 @@
       <image:title>PDF to Markdown Converter</image:title>
       <image:caption>Clean Markdown export preserving headings &amp; lists for Obsidian/LLMs</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -2968,7 +2968,7 @@
       <image:title>PDF to JSON Structured Extractor</image:title>
       <image:caption>Page-structured JSON schema extraction for data pipelines</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -3010,7 +3010,7 @@
       <image:title>PDF to HTML Webpage Converter</image:title>
       <image:caption>Reflowable HTML5 article generation from fixed PDF text layers</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3052,7 +3052,7 @@
       <image:title>PDF to WebP Image Converter</image:title>
       <image:caption>Next-generation WebP compression for extracted PDF pages</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -3094,7 +3094,7 @@
       <image:title>PDF to Word (RTF Document) Converter</image:title>
       <image:caption>Editable RTF document extraction preserving paragraph breaks</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -3136,7 +3136,7 @@
       <image:title>PDF to CSV Table Extractor</image:title>
       <image:caption>Row-by-row coordinate table extraction into spreadsheet CSV</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -3178,7 +3178,7 @@
       <image:title>Markdown to PDF Converter</image:title>
       <image:caption>Clean typographic Markdown to print-ready PDF publishing</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -3220,7 +3220,7 @@
       <image:title>HTML to PDF Converter</image:title>
       <image:caption>Script-free HTML5 pagination directly into standalone PDF</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3262,7 +3262,7 @@
       <image:title>Plain Text (TXT) to PDF Converter</image:title>
       <image:caption>Clean monospace and serif wrapping for plain text archives</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3304,7 +3304,7 @@
       <image:title>CSV to PDF Table Converter</image:title>
       <image:caption>Auto-sized table grid typesetting from raw CSV to PDF</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3346,7 +3346,7 @@
       <image:title>JSON to PDF Pretty Printer</image:title>
       <image:caption>Syntax-indented JSON pretty-printing into multi-page PDF</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3388,7 +3388,7 @@
       <image:title>WebP to PDF Converter</image:title>
       <image:caption>Browser-local WebP picture bundling into standard PDF pages</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -3430,7 +3430,7 @@
       <image:title>SVG to PDF Converter</image:title>
       <image:caption>Crisp vector SVG illustration packaging into PDF document</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3472,7 +3472,7 @@
       <image:title>PDF to Base64 Data URI Encoder</image:title>
       <image:caption>Instant PDF Base64 Data URI encoding for API and JSON payloads</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3514,7 +3514,7 @@
       <image:title>PDF to BMP Uncompressed Converter</image:title>
       <image:caption>Raw uncompressed BMP bitmap export from PDF documents</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3556,7 +3556,7 @@
       <image:title>PDF 2-Up Handout &amp; Slide Combiner</image:title>
       <image:caption>Two-up slide handout imposition halving paper print usage</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -3598,7 +3598,7 @@
       <image:title>WebP to JPG Converter</image:title>
       <image:caption>Cross-platform WebP to standard JPEG compatibility converter</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -3640,7 +3640,7 @@
       <image:title>PNG to AVIF Next-Gen Converter</image:title>
       <image:caption>Maximum-efficiency PNG to AVIF Core Web Vitals optimization</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3682,7 +3682,7 @@
       <image:title>JPG to AVIF Converter</image:title>
       <image:caption>Modern AVIF transcoding preserving crisp photographic detail</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3724,7 +3724,7 @@
       <image:title>AVIF to PNG Converter</image:title>
       <image:caption>Instant AVIF to transparent PNG decoding in local RAM</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -3766,7 +3766,7 @@
       <image:title>AVIF to JPG Converter</image:title>
       <image:caption>Zero-upload AVIF to universal JPEG export</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -3808,7 +3808,7 @@
       <image:title>HEIC to PNG Lossless Converter</image:title>
       <image:caption>Full-precision HEIC to lossless PNG decoding</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3850,7 +3850,7 @@
       <image:title>BMP to PNG Shrinker &amp; Converter</image:title>
       <image:caption>Uncompressed BMP to compact DEFLATE PNG size reduction</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3892,7 +3892,7 @@
       <image:title>BMP to JPG Converter</image:title>
       <image:caption>Legacy Windows Bitmap to portable JPEG compression</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3934,7 +3934,7 @@
       <image:title>ICO Favicon to PNG Converter</image:title>
       <image:caption>Multi-resolution ICO frame extraction to standard PNG layers</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3976,7 +3976,7 @@
       <image:title>SVG to WebP Rasterizer</image:title>
       <image:caption>Direct browser vector rasterization to compressed WebP</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -4018,7 +4018,7 @@
       <image:title>SVG to JPG Converter</image:title>
       <image:caption>Vector-to-JPEG flattening with configurable DPI resolution</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -4060,7 +4060,7 @@
       <image:title>JSON to CSV Flattener Converter</image:title>
       <image:caption>Recursive dot-notation JSON flattening into clean CSV tables</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -4102,7 +4102,7 @@
       <image:title>CSV to JSON Parser Converter</image:title>
       <image:caption>RFC-4180 CSV delimiter parser outputting structured JSON objects</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -4144,7 +4144,7 @@
       <image:title>HTML to Markdown Converter (LLM Prep)</image:title>
       <image:caption>Clean semantic HTML to Markdown converter for RAG &amp; documentation</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -4186,7 +4186,7 @@
       <image:title>PNG to JPG Converter</image:title>
       <image:caption>High-compatibility PNG to JPEG web compression workflow</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -4228,7 +4228,7 @@
       <image:title>WebP to AVIF Converter</image:title>
       <image:caption>Dual-codec WebP to AVIF bandwidth reduction pipeline</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -4270,7 +4270,7 @@
       <image:title>AVIF to WebP Converter</image:title>
       <image:caption>Client-side AVIF decoding to legacy-friendly WebP</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -4312,7 +4312,7 @@
       <image:title>JPG to SVG Vectorizer</image:title>
       <image:caption>Automated luminance contour tracing from JPEG to SVG</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -4354,7 +4354,7 @@
       <image:title>GIF to PNG Frame Converter</image:title>
       <image:caption>Instant lossless PNG frame capture from animated GIF loops</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -4396,7 +4396,7 @@
       <image:title>Rounded Corner &amp; Avatar PNG Maker</image:title>
       <image:caption>Alpha-clipped rounded corners and circular avatar PNG export</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -4438,7 +4438,7 @@
       <image:title>Photo Grid &amp; Contact Sheet Maker</image:title>
       <image:caption>Automated multi-photo grid collage &amp; print contact sheet builder</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -4480,7 +4480,7 @@
       <image:title>PDF Blank Page Auto-Remover</image:title>
       <image:caption>Automated blank-page luminance detector for clean feeder scans</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -4522,7 +4522,7 @@
       <image:title>Markdown to Clean HTML5 Converter</image:title>
       <image:caption>Sanitized CommonMark Markdown to production HTML5 compiler</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -4564,7 +4564,7 @@
       <image:title>XML to JSON Parser &amp; Converter</image:title>
       <image:caption>Attribute-preserving XML DOM to lightweight JSON parser</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -4606,7 +4606,7 @@
       <image:title>JSON to XML Generator</image:title>
       <image:caption>Structured JSON to well-formed escaped XML document generator</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -4648,7 +4648,7 @@
       <image:title>SVG to CSS Data URI Optimizer</image:title>
       <image:caption>UTF-8 percent-encoded SVG data URI eliminating Base64 bloat</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -4690,7 +4690,7 @@
       <image:title>Circle Avatar Cropper</image:title>
       <image:caption>Circular avatar alpha masking with crisp transparent corners</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -4732,7 +4732,7 @@
       <image:title>Image Pixelate &amp; Mosaic Censor</image:title>
       <image:caption>Nearest-neighbor mosaic pixelation for offline screenshot privacy</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -4774,7 +4774,7 @@
       <image:title>Photo Auto-Enhance &amp; Color Fix</image:title>
       <image:caption>Percentile histogram exposure balancing inside browser Canvas</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -4816,7 +4816,7 @@
       <image:title>Photo Vignette &amp; Focus Frame</image:title>
       <image:caption>Feathered cinematic vignette falloff for center-subject focus</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -4858,7 +4858,7 @@
       <image:title>Image Posterize &amp; Flat Art Tool</image:title>
       <image:caption>Flat RGB band posterization ready for stencils and SVG tracing</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -4900,7 +4900,7 @@
       <image:title>Reverse PDF Page Order</image:title>
       <image:caption>Vector-safe PDF page order reversal without re-rasterization</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -4942,7 +4942,7 @@
       <image:title>Extract Odd PDF Pages</image:title>
       <image:caption>Lossless odd-page extraction for manual duplex home printing</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -4984,7 +4984,7 @@
       <image:title>JSON Pretty Formatter &amp; Validator</image:title>
       <image:caption>Strict RFC 8259 JSON syntax validation and formatting in RAM</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -5026,7 +5026,7 @@
       <image:title>CSV to Markdown Table Converter</image:title>
       <image:caption>RFC-4180 CSV parser generating aligned Markdown tables offline</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -5068,7 +5068,7 @@
       <image:title>YAML to JSON Converter</image:title>
       <image:caption>Browser-local YAML config parser outputting strict valid JSON</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -5105,7 +5105,7 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://fixpdf.org/category/image-tools?lang=ro" />
     <xhtml:link rel="alternate" hreflang="tl" href="https://fixpdf.org/category/image-tools?lang=tl" />
     <xhtml:link rel="alternate" hreflang="sw" href="https://fixpdf.org/category/image-tools?lang=sw" />
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -5142,7 +5142,7 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://fixpdf.org/category/pdf-tools?lang=ro" />
     <xhtml:link rel="alternate" hreflang="tl" href="https://fixpdf.org/category/pdf-tools?lang=tl" />
     <xhtml:link rel="alternate" hreflang="sw" href="https://fixpdf.org/category/pdf-tools?lang=sw" />
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -5179,7 +5179,7 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://fixpdf.org/category/file-converters?lang=ro" />
     <xhtml:link rel="alternate" hreflang="tl" href="https://fixpdf.org/category/file-converters?lang=tl" />
     <xhtml:link rel="alternate" hreflang="sw" href="https://fixpdf.org/category/file-converters?lang=sw" />
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -5216,7 +5216,7 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://fixpdf.org/category/gif-video-tools?lang=ro" />
     <xhtml:link rel="alternate" hreflang="tl" href="https://fixpdf.org/category/gif-video-tools?lang=tl" />
     <xhtml:link rel="alternate" hreflang="sw" href="https://fixpdf.org/category/gif-video-tools?lang=sw" />
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -5253,7 +5253,7 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://fixpdf.org/category/privacy-tools?lang=ro" />
     <xhtml:link rel="alternate" hreflang="tl" href="https://fixpdf.org/category/privacy-tools?lang=tl" />
     <xhtml:link rel="alternate" hreflang="sw" href="https://fixpdf.org/category/privacy-tools?lang=sw" />
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -5290,7 +5290,7 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://fixpdf.org/category/design-tools?lang=ro" />
     <xhtml:link rel="alternate" hreflang="tl" href="https://fixpdf.org/category/design-tools?lang=tl" />
     <xhtml:link rel="alternate" hreflang="sw" href="https://fixpdf.org/category/design-tools?lang=sw" />
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -5327,8 +5327,50 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://fixpdf.org/category/developer-tools?lang=ro" />
     <xhtml:link rel="alternate" hreflang="tl" href="https://fixpdf.org/category/developer-tools?lang=tl" />
     <xhtml:link rel="alternate" hreflang="sw" href="https://fixpdf.org/category/developer-tools?lang=sw" />
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=sw</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=ur" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=id" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=vi" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=th" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=uk" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=fa" />
+    <xhtml:link rel="alternate" hreflang="he" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=he" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=ms" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=el" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=sv" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=cs" />
+    <xhtml:link rel="alternate" hreflang="ro" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=ro" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=tl" />
+    <xhtml:link rel="alternate" hreflang="sw" href="https://fixpdf.org/blog/compress-image-to-100kb-passport-visa-forms-guide?lang=sw" />
+    <image:image>
+      <image:loc>https://fixpdf.org/src/assets/images/fixpdf_editorial_compression_1795021174326.jpg</image:loc>
+      <image:title>How to Compress an Image to 100 KB for Visa, Exam, and Government Forms Without Blurry Text</image:title>
+      <image:caption>Figure 1: Binary-search quality tuning checks the highest acceptable quality at full resolution before falling back to proportional downscaling.</image:caption>
+    </image:image>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
@@ -14609,7 +14651,7 @@
       <image:title>Naveed Afzal — Founder &amp; Lead Software Engineer</image:title>
       <image:caption>Naveed Afzal in studio workspace building browser-local PDF and image tools</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
@@ -14646,7 +14688,7 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://fixpdf.org/privacy-center?lang=ro" />
     <xhtml:link rel="alternate" hreflang="tl" href="https://fixpdf.org/privacy-center?lang=tl" />
     <xhtml:link rel="alternate" hreflang="sw" href="https://fixpdf.org/privacy-center?lang=sw" />
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
@@ -14683,7 +14725,7 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://fixpdf.org/methodology?lang=ro" />
     <xhtml:link rel="alternate" hreflang="tl" href="https://fixpdf.org/methodology?lang=tl" />
     <xhtml:link rel="alternate" hreflang="sw" href="https://fixpdf.org/methodology?lang=sw" />
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -14725,7 +14767,7 @@
       <image:title>About fixpdf &amp; Founder Naveed Afzal</image:title>
       <image:caption>Naveed Afzal professional portrait in Paris office at fixpdf workstation</image:caption>
     </image:image>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
@@ -14762,7 +14804,7 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://fixpdf.org/privacy?lang=ro" />
     <xhtml:link rel="alternate" hreflang="tl" href="https://fixpdf.org/privacy?lang=tl" />
     <xhtml:link rel="alternate" hreflang="sw" href="https://fixpdf.org/privacy?lang=sw" />
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
@@ -14799,7 +14841,7 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://fixpdf.org/terms?lang=ro" />
     <xhtml:link rel="alternate" hreflang="tl" href="https://fixpdf.org/terms?lang=tl" />
     <xhtml:link rel="alternate" hreflang="sw" href="https://fixpdf.org/terms?lang=sw" />
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
@@ -14836,7 +14878,7 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://fixpdf.org/cookies?lang=ro" />
     <xhtml:link rel="alternate" hreflang="tl" href="https://fixpdf.org/cookies?lang=tl" />
     <xhtml:link rel="alternate" hreflang="sw" href="https://fixpdf.org/cookies?lang=sw" />
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
@@ -14873,7 +14915,7 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://fixpdf.org/disclaimer?lang=ro" />
     <xhtml:link rel="alternate" hreflang="tl" href="https://fixpdf.org/disclaimer?lang=tl" />
     <xhtml:link rel="alternate" hreflang="sw" href="https://fixpdf.org/disclaimer?lang=sw" />
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
@@ -14910,7 +14952,7 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://fixpdf.org/contact?lang=ro" />
     <xhtml:link rel="alternate" hreflang="tl" href="https://fixpdf.org/contact?lang=tl" />
     <xhtml:link rel="alternate" hreflang="sw" href="https://fixpdf.org/contact?lang=sw" />
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
@@ -14947,7 +14989,7 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://fixpdf.org/sitemap?lang=ro" />
     <xhtml:link rel="alternate" hreflang="tl" href="https://fixpdf.org/sitemap?lang=tl" />
     <xhtml:link rel="alternate" hreflang="sw" href="https://fixpdf.org/sitemap?lang=sw" />
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>

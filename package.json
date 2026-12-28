@@ -7,6 +7,8 @@
     "dev": "tsx server.ts",
     "generate:sitemaps": "node scripts/generate-sitemaps.mjs",
     "prerender:tools": "node scripts/prerender-tool-pages.mjs",
+    "indexnow": "node scripts/submit-indexnow.mjs",
+    "indexnow:dry-run": "node scripts/submit-indexnow.mjs --dry-run",
     "build": "vite build",
     "deploy": "npm run build && wrangler deploy",
     "preview": "vite preview",

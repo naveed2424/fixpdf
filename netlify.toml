@@ -81,6 +81,11 @@
   to = "/edit-pdf-text"
   status = 301
 
+[[redirects]]
+  from = "/edit-pdf-online"
+  to = "/edit-pdf-text"
+  status = 301
+
 # 3. Duplicate directory, plural path & alias 301 redirects (direct canonical targets avoid double hops)
 [[redirects]]
   from = "/tools"
@@ -203,3 +208,18 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/admin"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/404.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, follow"

@@ -338,13 +338,16 @@ export const Navbar: React.FC<NavbarProps> = ({
             {navT.audit}
           </button>
 
-          <button
-            onClick={onNavigateBlog}
-            className={`px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer whitespace-nowrap ${hasNavDict ? 'notranslate' : ''}`}
-            translate={hasNavDict ? 'no' : 'yes'}
+          <a
+            href="/blog"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigateBlog();
+            }}
+            className="px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer whitespace-nowrap font-semibold"
           >
-            {navT.guides}
-          </button>
+            Blog
+          </a>
 
           <button
             onClick={onNavigatePrivacyCenter}
@@ -667,16 +670,17 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               {navT.allDirectory}
             </button>
-            <button
-              onClick={() => {
+            <a
+              href="/blog"
+              onClick={(e) => {
+                e.preventDefault();
                 setMobileMenuOpen(false);
                 onNavigateBlog();
               }}
-              className={`block w-full py-1.5 text-left cursor-pointer ${hasNavDict ? 'notranslate' : ''}`}
-              translate={hasNavDict ? 'no' : 'yes'}
+              className="block w-full py-1.5 text-left font-semibold cursor-pointer"
             >
-              {navT.guides}
-            </button>
+              Blog &amp; Guides
+            </a>
             <button
               onClick={() => {
                 setMobileMenuOpen(false);

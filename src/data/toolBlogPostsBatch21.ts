@@ -64,7 +64,7 @@ export const WORKFLOW_LONGTAIL_BLOG_POSTS_21: BlogPost[] = [
     ],
     content: `
       <h2>1. Quick Answer: What Kind of PDF Editor Do You Actually Need?</h2>
-      <p><strong>Direct Answer:</strong> A reliable <strong>PDF editor</strong> matches the exact structure of your file: use a browser-local in-place text editor like <a href="/edit-pdf-text">fixpdf Edit PDF Text</a> to change typos in digital PDFs with zero server uploads, use <a href="/tool/pdf-sign">Fill &amp; Sign</a> for signatures and form overlays, run <a href="/tool/ocr-extract-text">OCR text extraction</a> for scanned paper documents, and upgrade to dedicated desktop publishing software when you need exact commercial font embedding or true certified redaction.</p>
+      <p><strong>Direct Answer:</strong> A reliable <strong>PDF editor</strong> matches the exact structure of your file: use a browser-local in-place text editor like <a href="/edit-pdf-text">fixpdf Edit PDF Text</a> to change typos in digital PDFs with zero server uploads, use <a href="/tool/fill-and-sign-pdf">Fill &amp; Sign</a> for signatures and form overlays, run <a href="/tool/ocr-extract-text">OCR text extraction</a> for scanned paper documents, and upgrade to dedicated desktop publishing software when you need exact commercial font embedding or true certified redaction.</p>
       <p>Most people across the United States, Canada, the UK, and Australia search for a “PDF editor” at an inconvenient moment—fixing a wrong start date on a resume, signing a residential lease, filling out an IRS W-9, shrinking a scanned packet below an upload limit, or combining three PDFs into one application email. The frustration starts when a “free editor” either refuses to change existing words, stamps a watermark across the final page, requires a credit card trial just to download, or asks you to upload a document carrying your Social Security number or bank routing details to an unknown server.</p>
 
       <nav aria-label="Table of contents" class="my-6 p-4 rounded-xl border border-slate-700/60 bg-slate-900/40 text-sm">
@@ -160,13 +160,13 @@ export const WORKFLOW_LONGTAIL_BLOG_POSTS_21: BlogPost[] = [
 
       <h3>Workflow B: Signing an HR Onboarding Packet, Lease, or Vendor Form</h3>
       <ol>
-        <li>If your packet arrives as separate files (offer letter + W-9 + direct deposit form), combine them first with <a href="/merge-pdf">Merge PDF</a> or remove blank/irrelevant sheets with <a href="/tool/pdf-delete-pages">Delete PDF Pages</a>.</li>
-        <li>Open <a href="/tool/pdf-sign">Sign PDF</a> to place typed names, dates, initials, and a clean drawn or uploaded signature.</li>
+        <li>If your packet arrives as separate files (offer letter + W-9 + direct deposit form), combine them first with <a href="/merge-pdf">Merge PDF</a> or remove blank/irrelevant sheets with <a href="/tool/delete-pdf-pages">Delete PDF Pages</a>.</li>
+        <li>Open <a href="/tool/fill-and-sign-pdf">Sign PDF</a> to place typed names, dates, initials, and a clean drawn or uploaded signature.</li>
         <li>Keep a flat, finalized copy after checking every required checkbox and date line.</li>
       </ol>
 
       <h3>Workflow C: Shrinking a Large Application Packet for Strict Upload Portals</h3>
-      <p>US university admissions, visa portals, insurance claims, and state agency forms frequently reject PDFs over 2 MB or even 500 KB. If your file is mostly scanned phone photos, run <a href="/tool/pdf-compress">Compress PDF</a> to downsample oversized raster images locally. If the document is 30 pages but the portal only requests pages 1–4, extract just those pages with <a href="/tool/pdf-split">Split PDF</a> first—trimming unnecessary pages always preserves sharper text than aggressive compression.</p>
+      <p>US university admissions, visa portals, insurance claims, and state agency forms frequently reject PDFs over 2 MB or even 500 KB. If your file is mostly scanned phone photos, run <a href="/tool/pdf-compress">Compress PDF</a> to downsample oversized raster images locally. If the document is 30 pages but the portal only requests pages 1–4, extract just those pages with <a href="/tool/split-pdf">Split PDF</a> first—trimming unnecessary pages preserves sharper text than aggressive compression.</p>
 
       <h3>Workflow D: Turning a Flat Scanned Contract Into Searchable Text</h3>
       <p>Run <a href="/tool/ocr-extract-text">OCR Text Extraction</a> to read text out of scanned pages or smartphone photos. Remember our transparency note on the <a href="/privacy-center">Privacy Center</a>: recognition runs locally in WebAssembly, though the browser downloads read-only language model data from a public CDN on first use unless already cached.</p>
