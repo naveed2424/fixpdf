@@ -32,3 +32,4 @@
 /terms-of-service               /terms                       301
 /cookie-policy                  /cookies                     301
 /contact-us                     /contact                     301
+/*                               /index.html                  200
