@@ -140,7 +140,7 @@ export function updatePageSeo(meta: PageSeoMetadata) {
       applicationCategory: meta.softwareApp.category || 'UtilitiesApplication',
       operatingSystem: 'All',
       browserRequirements: 'Requires HTML5 Canvas and JavaScript enabled.',
-      dateModified: meta.softwareApp.dateModified || '2026-12-28',
+      dateModified: meta.softwareApp.dateModified || '2026-12-29',
       url: canonicalUrl,
       image: socialImage,
       description: meta.softwareApp.description,

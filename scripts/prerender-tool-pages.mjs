@@ -7,7 +7,7 @@ const require = createRequire(import.meta.url);
 const rootDir = process.cwd();
 const distDir = path.resolve(rootDir, 'dist');
 const SITE_ORIGIN = 'https://fixpdf.org';
-const BUILD_MODIFIED_DATE = '2026-12-28';
+const BUILD_MODIFIED_DATE = '2026-12-29';
 
 function escapeHtml(str) {
   return String(str ?? '')
