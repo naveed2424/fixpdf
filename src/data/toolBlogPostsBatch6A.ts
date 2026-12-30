@@ -437,7 +437,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
       <p>Before sending large training decks to an office copier or external print shop, power users regularly combine <a href="/tool/pdf-2-up-handout">PDF 2-Up Handout</a> with complementary document cleaners on <strong>fixpdf.org</strong>:</p>
       <ul>
         <li><strong>Slash Color Toner Costs Further:</strong> Run your newly imposed 2-up deck through <a href="/tool/pdf-grayscale">PDF Grayscale Ink-Saver</a> (see our <a href="/blog/pdf-grayscale-converter-black-and-white-print-ink-saver-guide">grayscale toner-saving guide</a>) so slides with saturated blue gradients print cleanly on monochrome copiers without wasting color cartridges.</li>
-        <li><strong>Strip Blank Filler Pages First:</strong> Remove empty trailing scanner sheets before pairing pages side-by-side using <a href="/tool/pdf-blank-page-remover">Remove Blank PDF Pages</a> (covered in our <a href="/blog/pdf-blank-page-remover-clean-duplex-scans-contracts-locally-guide">duplex blank-page cleanup guide</a>).</li>
+        <li><strong>Strip Blank Filler Pages First:</strong> Remove empty trailing scanner sheets before pairing pages side-by-side using <a href="/tool/pdf-blank-page-remover">Remove Blank PDF Pages</a>.</li>
         <li><strong>Flatten Editable Annotations &amp; Stamp Reference Numbers:</strong> Lock fillable student form inputs via <a href="/tool/pdf-flatten">Flatten PDF Forms</a> or stamp clean legal discovery IDs using <a href="/tool/pdf-page-numberer">PDF Page &amp; Bates Numberer</a>.</li>
       </ul>
 
@@ -754,7 +754,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
       <h2>4. Connecting Round-Trip Publishing &amp; Documentation Workflows</h2>
       <p>Documentation teams on <strong>fixpdf.org</strong> combine HTML, Markdown, and PDF tools effortlessly in both directions:</p>
       <ul>
-        <li><strong>Need Printable Archival Copies Back From Web Markup?</strong> Pair directly with our <a href="/tool/html-to-pdf">HTML to PDF Clean Printer</a> or author portable documentation first in <a href="/tool/markdown-to-html">Markdown to HTML5</a> (detailed in our <a href="/blog/markdown-to-html-converter-gfm-tables-clean-semantic-html5-guide">Markdown to HTML5 guide</a>) and <a href="/tool/markdown-to-pdf">Markdown to PDF</a>.</li>
+        <li><strong>Need Printable Archival Copies Back From Web Markup?</strong> Pair directly with our <a href="/tool/html-to-pdf">HTML to PDF Clean Printer</a> or author portable documentation first in <a href="/tool/markdown-to-html">Markdown to HTML5</a> and <a href="/tool/markdown-to-pdf">Markdown to PDF</a>.</li>
         <li><strong>Need Structured API Feeds Instead of Web Pages?</strong> Extract page objects cleanly via <a href="/tool/pdf-to-json">PDF to JSON</a> or export financial columns via <a href="/tool/pdf-to-csv">PDF to CSV</a>.</li>
       </ul>
 

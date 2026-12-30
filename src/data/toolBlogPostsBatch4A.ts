@@ -249,7 +249,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
             <tr>
               <td class="p-3 font-bold text-white">WebP (Lossy / Lossless)</td>
               <td class="p-3 text-emerald-400">Full 8-bit Alpha</td>
-              <td class="p-3">Shopify, WooCommerce, blogs &amp; Core Web Vitals speedups (see <a href="/blog/avif-vs-webp-vs-png-2026-benchmark" class="text-emerald-400 underline">2026 Benchmark</a>)</td>
+              <td class="p-3">Shopify, WooCommerce, blogs &amp; Core Web Vitals speedups</td>
             </tr>
             <tr>
               <td class="p-3 font-bold text-white">AVIF (AV1 Still)</td>
@@ -278,7 +278,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
       <ul>
         <li><strong>Normalize Filenames Before Compression:</strong> Search crawlers reward descriptive, lowercase kebab-case filenames like <code>ergonomic-chair-emerald-front.webp</code> rather than raw camera counters like <code>IMG_8492.jpg</code>.</li>
         <li><strong>Watch Transparency Flattening on PNG-to-JPG Runs:</strong> Remember that JPEG cannot hold an alpha channel. Transparent PNG badges flattened to JPEG automatically composite onto solid white unless preserved as WebP or PNG.</li>
-        <li><strong>Combine Dimension Caps for Massive Megapixel Photos:</strong> A 24-megapixel camera JPEG converted straight to WebP still contains millions of unnecessary pixels on a 900px blog layout. Run oversized galleries through <a href="/tool/image-resize">Image Resizer</a> or <a href="/compress-image-to-100kb">Exact KB Compressor</a> (<a href="/blog/compress-image-to-exact-100kb-200kb-500kb-guide">read exact target guide</a>) for strict portal limits.</li>
+        <li><strong>Combine Dimension Caps for Massive Megapixel Photos:</strong> A 24-megapixel camera JPEG converted straight to WebP still contains millions of unnecessary pixels on a 900px blog layout. Run oversized galleries through <a href="/tool/image-resize">Image Resizer</a> or <a href="/compress-image-to-100kb">Exact KB Compressor</a> (<a href="/blog/compress-image-to-100kb-passport-visa-forms-guide">read exact target guide</a>) for strict portal limits.</li>
         <li><strong>Brand &amp; Protect Client Proofs Fast:</strong> Before sending preview batches in a ZIP, stamp visual ownership using <a href="/tool/image-watermark-overlay">Batch Image Watermark</a> or bundle finished catalog sheets cleanly with <a href="/tool/image-to-pdf">Images to PDF</a>.</li>
       </ul>
 

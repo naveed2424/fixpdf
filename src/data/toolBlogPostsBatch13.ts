@@ -263,7 +263,7 @@ export const WORKFLOW_LONGTAIL_BLOG_POSTS_13: BlogPost[] = [
       <p><strong>Direct Answer:</strong> Select multiple <code>.webp</code> files inside <a href="/tool/webp-to-png">fixpdf WebP to PNG Converter</a>, let parallel Web Workers decode all images inside your own browser RAM, and download the complete batch as a clean ZIP archive.</p>
       <ul>
         <li><strong>Need smaller PNG outputs afterward?</strong> Run exported PNGs through <a href="/optimization-studio">Image Optimization Studio</a> or <a href="/compress-image-to-100kb">Compress Image to 100KB</a> if a portal caps attachment size.</li>
-        <li><strong>Building website hero banners instead?</strong> Keep modern delivery small by encoding to <a href="/tool/png-to-avif">AVIF</a>—see our <a href="/blog/avif-vs-webp-vs-png-2026-benchmark">2026 AVIF vs WebP benchmark</a>.</li>
+        <li><strong>Building website hero banners instead?</strong> Keep modern delivery small by encoding to <a href="/tool/png-to-avif">AVIF</a>.</li>
       </ul>
     `,
     internalLinks: [
@@ -878,7 +878,7 @@ export const WORKFLOW_LONGTAIL_BLOG_POSTS_13: BlogPost[] = [
       <p><strong>Direct Answer:</strong> Crop tightly first, resize only if exact pixel limits apply, compress strictly under KB limits, and scrub smartphone EXIF coordinates before submitting.</p>
       <ul>
         <li><strong>Crop region locally:</strong> Frame cleanly in <a href="/tool/image-crop">Image Crop Tool</a>.</li>
-        <li><strong>Hit strict portal KB caps:</strong> Dial exact file size in <a href="/compress-image-to-100kb">Exact Size Image Compressor</a> or read <a href="/blog/compress-image-to-exact-100kb-200kb-500kb-guide">how exact-KB compression avoids blurry compression artifacts</a>.</li>
+        <li><strong>Hit strict portal KB caps:</strong> Dial exact file size in <a href="/compress-image-to-100kb">Exact Size Image Compressor</a> or read <a href="/blog/compress-image-to-100kb-passport-visa-forms-guide">how exact-KB compression avoids blurry compression artifacts</a>.</li>
         <li><strong>Erase hidden phone location data:</strong> Strip camera coordinates in <a href="/remove-image-metadata">Remove Image Metadata</a>.</li>
       </ul>
     `,

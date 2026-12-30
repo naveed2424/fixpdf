@@ -18,17 +18,11 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "readTime": "12 min read (2,450 words)",
     "guideCount": 26
   },
-  "pdf-to-svg": {
-    "slug": "convert-pdf-to-svg-vector-perfection",
-    "title": "Converting PDF to SVG Without Quality Loss: How Web Vector Parsers Render Infinite-Resolution Typography",
-    "readTime": "13 min read (2,340 words)",
-    "guideCount": 11
-  },
   "png-to-webp": {
-    "slug": "avif-vs-webp-vs-png-2026-benchmark",
-    "title": "AVIF vs WebP vs PNG in 2026: Definitive Compression Benchmarks, Core Web Vitals Impact & Browser Support",
-    "readTime": "14 min read (2,850 words)",
-    "guideCount": 30
+    "slug": "the-ultimate-online-image-converter-guide-webp-avif-speed",
+    "title": "The 2026 Online Image Converter Revolution: How Converting JPG & PNG to WebP and AVIF Slashes Web Payload by 78%",
+    "readTime": "12 min read",
+    "guideCount": 29
   },
   "jpg-to-png": {
     "slug": "jpg-to-png-stop-generation-loss-editing-guide",
@@ -127,10 +121,10 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "guideCount": 14
   },
   "crop-pdf-margins": {
-    "slug": "trimming-pdf-margins-white-space-optimize-ereaders-tablets-printing",
-    "title": "Trimming PDF Margins and White Space: Optimizing Digital Documents for E-Readers, Tablets, and Clean Printing",
-    "readTime": "13 min read (2,550 words)",
-    "guideCount": 14
+    "slug": "crop-pdf-margins-online-free-ereader-print-guide",
+    "title": "How to Crop PDF Margins Online Without Losing Vector Text Quality (Kindle, iPad & Print Guide)",
+    "readTime": "10 min read",
+    "guideCount": 1
   },
   "merge-pdf": {
     "slug": "combine-resume-and-cover-letter-into-one-pdf-free",
@@ -205,10 +199,10 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "guideCount": 6
   },
   "image-exif-stripper": {
-    "slug": "how-to-remove-gps-camera-metadata-from-photos-exif-privacy-guide",
-    "title": "How to Remove GPS and Camera Metadata from Photos Before Sharing Online: An Investigative Guide to EXIF Privacy",
-    "readTime": "14 min read (2,600 words)",
-    "guideCount": 5
+    "slug": "strip-home-gps-location-from-marketplace-and-listing-photos-offline",
+    "title": "How to Strip Home GPS Coordinates From Facebook Marketplace, Craigslist & eBay Photos Offline (Free)",
+    "readTime": "7 min read",
+    "guideCount": 4
   },
   "image-aspect-ratio-padder": {
     "slug": "image-aspect-ratio-padder-make-photo-square-without-cropping",
@@ -594,12 +588,6 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "readTime": "10 min read",
     "guideCount": 6
   },
-  "webp-to-avif": {
-    "slug": "webp-to-avif-converter-core-web-vitals-lcp-speed-guide",
-    "title": "WebP to AVIF Converter Guide: Upgrade Web Assets to AV1 Compression for Faster Core Web Vitals",
-    "readTime": "11 min read",
-    "guideCount": 11
-  },
   "avif-to-webp": {
     "slug": "avif-to-webp-converter-fix-cms-uploads-keep-transparency-guide",
     "title": "AVIF to WebP Converter Guide: Solve CMS & Editor Upload Errors Without Bloating Back to PNG",
@@ -618,27 +606,9 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "readTime": "7 min read",
     "guideCount": 5
   },
-  "image-round-corners": {
-    "slug": "round-corners-image-maker-transparent-png-avatars-screenshots-guide",
-    "title": "Rounded Corner Image Maker Guide: Create Smooth Anti-Aliased Alpha PNG Screenshots & Avatars",
-    "readTime": "9 min read",
-    "guideCount": 5
-  },
   "image-collage-grid": {
     "slug": "photo-grid-collage-contact-sheet-maker-aspect-safe-png-guide",
     "title": "Photo Grid & Contact Sheet Maker Guide: Combine Screenshots & Product Shots Into Balanced Matrices Without Cropping",
-    "readTime": "10 min read",
-    "guideCount": 6
-  },
-  "pdf-blank-page-remover": {
-    "slug": "pdf-blank-page-remover-clean-duplex-scans-contracts-locally-guide",
-    "title": "PDF Blank Page Remover Guide: Automatically Strip Empty Duplex Scanner Pages From Contracts & Books Locally",
-    "readTime": "11 min read",
-    "guideCount": 11
-  },
-  "markdown-to-html": {
-    "slug": "markdown-to-html-converter-gfm-tables-clean-semantic-html5-guide",
-    "title": "Markdown to HTML5 Converter Guide: Compile GitHub READMEs, Release Notes & LLM Answers Into Clean Offline Webpages",
     "readTime": "10 min read",
     "guideCount": 6
   },

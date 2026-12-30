@@ -398,7 +398,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
       <p>Yet PNG relies on lossless 1996 DEFLATE filtering—meaning every subtle alpha feathering gradient around a soft shadow stores bloated uncompressed bytes. By running heavy transparent graphics through <a href="/tool/png-to-avif">fixpdf PNG to AVIF Converter</a>, teams keep smooth alpha cutouts intact while stripping 70% to 90% of transmitted byte weight straight off Largest Contentful Paint (LCP).</p>
 
       <h2>2. Comparing PNG, WebP, and AVIF for Transparent Assets</h2>
-      <p>As documented in our broader <a href="/blog/avif-vs-webp-vs-png-2026-benchmark">2026 AVIF vs. WebP vs. PNG Benchmark</a>, each format carries specific engineering trade-offs:</p>
+      <p>Each modern web image format carries specific engineering trade-offs:</p>
       <div class="overflow-x-auto my-6">
         <table class="w-full text-left text-xs font-mono border border-slate-700 rounded-xl">
           <thead class="bg-slate-950 text-emerald-400">

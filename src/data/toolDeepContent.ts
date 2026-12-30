@@ -162,8 +162,6 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
     reviewerNote:
       'Verified against fixpdf converterEngine SVG serializer for transparent/white viewBox geometry and multi-page ZIP packaging.',
     relatedBlogSlugs: [
-      'convert-pdf-to-svg-vector-perfection',
-      'pdf-to-png-vs-webp-vs-svg-optimization-guide',
       'svg-vector-vs-png-qr-codes-print-contrast-guide'
     ],
     content: `
@@ -279,9 +277,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
     reviewerNote:
       'Benchmarked across transparent UI PNG captures and e-commerce product cutouts using fixpdf Canvas image/webp pipeline.',
     relatedBlogSlugs: [
-      'avif-vs-webp-vs-png-2026-benchmark',
-      'the-ultimate-online-image-converter-guide-webp-avif-speed',
-      'pdf-to-png-vs-webp-vs-svg-optimization-guide'
+      'the-ultimate-online-image-converter-guide-webp-avif-speed'
     ],
     content: `
       <h2>Why Modern Websites Replace Heavy PNGs with Google WebP</h2>
@@ -399,7 +395,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
     relatedBlogSlugs: [
       'jpg-to-png-stop-generation-loss-editing-guide',
       'how-to-make-a-png-transparent-online-zero-upload-guide',
-      'how-to-remove-gps-camera-metadata-from-photos-exif-privacy-guide'
+      'strip-home-gps-location-from-marketplace-and-listing-photos-offline'
     ],
     content: `
       <h2>Why Designers and Editors Convert JPG to PNG Before Editing</h2>

@@ -87,6 +87,8 @@ import imgAspectPadderHero from '../assets/images/aspect_padder_hero_17959557052
 import imgTxtPdfHero from '../assets/images/txt_pdf_hero_1795955706465.jpg';
 import imgWebpPdfHero from '../assets/images/webp_pdf_hero_1795955706557.jpg';
 import imgSharpenHeroNew from '../assets/images/img_sharpen_hero_1795955706673.jpg';
+import imgCropPdfHeroDesk from '../assets/images/crop_pdf_hero_desk_1798623041196.jpg';
+import imgCropPdfMarginsCompare from '../assets/images/crop_pdf_margins_compare_1798623041080.jpg';
 
 export const EDITORIAL_IMAGES = {
   compression: imgCompression,
@@ -180,5 +182,7 @@ export const EDITORIAL_IMAGES = {
   aspectPadderHero: imgAspectPadderHero,
   txtPdfHero: imgTxtPdfHero,
   webpPdfHero: imgWebpPdfHero,
-  imgSharpenHero: imgSharpenHeroNew
+  imgSharpenHero: imgSharpenHeroNew,
+  cropPdfHeroDesk: imgCropPdfHeroDesk,
+  cropPdfMarginsCompare: imgCropPdfMarginsCompare
 };

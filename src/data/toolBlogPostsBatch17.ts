@@ -824,7 +824,7 @@ export const WORKFLOW_LONGTAIL_BLOG_POSTS_17: BlogPost[] = [
     content: `
       <h2>1. How Do You Remove Hidden Home GPS Tags From Listing Photos Before Sending Them?</h2>
       <p><strong>Direct Answer:</strong> Drop your smartphone photos into <a href="/tool/image-exif-stripper">fixpdf EXIF Metadata &amp; Privacy Stripper</a> (or <a href="/remove-image-metadata">Remove Image Metadata</a>) to inspect hidden GPS/camera fields and download a freshly rebuilt clean image with zero uploads.</p>
-      <p>When selling a bicycle, laptop, car, or furniture piece online, buyers frequently ask for "extra photos by email or WhatsApp." Smartphone JPEGs routinely store exact latitude/longitude GPS coordinates pinpointing your living room or garage, alongside exact lens models and timestamps. Our <a href="/blog/how-to-remove-gps-camera-metadata-from-photos-exif-privacy-guide">EXIF privacy investigative guide</a> shows what hides inside raw camera headers and how client-side scrubbing removes it cleanly.</p>
+      <p>When selling a bicycle, laptop, car, or furniture piece online, buyers frequently ask for "extra photos by email or WhatsApp." Smartphone JPEGs routinely store exact latitude/longitude GPS coordinates pinpointing your living room or garage, alongside exact lens models and timestamps. Client-side scrubbing strips those hidden headers locally before you send the file.</p>
 
       <h2>2. Which Sharing Channels Preserve vs Strip Photo Metadata?</h2>
       <p><strong>Direct Answer:</strong> Never assume an app cleans your photos automatically—always scrub sensitive shots yourself before attaching or uploading.</p>
@@ -862,7 +862,6 @@ export const WORKFLOW_LONGTAIL_BLOG_POSTS_17: BlogPost[] = [
     `,
     internalLinks: [
       { anchor: 'Launch EXIF Metadata & Privacy Stripper', url: '/tool/image-exif-stripper', description: 'Inspect and erase hidden GPS and camera tags strictly inside browser RAM.' },
-      { anchor: 'EXIF Privacy Guide', url: '/blog/how-to-remove-gps-camera-metadata-from-photos-exif-privacy-guide', description: 'What GPS, lens, and software tags hide inside raw phone photos.' },
       { anchor: 'Remove Image Metadata', url: '/remove-image-metadata', description: 'One-click local EXIF cleaner with post-clean verification.' }
     ],
     externalSources: [
