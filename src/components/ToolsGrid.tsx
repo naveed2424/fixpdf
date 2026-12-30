@@ -255,7 +255,7 @@ export const ToolsGrid: React.FC<ToolsGridProps> = ({
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
               All Tools Directory
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+            <p className="text-xs text-[#2f2618] font-medium mt-0.5 tabular-nums">
               Showing {displayedTools.length} of {tools.length} utilities across 7 categories
               {effectiveQuery.trim() ? ` matching "${effectiveQuery.trim()}"` : ''}
             </p>
@@ -264,7 +264,7 @@ export const ToolsGrid: React.FC<ToolsGridProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center gap-3">
             {/* Inline Directory Search Bar */}
             <div className="relative flex items-center w-full sm:w-72">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 pointer-events-none" />
               <input
                 type="search"
                 value={effectiveQuery}
@@ -279,14 +279,14 @@ export const ToolsGrid: React.FC<ToolsGridProps> = ({
                 }}
                 placeholder="Filter directory (e.g. svg to png)..."
                 aria-label="Filter All Tools Directory"
-                className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 pl-8 pr-8 py-1.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500"
+                className="w-full rounded-lg border border-[#c2a25e] dark:border-slate-700 bg-white dark:bg-slate-900 pl-8 pr-8 py-1.5 text-xs text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus:border-[#064e3b]"
               />
               {effectiveQuery && (
                 <button
                   type="button"
                   onClick={() => setEffectiveQuery('')}
                   aria-label="Clear directory filter"
-                  className="absolute right-2 p-0.5 text-slate-400 hover:text-slate-200 cursor-pointer"
+                  className="absolute right-2 p-0.5 text-slate-500 hover:text-slate-900 cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -294,7 +294,7 @@ export const ToolsGrid: React.FC<ToolsGridProps> = ({
             </div>
 
             <div className="flex items-center gap-2 text-xs shrink-0">
-              <label htmlFor="tool-sort-select" className="text-slate-500 dark:text-slate-400 font-medium">
+              <label htmlFor="tool-sort-select" className="text-[#2f2618] font-semibold">
                 Sort:
               </label>
               <select
@@ -439,22 +439,22 @@ export const ToolsGrid: React.FC<ToolsGridProps> = ({
                 <div className="space-y-12">
                   {groupedCategorySections.map((section) => (
                     <div key={section.id} id={`category-group-${section.id}`} className="cv-section space-y-5">
-                      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
+                      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#d9c597]">
                         <div className="flex items-center gap-3">
                           <h3
-                            className={`text-lg sm:text-xl font-extrabold text-white ${hasCatDict ? 'notranslate' : ''}`}
+                            className={`text-lg sm:text-xl font-extrabold text-[#1f1b16] ${hasCatDict ? 'notranslate' : ''}`}
                             translate={hasCatDict ? 'no' : 'yes'}
                           >
                             {getLocalizedToolCategory(section.id, currentLang, section.name)}
                           </h3>
-                          <span className="text-xs font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-2.5 py-0.5 rounded-lg tabular-nums">
+                          <span className="text-xs font-mono text-emerald-800 bg-emerald-100/90 border border-emerald-600/30 px-2.5 py-0.5 rounded-lg tabular-nums">
                             {section.tools.length} tools
                           </span>
                         </div>
                         <button
                           type="button"
                           onClick={() => onSelectCategory(section.id)}
-                          className="text-xs font-mono text-sky-400 hover:text-emerald-300 inline-flex items-center gap-1 cursor-pointer"
+                          className="text-xs font-mono text-[#0b256b] hover:text-[#c026d3] font-semibold inline-flex items-center gap-1 cursor-pointer"
                         >
                           <span>Filter {section.name}</span>
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -477,11 +477,11 @@ export const ToolsGrid: React.FC<ToolsGridProps> = ({
             );
           })()
         ) : (
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-900/60 p-10 text-center space-y-3">
-            <p className="text-sm font-semibold text-white">
+          <div className="rounded-2xl border border-[#d9c597] bg-[#fffaf0]/95 p-10 text-center space-y-3">
+            <p className="text-sm font-semibold text-[#1f1b16]">
               No tools matched &ldquo;{effectiveQuery}&rdquo; in this category.
             </p>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#5a4d3a]">
               Try clearing your filter or switching to &ldquo;All Tools&rdquo; to search across all {tools.length} utilities.
             </p>
             <div className="flex items-center justify-center gap-3 pt-1">

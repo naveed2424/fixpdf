@@ -155,7 +155,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </>
               )}
             </h1>
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl mx-auto mb-4 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#2f2618] max-w-3xl mx-auto mb-4 leading-relaxed">
               {normLang === 'zh' ? (
                 <>
                   <strong className="text-slate-900 dark:text-white">fixpdf</strong> 提供 <strong className="text-slate-900 dark:text-white">119 款浏览器本地 PDF、图片、OCR 与开发工具</strong>——点击即可直接修改 PDF 原文，0 字节上传、免注册、无水印。
@@ -189,8 +189,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </>
         );
       })()}
-      <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mb-6">
-        Maintained by <strong className="text-slate-700 dark:text-slate-200">Naveed Afzal</strong> · Updated <time dateTime="2026-12-22">2026-12-22</time> · 0 Bytes Uploaded · Chrome, Safari, Firefox &amp; Edge
+      <p className="text-xs font-mono text-[#3a2e1d] font-medium mb-6">
+        Maintained by <strong className="text-[#16120c]">Naveed Afzal</strong> · Updated <time dateTime="2026-12-22">2026-12-22</time> · 0 Bytes Uploaded · Chrome, Safari, Firefox &amp; Edge
       </p>
 
       {/* Primary Multi-Format File Input */}
@@ -210,15 +210,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-900/90 hover:border-emerald-400 text-slate-200 cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#cbb68d] bg-[#fffaf0]/95 hover:border-emerald-700 text-[#1f1b16] cursor-pointer transition-colors shadow-xs"
             >
-              <UploadCloud className="w-3.5 h-3.5 text-emerald-400" />
+              <UploadCloud className="w-3.5 h-3.5 text-emerald-700" />
               <span>{normLang === 'zh' ? '上传图片 / SVG / HEIC 自动识别' : 'Have an image, SVG, GIF, or HEIC? Auto-detect tool'}</span>
             </button>
             <button
               type="button"
               onClick={() => onSelectToolSlug('edit-pdf-text')}
-              className="inline-flex items-center gap-1 text-sky-400 hover:text-sky-300 underline cursor-pointer"
+              className="inline-flex items-center gap-1 text-[#0b256b] hover:text-[#c026d3] underline font-semibold cursor-pointer"
             >
               <span>{normLang === 'zh' ? '查看编辑 PDF 使用指南与 FAQ' : 'Full PDF editor guide & FAQ'}</span>
               <ArrowRight className="w-3 h-3" />

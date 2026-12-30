@@ -55,8 +55,8 @@ function createAssetPathMap() {
 }
 
 const entrySource = `
-  import { generateMultiLocaleSitemaps, DEFAULT_SITE_URL } from './src/utils/sitemapGenerator';
-  export { generateMultiLocaleSitemaps, DEFAULT_SITE_URL };
+  import { generateMultiLocaleSitemaps, generateLlmsFullTxt, DEFAULT_SITE_URL } from './src/utils/sitemapGenerator';
+  export { generateMultiLocaleSitemaps, generateLlmsFullTxt, DEFAULT_SITE_URL };
 `;
 
 try {
@@ -92,7 +92,7 @@ try {
     ]
   });
 
-  const { generateMultiLocaleSitemaps, DEFAULT_SITE_URL } = require(tmpBundle);
+  const { generateMultiLocaleSitemaps, generateLlmsFullTxt, DEFAULT_SITE_URL } = require(tmpBundle);
   const baseUrl = process.env.SITE_URL || DEFAULT_SITE_URL;
   const bundle = generateMultiLocaleSitemaps({
     baseUrl,
@@ -116,8 +116,10 @@ try {
     fs.writeFileSync(path.join(outDir, item.filename), item.xml, 'utf8');
   }
 
+  fs.writeFileSync(path.join(outDir, 'llms-full.txt'), generateLlmsFullTxt(baseUrl), 'utf8');
+
   console.log(
-    `[sitemaps] Generated master sitemap.xml + ${bundle.localeCount} locale sitemaps (${bundle.perLocaleUrlCount} URLs/locale, ${bundle.locales[0]?.stats.imageCount ?? 0} images/locale, ${bundle.totalLocalizedUrls} total localized URLs) for ${bundle.baseUrl}`
+    `[sitemaps] Generated master sitemap.xml + ${bundle.localeCount} locale sitemaps + llms-full.txt (${bundle.perLocaleUrlCount} URLs/locale, ${bundle.locales[0]?.stats.imageCount ?? 0} images/locale, ${bundle.totalLocalizedUrls} total localized URLs) for ${bundle.baseUrl}`
   );
 } finally {
   if (fs.existsSync(tmpBundle)) {

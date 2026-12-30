@@ -28,6 +28,9 @@ export const MatrixBackground: React.FC = () => {
     let isScrolling = false;
     let needsTimeReset = false;
 
+    // Rich warm golden champagne canvas background
+    const BG_HEX = '#e5cb8f';
+
     const detectTier = () => {
       const w = window.innerWidth;
       const isCoarse =
@@ -36,45 +39,45 @@ export const MatrixBackground: React.FC = () => {
       if (w < 768) {
         return {
           tier: 'mobile' as const,
-          renderScale: 0.5,
-          colStep: 28,
-          fontSize: 11,
-          idleInterval: 1000 / 10, // 10 fps on phones
-          scrollInterval: 0, // pause completely while actively scrolling on phones
-          maxColumns: 12,
-          fadeFill: 'rgba(5, 8, 7, 0.2)',
-          speedMin: 0.72,
-          speedSpread: 0.85,
-          sparkleChance: 0.14
+          renderScale: 0.6,
+          colStep: 26,
+          fontSize: 13,
+          idleInterval: 1000 / 10,
+          scrollInterval: 0,
+          maxColumns: 15,
+          fadeFill: 'rgba(229, 203, 143, 0.18)',
+          speedMin: 0.4,
+          speedSpread: 0.45,
+          sparkleChance: 0.26
         };
       }
       if (isCoarse) {
         return {
           tier: 'tablet' as const,
-          renderScale: 0.7,
-          colStep: 34,
-          fontSize: 12,
-          idleInterval: 1000 / 16, // 16 fps on touch tablets
-          scrollInterval: 1000 / 4, // throttle to 4 fps during scroll
-          maxColumns: 28,
-          fadeFill: 'rgba(5, 8, 7, 0.17)',
-          speedMin: 0.75,
-          speedSpread: 1.05,
-          sparkleChance: 0.16
+          renderScale: 0.75,
+          colStep: 28,
+          fontSize: 14,
+          idleInterval: 1000 / 14,
+          scrollInterval: 1000 / 4,
+          maxColumns: 32,
+          fadeFill: 'rgba(229, 203, 143, 0.15)',
+          speedMin: 0.4,
+          speedSpread: 0.5,
+          sparkleChance: 0.28
         };
       }
       return {
         tier: 'desktop' as const,
         renderScale: 1,
         colStep: 22,
-        fontSize: 14,
-        idleInterval: 1000 / 32, // 32 fps on desktop
-        scrollInterval: 1000 / 12, // throttle to 12 fps during scroll
-        maxColumns: 64,
-        fadeFill: 'rgba(5, 8, 7, 0.14)',
-        speedMin: 0.7,
-        speedSpread: 1.35,
-        sparkleChance: 0.18
+        fontSize: 15,
+        idleInterval: 1000 / 24,
+        scrollInterval: 1000 / 10,
+        maxColumns: 68,
+        fadeFill: 'rgba(229, 203, 143, 0.12)',
+        speedMin: 0.38,
+        speedSpread: 0.55,
+        sparkleChance: 0.3
       };
     };
 
@@ -83,44 +86,35 @@ export const MatrixBackground: React.FC = () => {
     let height = 1;
     let colStep = config.colStep;
 
-    const chars = '0101101001ｦｱｳｴｵｶｷｹｺｻｼｽｾｿﾀﾂﾃﾅﾆﾇﾈﾊﾋﾎﾏﾐﾑﾒﾓﾔﾕﾗﾘﾜXYZ0123456789';
-    const toolKeywords = ['FIXPDF', 'WEBP', 'AVIF', 'PDF->PNG', 'EXIF_CLR', 'SVG_OPT', 'ZIP_PACK'];
+    const chars = '0123456789ABCDEFXYZｦｱｳｴｵｶｷｹｺｻｼｽｾｿﾀﾂﾃﾅﾆﾇﾈﾊﾋﾎﾏﾐﾑﾒﾓﾔﾕﾗﾘﾜ';
+    const toolKeywords = ['FIXPDF', 'WEBP', 'AVIF', 'PDF', 'PNG', 'SVG', 'OCR'];
 
-    // Precompute smooth multi-color falling palette (zero per-frame RGB string allocations):
-    // Crisp White -> Sparkling Blue -> Sparkling Yellow -> Rose Fuchsia -> repeat
-    const keyStops: { base: [number, number, number]; sparkle: [number, number, number] }[] = [
-      { base: [248, 250, 252], sparkle: [255, 255, 255] }, // Crisp White
-      { base: [56, 189, 248], sparkle: [224, 247, 255] },  // Sparkling Electric Blue
-      { base: [250, 204, 21], sparkle: [255, 253, 215] },  // Sparkling Gold Yellow
-      { base: [244, 63, 152], sparkle: [255, 224, 242] }   // Rose Fuchsia
+    // High-contrast jewel-tone palette crafted to POP clearly on warm golden champagne (#e5cb8f).
+    // No pale yellow or white text that washes out; shifts smoothly every 1 second (1000 ms).
+    const rainThemes: {
+      base: string;
+      secondary: string;
+      sparkle: string;
+      glint: string;
+    }[] = [
+      { base: '#061a52', secondary: '#0f3380', sparkle: '#1d4ed8', glint: '#fde047' }, // Dark Blue
+      { base: '#78350f', secondary: '#a16207', sparkle: '#b45309', glint: '#0b256b' }, // Deep Gold-Yellow
+      { base: '#701a75', secondary: '#a21caf', sparkle: '#c026d3', glint: '#111827' }, // Rich Fuchsia
+      { base: '#050505', secondary: '#1f2937', sparkle: '#374151', glint: '#d97706' }, // Jet Black
+      { base: '#064e3b', secondary: '#047857', sparkle: '#059669', glint: '#fde047' }, // Sparkling Green
+      { base: '#172554', secondary: '#1e40af', sparkle: '#2563eb', glint: '#e11d48' }, // Royal Sapphire
+      { base: '#831843', secondary: '#be185d', sparkle: '#db2777', glint: '#064e3b' }, // Vivid Magenta
+      { base: '#713f12', secondary: '#92400e', sparkle: '#ca8a04', glint: '#701a75' }, // Burnished Amber Gold
+      { base: '#134e4a', secondary: '#0f766e', sparkle: '#0d9488', glint: '#be185d' }, // Deep Emerald Teal
+      { base: '#881337', secondary: '#9f1239', sparkle: '#be123c', glint: '#1e3a8a' }  // Ruby Berry
     ];
-
-    const STEPS_PER_STOP = 6;
-    const TOTAL_STEPS = keyStops.length * STEPS_PER_STOP;
-    const lerp = (a: number, b: number, t: number) => Math.round(a + (b - a) * t);
-
-    const baseColors: string[] = [];
-    const sparkleColors: string[] = [];
-    for (let s = 0; s < TOTAL_STEPS; s++) {
-      const stopIdx = Math.floor(s / STEPS_PER_STOP);
-      const nextIdx = (stopIdx + 1) % keyStops.length;
-      const t = (s % STEPS_PER_STOP) / STEPS_PER_STOP;
-      const a = keyStops[stopIdx];
-      const b = keyStops[nextIdx];
-      baseColors.push(
-        `rgb(${lerp(a.base[0], b.base[0], t)}, ${lerp(a.base[1], b.base[1], t)}, ${lerp(a.base[2], b.base[2], t)})`
-      );
-      sparkleColors.push(
-        `rgb(${lerp(a.sparkle[0], b.sparkle[0], t)}, ${lerp(a.sparkle[1], b.sparkle[1], t)}, ${lerp(a.sparkle[2], b.sparkle[2], t)})`
-      );
-    }
 
     interface ColumnState {
       y: number;
       speed: number;
       word: string | null;
       wordIdx: number;
-      colorOffset: number;
+      accentOffset: number;
     }
 
     let columnStates: ColumnState[] = [];
@@ -133,19 +127,19 @@ export const MatrixBackground: React.FC = () => {
       const columns = Math.min(naturalColumns, config.maxColumns);
       colStep = width / columns;
 
-      ctx.fillStyle = '#050807';
+      ctx.fillStyle = BG_HEX;
       ctx.fillRect(0, 0, width, height);
-      ctx.font = `${config.fontSize}px "JetBrains Mono", Consolas, monospace`;
+      ctx.font = `700 ${config.fontSize}px "JetBrains Mono", Consolas, monospace`;
 
       columnStates = Array.from({ length: columns }, (_, i) => ({
-        y: Math.random() * -80,
+        y: Math.random() * -50 + Math.random() * (height / config.fontSize) * 0.4,
         speed: config.speedMin + Math.random() * config.speedSpread,
         word:
           Math.random() < (config.tier === 'mobile' ? 0.03 : 0.04)
             ? toolKeywords[Math.floor(Math.random() * toolKeywords.length)]
             : null,
         wordIdx: 0,
-        colorOffset: (i * 3) % TOTAL_STEPS
+        accentOffset: i % 3
       }));
     };
 
@@ -199,8 +193,10 @@ export const MatrixBackground: React.FC = () => {
       if (elapsed < activeInterval) return;
       lastTime = now - (elapsed % activeInterval);
 
-      // Slow global drift combined with each letter's vertical fall creates smooth shifting colors as letters drop
-      const timeShift = ((now - cycleStart) * 0.0028) % TOTAL_STEPS;
+      // Change the falling rain's active color palette every 1 second (1000 ms)
+      const secondTick = Math.floor((now - cycleStart) / 1000);
+      const theme = rainThemes[secondTick % rainThemes.length];
+      const partnerTheme = rainThemes[(secondTick + 3) % rainThemes.length];
 
       ctx.fillStyle = config.fadeFill;
       ctx.fillRect(0, 0, width, height);
@@ -216,32 +212,42 @@ export const MatrixBackground: React.FC = () => {
           ch = col.word[col.wordIdx++];
         } else {
           ch = chars[(Math.random() * chars.length) | 0];
-          if (Math.random() < 0.002) {
+          if (Math.random() < 0.003) {
             col.word = toolKeywords[(Math.random() * toolKeywords.length) | 0];
             col.wordIdx = 0;
           }
         }
 
-        // Color transitions smoothly through White -> Blue -> Yellow -> Rose Fuchsia as each letter falls down
-        const paletteIdx =
-          (((col.y * 0.55 + col.colorOffset + timeShift) | 0) % TOTAL_STEPS + TOTAL_STEPS) %
-          TOTAL_STEPS;
         const isSparkle = Math.random() < config.sparkleChance;
+        // Blend primary 1-second theme with harmonious partner accents across columns
+        const activeTheme = col.accentOffset === 2 ? partnerTheme : theme;
 
-        ctx.fillStyle = isSparkle ? sparkleColors[paletteIdx] : baseColors[paletteIdx];
+        if (isSparkle) {
+          ctx.fillStyle = activeTheme.sparkle;
+        } else if (col.accentOffset === 1) {
+          ctx.fillStyle = activeTheme.secondary;
+        } else {
+          ctx.fillStyle = activeTheme.base;
+        }
+
         ctx.fillText(ch, x, y);
 
-        // Occasional tiny sparkling glint (no shadowBlur, ultra-cheap 2x2 fillRect)
-        if (isSparkle && Math.random() < 0.35 && y > 0 && y < height) {
-          ctx.fillRect(x + fontSize * 0.55, y - fontSize * 0.65, 2, 2);
+        // Crisp twinkling sparkle glints around falling characters
+        if (isSparkle && Math.random() < 0.45 && y > 0 && y < height) {
+          ctx.fillStyle = activeTheme.glint;
+          ctx.fillRect(x + fontSize * 0.55, y - fontSize * 0.65, 2.5, 2.5);
+          if (Math.random() < 0.4) {
+            ctx.fillStyle = activeTheme.secondary;
+            ctx.fillRect(x + fontSize * 0.15, y - fontSize * 0.9, 2, 2);
+          }
         }
 
         col.y += col.speed;
 
-        if (y > height && Math.random() > 0.975) {
+        if (y > height && Math.random() > 0.972) {
           col.y = 0;
           col.speed = config.speedMin + Math.random() * config.speedSpread;
-          col.colorOffset = (Math.random() * TOTAL_STEPS) | 0;
+          col.accentOffset = (col.accentOffset + 1) % 3;
           col.word =
             Math.random() < (config.tier === 'mobile' ? 0.03 : 0.04)
               ? toolKeywords[(Math.random() * toolKeywords.length) | 0]
@@ -256,7 +262,7 @@ export const MatrixBackground: React.FC = () => {
       animationFrameId = requestAnimationFrame(draw);
     };
 
-    const delayMs = config.tier === 'mobile' ? 600 : config.tier === 'tablet' ? 400 : 250;
+    const delayMs = config.tier === 'mobile' ? 450 : config.tier === 'tablet' ? 320 : 180;
     const winWithIdle = window as Window & {
       requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
       cancelIdleCallback?: (id: number) => void;
@@ -264,7 +270,7 @@ export const MatrixBackground: React.FC = () => {
 
     startTimer = setTimeout(() => {
       if (typeof winWithIdle.requestIdleCallback === 'function') {
-        idleCallbackId = winWithIdle.requestIdleCallback(startLoop, { timeout: 600 });
+        idleCallbackId = winWithIdle.requestIdleCallback(startLoop, { timeout: 500 });
       } else {
         startLoop();
       }
@@ -293,7 +299,7 @@ export const MatrixBackground: React.FC = () => {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 w-full h-full z-0 opacity-35 md:opacity-45 contain-strict"
+      className="pointer-events-none fixed inset-0 w-full h-full z-0 opacity-70 md:opacity-80 contain-strict"
     />
   );
 };

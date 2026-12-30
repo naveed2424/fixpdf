@@ -131,13 +131,13 @@ const RouteLoadingFallback: React.FC = () => (
     data-route-loading="true"
     className="max-w-4xl mx-auto px-4 py-14 space-y-6 text-left"
   >
-    <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border border-emerald-500/30 bg-slate-900/90 text-xs font-mono text-emerald-400">
-      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+    <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border border-[#064e3b]/30 bg-[#f4e7c6]/95 text-xs font-mono text-[#064e3b] font-semibold">
+      <span className="w-2 h-2 rounded-full bg-[#064e3b] animate-pulse" />
       <span>Preparing fixpdf browser workspace...</span>
     </div>
-    <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 space-y-3">
-      <h2 className="text-lg font-bold text-white">fixpdf Browser-Local File &amp; PDF Engineering Suite</h2>
-      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+    <div className="rounded-2xl border border-[#c2a25e] bg-[#f4e7c6]/95 p-6 space-y-3 shadow-sm">
+      <h2 className="text-lg font-bold text-[#16120c]">fixpdf Browser-Local File &amp; PDF Engineering Suite</h2>
+      <p className="text-xs sm:text-sm text-[#2f2618] leading-relaxed">
         Every core conversion utility on fixpdf.org runs directly inside device RAM using HTML5 Canvas 2D, pdfjs-dist WebAssembly, pdf-lib, and background Web Workers so confidential PDFs, photos, and structured datasets stay private without external storage uploads.
       </p>
     </div>
@@ -431,7 +431,7 @@ export default function App() {
         article: {
           headline: 'fixpdf: 119 Free Browser-Local PDF & Image Utilities and Benchmarks',
           description:
-            `Browser-local media processing suite built by Naveed Afzal executing conversions inside device RAM with zero uploads, zero watermarks, and ${cachedBlogPosts?.length || 213} technical guides.`,
+            `Browser-local media processing suite built by Naveed Afzal executing conversions inside device RAM with zero uploads, zero watermarks, and ${cachedBlogPosts?.length || 211} technical guides.`,
           datePublished: '2026-10-01',
           dateModified: '2026-12-30',
           keywords: [
@@ -450,7 +450,7 @@ export default function App() {
           {
             question: 'How many free browser tools and guides are on fixpdf.org?',
             answer:
-              `fixpdf provides ${TOOLS_DATA.length} individual browser-local file tools paired with ${cachedBlogPosts?.length || 213} technical guides featuring format benchmarks, comparison tables, and troubleshooting FAQs.`
+              `fixpdf provides ${TOOLS_DATA.length} individual browser-local file tools paired with ${cachedBlogPosts?.length || 211} technical guides featuring format benchmarks, comparison tables, and troubleshooting FAQs.`
           },
           {
             question: 'Which formats shrink the fastest for Core Web Vitals on fixpdf?',
@@ -712,8 +712,8 @@ export default function App() {
     : null;
 
   return (
-    <div className="min-h-screen bg-[#050807] text-[#e0e6e3] relative selection:bg-emerald-500/30 selection:text-emerald-300">
-      {/* Classic Falling Matrix Digital Rain Background */}
+    <div className="min-h-screen bg-[#e5cb8f] text-[#16120c] relative selection:bg-[#701a75]/25 selection:text-[#061a52]">
+      {/* Sparkling Multi-Color Rain on Light Champagne Gold */}
       <MatrixBackground />
 
       <div className="relative z-10 flex flex-col min-h-screen">

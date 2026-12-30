@@ -165,7 +165,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header
       data-adsense-exclude="true"
-      className="sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 md:bg-white/95 md:dark:bg-slate-950/95 md:backdrop-blur-md"
+      className="sticky top-0 z-50 border-b border-[#c4a664] bg-[#ecd6a2] md:bg-[#ecd6a2]/92 md:backdrop-blur-md"
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 h-16">
         {/* Left Zone: Custom fixpdf Logo & Wordmark */}
@@ -605,7 +605,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
 
             {headerQuery.trim().length > 0 && (
-              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-900/70 divide-y divide-slate-800 max-h-60 overflow-y-auto">
+              <div className="rounded-xl border border-[#d9c597] bg-[#fffaf0] divide-y divide-[#e8d9b5] max-h-60 overflow-y-auto">
                 {topMatches.length > 0 ? (
                   topMatches.map((tool) => {
                     const localized = getLocalizedTool(tool, currentLang);
@@ -614,10 +614,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                         key={tool.id}
                         type="button"
                         onClick={() => handleToolClick(tool.slug)}
-                        className="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-left hover:bg-slate-800 cursor-pointer"
+                        className="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-left hover:bg-[#ecd6a2] cursor-pointer"
                       >
-                        <span className="font-semibold text-white truncate">{localized.name}</span>
-                        <span className="font-mono text-[11px] text-emerald-400 shrink-0">
+                        <span className="font-semibold text-[#1f1b16] truncate">{localized.name}</span>
+                        <span className="font-mono text-[11px] text-emerald-700 shrink-0">
                           {tool.fromFormat} → {tool.toFormat}
                         </span>
                       </button>

@@ -37,13 +37,13 @@ export const Footer: React.FC<FooterProps> = ({
   return (
     <footer
       data-adsense-exclude="true"
-      className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-600 dark:text-slate-400 pt-14 pb-12 px-4 sm:px-6 lg:px-8 text-xs"
+      className="border-t border-[#b99954] bg-[#dbc07f] text-[#2f2618] pt-14 pb-12 px-4 sm:px-6 lg:px-8 text-xs"
     >
       <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
         {/* Col 1: Brand */}
         <div className="col-span-2 lg:col-span-1 space-y-3">
           <FixPdfLogo size="sm" />
-          <p className={`text-xs text-slate-500 dark:text-slate-400 leading-relaxed ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
+          <p className={`text-xs text-[#3a2e1d] leading-relaxed ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
             {navT.footerTagline}
           </p>
           <div className={`pt-1 flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-medium ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
@@ -61,7 +61,7 @@ export const Footer: React.FC<FooterProps> = ({
               <ExternalLink className="w-3 h-3" />
             </a>
             <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1">
-              <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              <span className="block text-[10px] font-bold uppercase tracking-wider text-[#3f3422]">
                 Sister Sites
               </span>
               <a
@@ -269,7 +269,7 @@ export const Footer: React.FC<FooterProps> = ({
       </div>
 
       {/* Bottom Bar */}
-      <div className="max-w-7xl mx-auto pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+      <div className="max-w-7xl mx-auto pt-8 border-t border-[#b99954] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#3a2e1d]">
         <div>
           © {new Date().getFullYear()} fixpdf (fixpdf.org). Free Online File &amp; Image Tools.
         </div>

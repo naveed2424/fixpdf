@@ -448,14 +448,14 @@ function buildBlogPostHtml(baseTemplate, data, post) {
       : '';
 
   const bodyHtml = `<div id="root">
-      <main style="max-width:920px;margin:0 auto;padding:40px 20px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#e0e6e3;background:#050807;line-height:1.7;">
-        <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:18px;color:#94a3b8;">
-          <a href="/" style="color:#34d399;text-decoration:none;">fixpdf Home</a> / <a href="/blog" style="color:#34d399;text-decoration:none;">Blog</a> / <span>${escapeHtml(post.title)}</span>
+      <main style="max-width:920px;margin:0 auto;padding:40px 20px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1f1b16;background:#e5cb8f;line-height:1.7;">
+        <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:18px;color:#5a4d3a;">
+          <a href="/" style="color:#0b256b;text-decoration:none;">fixpdf Home</a> / <a href="/blog" style="color:#0b256b;text-decoration:none;">Blog</a> / <span>${escapeHtml(post.title)}</span>
         </nav>
         <article>
           <header style="margin-bottom:24px;">
-            <h1 style="font-size:32px;line-height:1.25;font-weight:800;margin:0 0 10px;color:#ffffff;">${escapeHtml(post.title)}</h1>
-            <p style="font-size:14px;color:#94a3b8;margin:0;">By ${escapeHtml(post.author?.name || 'Naveed Afzal')} · Published ${escapeHtml(post.publishedDate)} · ${escapeHtml(post.readTime || '8 min read')}</p>
+            <h1 style="font-size:32px;line-height:1.25;font-weight:800;margin:0 0 10px;color:#1f1b16;">${escapeHtml(post.title)}</h1>
+            <p style="font-size:14px;color:#5a4d3a;margin:0;">By ${escapeHtml(post.author?.name || 'Naveed Afzal')} · Published ${escapeHtml(post.publishedDate)} · ${escapeHtml(post.readTime || '8 min read')}</p>
           </header>
           <div>${post.content || ''}</div>
           ${faqHtml}
@@ -518,7 +518,7 @@ function buildBlogHubHtml(baseTemplate, data) {
   };
 
   const bodyHtml = `<div id="root">
-      <main style="max-width:960px;margin:0 auto;padding:40px 20px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#e0e6e3;background:#050807;line-height:1.6;">
+      <main style="max-width:960px;margin:0 auto;padding:40px 20px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1f1b16;background:#e5cb8f;line-height:1.6;">
         <h1>fixpdf Technical Guides &amp; Tutorials (${PRE_SEEDED_BLOG_POSTS.length})</h1>
         <p>${escapeHtml(description)}</p>
         <ul style="padding-left:20px;">
@@ -570,15 +570,15 @@ function buildCategoryHtml(baseTemplate, data, cat) {
   };
 
   const bodyHtml = `<div id="root">
-      <main style="max-width:960px;margin:0 auto;padding:40px 20px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#e0e6e3;background:#050807;line-height:1.6;">
-        <nav aria-label="Breadcrumb"><a href="/" style="color:#34d399;">fixpdf Home</a> / <span>${escapeHtml(cat.name)}</span></nav>
+      <main style="max-width:960px;margin:0 auto;padding:40px 20px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1f1b16;background:#e5cb8f;line-height:1.6;">
+        <nav aria-label="Breadcrumb"><a href="/" style="color:#0b256b;">fixpdf Home</a> / <span>${escapeHtml(cat.name)}</span></nav>
         <h1>${escapeHtml(cat.name)} (${catTools.length} Tools)</h1>
         <p>${escapeHtml(description)}</p>
         <ul style="padding-left:20px;">
           ${catTools
             .map((t) => {
               const href = DIRECT_TOOL_SLUGS.has(t.slug) ? `/${t.slug}` : `/tool/${t.slug}`;
-              return `<li style="margin-bottom:8px;"><a href="${escapeHtml(href)}" style="color:#34d399;font-weight:600;">${escapeHtml(t.name)}</a> — ${escapeHtml(t.shortDescription)}</li>`;
+              return `<li style="margin-bottom:8px;"><a href="${escapeHtml(href)}" style="color:#0b256b;font-weight:600;">${escapeHtml(t.name)}</a> — ${escapeHtml(t.shortDescription)}</li>`;
             })
             .join('\n          ')}
         </ul>
@@ -675,8 +675,8 @@ function buildCompanyPages(baseTemplate, data) {
       ]
     };
     const bodyHtml = `<div id="root">
-      <main style="max-width:900px;margin:0 auto;padding:40px 20px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#e0e6e3;background:#050807;line-height:1.6;">
-        <nav aria-label="Breadcrumb"><a href="/" style="color:#34d399;">fixpdf Home</a> / <span>${escapeHtml(page.h1)}</span></nav>
+      <main style="max-width:900px;margin:0 auto;padding:40px 20px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1f1b16;background:#e5cb8f;line-height:1.6;">
+        <nav aria-label="Breadcrumb"><a href="/" style="color:#0b256b;">fixpdf Home</a> / <span>${escapeHtml(page.h1)}</span></nav>
         <h1>${escapeHtml(page.h1)}</h1>
         <p>${escapeHtml(page.desc)}</p>
       </main>
@@ -704,10 +704,10 @@ function buildNotFoundHtml(baseTemplate) {
     omitCanonical: true,
     jsonLd: null,
     bodyHtml: `<div id="root">
-      <main style="max-width:760px;margin:0 auto;padding:64px 20px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#e0e6e3;background:#050807;line-height:1.6;">
+      <main style="max-width:760px;margin:0 auto;padding:64px 20px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1f1b16;background:#e5cb8f;line-height:1.6;">
         <h1>404 — Page Not Found</h1>
         <p>The page you requested does not exist on fixpdf.org.</p>
-        <p><a href="/" style="color:#34d399;font-weight:700;">Browse all fixpdf tools</a> · <a href="/blog" style="color:#34d399;font-weight:700;">Read guides</a></p>
+        <p><a href="/" style="color:#0b256b;font-weight:700;">Browse all fixpdf tools</a> · <a href="/blog" style="color:#0b256b;font-weight:700;">Read guides</a></p>
       </main>
     </div>`
   });

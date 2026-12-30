@@ -46,17 +46,17 @@ class GlobalErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#050807] text-[#e0e6e3] flex flex-col items-center justify-center p-6 text-center">
-          <div className="w-16 h-16 rounded-2xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 text-2xl font-mono mb-4">
+        <div className="min-h-screen bg-[#e5cb8f] text-[#16120c] flex flex-col items-center justify-center p-6 text-center">
+          <div className="w-16 h-16 rounded-2xl bg-[#1e3a8a]/10 border border-[#1e3a8a]/30 flex items-center justify-center text-[#1e3a8a] text-2xl font-mono mb-4">
             !
           </div>
-          <h1 className="text-xl font-bold text-white mb-2">Something went wrong</h1>
-          <p className="text-sm text-slate-400 max-w-md mb-6">
+          <h1 className="text-xl font-bold text-[#1f1b16] mb-2">Something went wrong</h1>
+          <p className="text-sm text-[#5a4d3a] max-w-md mb-6">
             An unexpected error occurred while rendering the page.
           </p>
           <button
             onClick={() => window.location.reload()}
-            className="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-black font-semibold text-sm transition-all"
+            className="px-5 py-2.5 rounded-xl bg-[#0b256b] hover:bg-[#1e3a8a] text-white font-semibold text-sm transition-all cursor-pointer"
           >
             Reload Page
           </button>
