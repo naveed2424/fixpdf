@@ -3,12 +3,14 @@ import React, { useId } from 'react';
 interface FixPdfLogoProps {
   size?: 'sm' | 'md' | 'lg';
   showWordmark?: boolean;
+  variant?: 'light' | 'dark';
   className?: string;
 }
 
 export const FixPdfLogo: React.FC<FixPdfLogoProps> = ({
   size = 'md',
   showWordmark = true,
+  variant = 'light',
   className = ''
 }) => {
   const uid = useId().replace(/:/g, '');
@@ -94,8 +96,8 @@ export const FixPdfLogo: React.FC<FixPdfLogoProps> = ({
 
       {showWordmark && (
         <span className={`font-extrabold tracking-tight leading-none ${textSize}`}>
-          <span className="text-slate-900 dark:text-white">fix</span>
-          <span className="text-emerald-600 dark:text-emerald-400">pdf</span>
+          <span className={variant === 'dark' ? 'text-white' : 'text-slate-900 dark:text-white'}>fix</span>
+          <span className={variant === 'dark' ? 'text-emerald-400' : 'text-emerald-600 dark:text-emerald-400'}>pdf</span>
         </span>
       )}
     </span>

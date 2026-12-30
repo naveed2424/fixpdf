@@ -165,7 +165,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header
       data-adsense-exclude="true"
-      className="sticky top-0 z-50 border-b border-[#c4a664] bg-[#ecd6a2] md:bg-[#ecd6a2]/92 md:backdrop-blur-md"
+      className="sticky top-0 z-50 border-b border-[#464c56] bg-[#2a2e35] md:bg-[#2a2e35]/96 md:backdrop-blur-md text-slate-100 shadow-md"
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 h-16">
         {/* Left Zone: Custom fixpdf Logo & Wordmark */}
@@ -174,18 +174,18 @@ export const Navbar: React.FC<NavbarProps> = ({
           aria-label="fixpdf home"
           className="flex items-center text-left hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
         >
-          <FixPdfLogo size="md" />
+          <FixPdfLogo size="md" variant="dark" />
         </button>
 
         {/* Center Zone: Single-Row Navigation */}
-        <nav className="hidden lg:flex items-center gap-0.5 text-xs font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap">
+        <nav className="hidden lg:flex items-center gap-0.5 text-xs font-semibold text-slate-100 whitespace-nowrap">
           <div className="relative">
             <button
               onClick={() => setToolsDropdownOpen(!toolsDropdownOpen)}
               className={`flex items-center gap-1 px-2.5 py-2 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                 toolsDropdownOpen
-                  ? 'bg-blue-600 text-white font-semibold'
-                  : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold'
+                  ? 'bg-amber-400 text-slate-950 font-bold'
+                  : 'hover:bg-white/10 hover:text-amber-300 text-white font-semibold'
               }`}
             >
               <span className={hasNavDict ? 'notranslate' : ''} translate={hasNavDict ? 'no' : 'yes'}>{navT.tools}</span>
@@ -316,7 +316,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             onClick={() => handleToolClick('smart-assistant')}
-            className={`px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer whitespace-nowrap ${hasNavDict ? 'notranslate' : ''}`}
+            className={`px-2.5 py-2 rounded-lg text-slate-100 hover:bg-white/10 hover:text-amber-300 transition-colors cursor-pointer whitespace-nowrap ${hasNavDict ? 'notranslate' : ''}`}
             translate={hasNavDict ? 'no' : 'yes'}
           >
             {navT.assistant}
@@ -324,7 +324,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             onClick={() => handleToolClick('optimization-studio')}
-            className={`px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer whitespace-nowrap ${hasNavDict ? 'notranslate' : ''}`}
+            className={`px-2.5 py-2 rounded-lg text-slate-100 hover:bg-white/10 hover:text-amber-300 transition-colors cursor-pointer whitespace-nowrap ${hasNavDict ? 'notranslate' : ''}`}
             translate={hasNavDict ? 'no' : 'yes'}
           >
             {navT.studio}
@@ -332,7 +332,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             onClick={() => handleToolClick('website-image-audit')}
-            className={`px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer whitespace-nowrap ${hasNavDict ? 'notranslate' : ''}`}
+            className={`px-2.5 py-2 rounded-lg text-slate-100 hover:bg-white/10 hover:text-amber-300 transition-colors cursor-pointer whitespace-nowrap ${hasNavDict ? 'notranslate' : ''}`}
             translate={hasNavDict ? 'no' : 'yes'}
           >
             {navT.audit}
@@ -344,23 +344,23 @@ export const Navbar: React.FC<NavbarProps> = ({
               e.preventDefault();
               onNavigateBlog();
             }}
-            className="px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer whitespace-nowrap font-semibold"
+            className="px-2.5 py-2 rounded-lg text-white hover:bg-white/10 hover:text-amber-300 transition-colors cursor-pointer whitespace-nowrap font-bold"
           >
             Blog
           </a>
 
           <button
             onClick={onNavigatePrivacyCenter}
-            className={`flex items-center gap-1 px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer whitespace-nowrap ${hasNavDict ? 'notranslate' : ''}`}
+            className={`flex items-center gap-1 px-2.5 py-2 rounded-lg text-slate-100 hover:bg-white/10 hover:text-amber-300 transition-colors cursor-pointer whitespace-nowrap ${hasNavDict ? 'notranslate' : ''}`}
             translate={hasNavDict ? 'no' : 'yes'}
           >
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
             <span>{navT.privacy}</span>
           </button>
 
           <button
             onClick={onNavigateMethodology}
-            className={`hidden xl:inline-flex px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer whitespace-nowrap ${hasNavDict ? 'notranslate' : ''}`}
+            className={`hidden xl:inline-flex px-2.5 py-2 rounded-lg text-slate-100 hover:bg-white/10 hover:text-amber-300 transition-colors cursor-pointer whitespace-nowrap ${hasNavDict ? 'notranslate' : ''}`}
             translate={hasNavDict ? 'no' : 'yes'}
           >
             {navT.diagnostics}
@@ -372,7 +372,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Desktop Global Search Combobox */}
           <div ref={searchContainerRef} className="relative hidden md:block w-56 lg:w-60 xl:w-72">
             <div className="relative flex items-center">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-slate-300 absolute left-3 pointer-events-none" />
               <input
                 ref={desktopSearchInputRef}
                 type="search"
@@ -388,7 +388,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }}
                 onKeyDown={handleSearchKeyDown}
                 placeholder={`Search ${TOOLS_DATA.length} tools (e.g. svg to png)`}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 pl-8 pr-12 py-1.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500 transition-colors"
+                className="w-full rounded-xl border border-[#525864] bg-[#1e2127] pl-8 pr-12 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 transition-colors"
               />
               {headerQuery ? (
                 <button
@@ -398,14 +398,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                     desktopSearchInputRef.current?.focus();
                   }}
                   aria-label="Clear search query"
-                  className="absolute right-2 p-1 text-slate-400 hover:text-slate-200 cursor-pointer"
+                  className="absolute right-2 p-1 text-slate-300 hover:text-white cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               ) : (
                 <kbd
                   title="Press / to focus search"
-                  className="hidden sm:inline-block absolute right-2.5 text-[10px] font-mono text-slate-400 border border-slate-300 dark:border-slate-700 rounded px-1.5 py-0.5 pointer-events-none"
+                  className="hidden sm:inline-block absolute right-2.5 text-[10px] font-mono text-slate-300 border border-[#5a616e] rounded px-1.5 py-0.5 pointer-events-none"
                 >
                   /
                 </kbd>
@@ -508,13 +508,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="relative">
             <button
               onClick={() => setLangMenuOpen(!langMenuOpen)}
-              className="flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-blue-400 hover:text-blue-600 dark:hover:text-sky-300 transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 rounded-xl border border-[#525864] bg-[#1e2127] px-2.5 py-1.5 text-xs font-medium text-slate-100 hover:border-amber-400 hover:text-amber-300 transition-colors cursor-pointer"
               aria-label="Select website language"
             >
-              <Globe className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400" />
+              <Globe className="w-3.5 h-3.5 text-amber-300" />
               <span className="hidden sm:inline font-semibold notranslate" translate="no">{activeLanguage.nativeName}</span>
               <span className="sm:hidden font-semibold notranslate" translate="no">{activeLanguage.code.toUpperCase()}</span>
-              <ChevronDown className="w-3 h-3 text-slate-400" />
+              <ChevronDown className="w-3 h-3 text-slate-300" />
             </button>
 
             {langMenuOpen && (
@@ -564,7 +564,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 cursor-pointer"
+            className="lg:hidden p-2 rounded-xl border border-[#525864] bg-[#1e2127] text-slate-100 hover:text-amber-300 cursor-pointer"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}

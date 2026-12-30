@@ -42,12 +42,12 @@ export const MatrixBackground: React.FC = () => {
           renderScale: 0.6,
           colStep: 26,
           fontSize: 13,
-          idleInterval: 1000 / 10,
+          idleInterval: 1000 / 8,
           scrollInterval: 0,
           maxColumns: 15,
-          fadeFill: 'rgba(229, 203, 143, 0.18)',
-          speedMin: 0.4,
-          speedSpread: 0.45,
+          fadeFill: 'rgba(229, 203, 143, 0.15)',
+          speedMin: 0.25,
+          speedSpread: 0.3,
           sparkleChance: 0.26
         };
       }
@@ -57,12 +57,12 @@ export const MatrixBackground: React.FC = () => {
           renderScale: 0.75,
           colStep: 28,
           fontSize: 14,
-          idleInterval: 1000 / 14,
+          idleInterval: 1000 / 12,
           scrollInterval: 1000 / 4,
           maxColumns: 32,
-          fadeFill: 'rgba(229, 203, 143, 0.15)',
-          speedMin: 0.4,
-          speedSpread: 0.5,
+          fadeFill: 'rgba(229, 203, 143, 0.13)',
+          speedMin: 0.25,
+          speedSpread: 0.32,
           sparkleChance: 0.28
         };
       }
@@ -71,12 +71,12 @@ export const MatrixBackground: React.FC = () => {
         renderScale: 1,
         colStep: 22,
         fontSize: 15,
-        idleInterval: 1000 / 24,
-        scrollInterval: 1000 / 10,
+        idleInterval: 1000 / 18,
+        scrollInterval: 1000 / 8,
         maxColumns: 68,
-        fadeFill: 'rgba(229, 203, 143, 0.12)',
-        speedMin: 0.38,
-        speedSpread: 0.55,
+        fadeFill: 'rgba(229, 203, 143, 0.1)',
+        speedMin: 0.24,
+        speedSpread: 0.34,
         sparkleChance: 0.3
       };
     };

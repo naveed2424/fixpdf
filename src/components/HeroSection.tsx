@@ -123,6 +123,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       data-adsense-exclude="true"
       className="relative pt-10 pb-10 px-4 sm:px-6 lg:px-8 text-center max-w-5xl mx-auto"
     >
+      <div className="rounded-2xl bg-[#2a2e35]/94 border border-[#4a505a] px-5 py-6 sm:px-8 sm:py-7 shadow-lg mb-7">
       {(() => {
         const activeCatMeta =
           activeCategory && activeCategory !== 'all'
@@ -131,38 +132,38 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         if (activeCatMeta) {
           return (
             <>
-              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4 leading-tight">
+              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
                 {activeCatMeta.name}{' '}
-                <span className="text-blue-600 dark:text-sky-400">({activeCatMeta.count} Browser Tools)</span>
+                <span className="text-amber-300">({activeCatMeta.count} Browser Tools)</span>
               </h1>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl mx-auto mb-3 leading-relaxed">
-                Browse <strong className="text-slate-900 dark:text-white">{activeCatMeta.count} zero-upload {activeCatMeta.name.toLowerCase()}</strong> running inside your browser memory with no account walls or watermarks.
+              <p className="text-sm sm:text-base text-slate-100 max-w-3xl mx-auto mb-3 leading-relaxed">
+                Browse <strong className="text-white">{activeCatMeta.count} zero-upload {activeCatMeta.name.toLowerCase()}</strong> running inside your browser memory with no account walls or watermarks.
               </p>
             </>
           );
         }
         return (
           <>
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4 leading-tight">
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
               {normLang === 'zh' ? (
                 <>
-                  免费在线 <span className="text-blue-600 dark:text-sky-400">PDF 文字编辑与图片工具</span>
+                  免费在线 <span className="text-amber-300">PDF 文字编辑与图片工具</span>
                 </>
               ) : (
                 <>
                   Online PDF Editor &amp; Image Tools{' '}
-                  <span className="text-blue-600 dark:text-sky-400">That Run in Your Browser</span>
+                  <span className="text-amber-300">That Run in Your Browser</span>
                 </>
               )}
             </h1>
-            <p className="text-sm sm:text-base text-[#2f2618] max-w-3xl mx-auto mb-4 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-100 max-w-3xl mx-auto mb-4 leading-relaxed">
               {normLang === 'zh' ? (
                 <>
-                  <strong className="text-slate-900 dark:text-white">fixpdf</strong> 提供 <strong className="text-slate-900 dark:text-white">119 款浏览器本地 PDF、图片、OCR 与开发工具</strong>——点击即可直接修改 PDF 原文，0 字节上传、免注册、无水印。
+                  <strong className="text-white">fixpdf</strong> 提供 <strong className="text-white">119 款浏览器本地 PDF、图片、OCR 与开发工具</strong>——点击即可直接修改 PDF 原文，0 字节上传、免注册、无水印。
                 </>
               ) : (
                 <>
-                  <strong className="text-slate-900 dark:text-white">fixpdf</strong> is a zero-upload browser workspace offering <strong className="text-slate-900 dark:text-white">119 free PDF, image, OCR, SVG, and developer tools</strong> — edit existing PDF text in place with no sign-up or watermarks.
+                  <strong className="text-white">fixpdf</strong> is a zero-upload browser workspace offering <strong className="text-white">119 free PDF, image, OCR, SVG, and developer tools</strong> — edit existing PDF text in place with no sign-up or watermarks.
                 </>
               )}
             </p>
@@ -180,7 +181,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <button
                   type="button"
                   onClick={onScrollToTools}
-                  className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/90 dark:bg-slate-900/90 hover:border-blue-400 text-slate-800 dark:text-slate-200 font-semibold text-xs sm:text-sm cursor-pointer transition-colors"
+                  className="px-4 py-2.5 rounded-xl border border-slate-400/70 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm cursor-pointer transition-colors"
                 >
                   {normLang === 'zh' ? '浏览全部 119 款工具' : 'Browse All 119 Tools'}
                 </button>
@@ -189,9 +190,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </>
         );
       })()}
-      <p className="text-xs font-mono text-[#3a2e1d] font-medium mb-6">
-        Maintained by <strong className="text-[#16120c]">Naveed Afzal</strong> · Updated <time dateTime="2026-12-22">2026-12-22</time> · 0 Bytes Uploaded · Chrome, Safari, Firefox &amp; Edge
+      <p className="text-xs font-mono text-slate-200 font-medium">
+        Maintained by <strong className="text-amber-300">Naveed Afzal</strong> · Updated <time dateTime="2026-12-22">2026-12-22</time> · 0 Bytes Uploaded · Chrome, Safari, Firefox &amp; Edge
       </p>
+      </div>
 
       {/* Primary Multi-Format File Input */}
       <input

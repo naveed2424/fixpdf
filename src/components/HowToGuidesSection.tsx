@@ -125,16 +125,16 @@ export const HowToGuidesSection: React.FC<HowToGuidesSectionProps> = ({
   return (
     <section className="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-200 dark:border-slate-800 space-y-14">
       <div>
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-1.5 font-mono text-xs text-blue-600 dark:text-sky-400 mb-2 uppercase tracking-wider font-bold">
+        <div className="text-center mb-10 rounded-2xl bg-[#2a2e35]/94 border border-[#4a505a] px-6 py-6 shadow-md max-w-4xl mx-auto">
+          <div className="inline-flex items-center gap-1.5 font-mono text-xs text-amber-300 mb-2 uppercase tracking-wider font-bold">
             <BookOpen className="w-4 h-4" />
             <span>Educational Workflows &amp; Guides</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
             {t('howToTitle')}
           </h2>
-          <p className="text-sm text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mt-2 leading-relaxed">
-            <strong className="text-slate-900 dark:text-white">Direct Answer:</strong> Select any guide below to convert PDFs, compress images to exact byte budgets, strip camera GPS metadata, or build print-ready bundles locally in your browser — {t('howToSubtitle')}
+          <p className="text-sm text-slate-100 max-w-2xl mx-auto mt-2 leading-relaxed">
+            <strong className="text-white">Direct Answer:</strong> Select any guide below to convert PDFs, compress images to exact byte budgets, strip camera GPS metadata, or build print-ready bundles locally in your browser — {t('howToSubtitle')}
           </p>
         </div>
 

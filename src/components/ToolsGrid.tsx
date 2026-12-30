@@ -250,12 +250,12 @@ export const ToolsGrid: React.FC<ToolsGridProps> = ({
 
       {/* All Tools Directory */}
       <div>
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5 rounded-2xl bg-[#2a2e35]/94 border border-[#4a505a] px-5 py-4 shadow-md">
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+            <h2 className="text-xl sm:text-2xl font-bold text-white">
               All Tools Directory
             </h2>
-            <p className="text-xs text-[#2f2618] font-medium mt-0.5 tabular-nums">
+            <p className="text-xs text-slate-200 font-medium mt-0.5 tabular-nums">
               Showing {displayedTools.length} of {tools.length} utilities across 7 categories
               {effectiveQuery.trim() ? ` matching "${effectiveQuery.trim()}"` : ''}
             </p>
@@ -264,7 +264,7 @@ export const ToolsGrid: React.FC<ToolsGridProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center gap-3">
             {/* Inline Directory Search Bar */}
             <div className="relative flex items-center w-full sm:w-72">
-              <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-slate-300 absolute left-3 pointer-events-none" />
               <input
                 type="search"
                 value={effectiveQuery}
@@ -279,14 +279,14 @@ export const ToolsGrid: React.FC<ToolsGridProps> = ({
                 }}
                 placeholder="Filter directory (e.g. svg to png)..."
                 aria-label="Filter All Tools Directory"
-                className="w-full rounded-lg border border-[#c2a25e] dark:border-slate-700 bg-white dark:bg-slate-900 pl-8 pr-8 py-1.5 text-xs text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus:border-[#064e3b]"
+                className="w-full rounded-lg border border-[#525864] bg-[#1e2127] pl-8 pr-8 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400"
               />
               {effectiveQuery && (
                 <button
                   type="button"
                   onClick={() => setEffectiveQuery('')}
                   aria-label="Clear directory filter"
-                  className="absolute right-2 p-0.5 text-slate-500 hover:text-slate-900 cursor-pointer"
+                  className="absolute right-2 p-0.5 text-slate-300 hover:text-white cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -294,14 +294,14 @@ export const ToolsGrid: React.FC<ToolsGridProps> = ({
             </div>
 
             <div className="flex items-center gap-2 text-xs shrink-0">
-              <label htmlFor="tool-sort-select" className="text-[#2f2618] font-semibold">
+              <label htmlFor="tool-sort-select" className="text-slate-200 font-semibold">
                 Sort:
               </label>
               <select
                 id="tool-sort-select"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as 'category' | 'recommended' | 'az')}
-                className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-slate-800 dark:text-slate-200 font-medium focus:outline-none focus:border-blue-500"
+                className="rounded-lg border border-[#525864] bg-[#1e2127] px-3 py-1.5 text-white font-medium focus:outline-none focus:border-amber-400"
               >
                 <option value="category">Grouped by Category (7)</option>
                 <option value="recommended">Recommended First</option>
