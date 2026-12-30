@@ -37,16 +37,16 @@ export const Footer: React.FC<FooterProps> = ({
   return (
     <footer
       data-adsense-exclude="true"
-      className="border-t border-[#b99954] bg-[#dbc07f] text-[#2f2618] pt-14 pb-12 px-4 sm:px-6 lg:px-8 text-xs"
+      className="border-t border-[#2c6e58] bg-[#0a291f] text-emerald-100 pt-14 pb-12 px-4 sm:px-6 lg:px-8 text-xs"
     >
       <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
         {/* Col 1: Brand */}
         <div className="col-span-2 lg:col-span-1 space-y-3">
-          <FixPdfLogo size="sm" />
-          <p className={`text-xs text-[#3a2e1d] leading-relaxed ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
+          <FixPdfLogo size="sm" variant="dark" />
+          <p className={`text-xs text-emerald-100/85 leading-relaxed ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
             {navT.footerTagline}
           </p>
-          <div className={`pt-1 flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-medium ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
+          <div className={`pt-1 flex items-center gap-2 text-emerald-300 text-xs font-medium ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
             <ShieldCheck className="w-4 h-4 shrink-0" />
             <span>{navT.browserLocal}</span>
           </div>
@@ -55,20 +55,20 @@ export const Footer: React.FC<FooterProps> = ({
               href="https://fixpdf.org/"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs text-blue-600 dark:text-sky-400 font-semibold hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs text-amber-300 font-semibold hover:underline"
             >
               <span>fixpdf.org</span>
               <ExternalLink className="w-3 h-3" />
             </a>
-            <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1">
-              <span className="block text-[10px] font-bold uppercase tracking-wider text-[#3f3422]">
+            <div className="pt-2 border-t border-[#235746] space-y-1">
+              <span className="block text-[10px] font-bold uppercase tracking-wider text-emerald-200/80">
                 Sister Sites
               </span>
               <a
                 href="https://naviseo.org/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1 text-[11px] text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-sky-400 hover:underline"
+                className="flex items-center gap-1 text-[11px] text-emerald-100 hover:text-amber-300 hover:underline"
               >
                 <span>naviseo.org</span>
                 <ExternalLink className="w-2.5 h-2.5" />
@@ -77,7 +77,7 @@ export const Footer: React.FC<FooterProps> = ({
                 href="https://2qrcode.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1 text-[11px] text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-sky-400 hover:underline"
+                className="flex items-center gap-1 text-[11px] text-emerald-100 hover:text-amber-300 hover:underline"
               >
                 <span>2qrcode.com</span>
                 <ExternalLink className="w-2.5 h-2.5" />
@@ -88,7 +88,7 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Col 2: Signature & Creator Tools */}
         <div>
-          <h4 className={`text-slate-900 dark:text-white font-bold mb-3 uppercase tracking-wider text-[11px] ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
+          <h4 className={`text-white font-bold mb-3 uppercase tracking-wider text-[11px] ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
             {navT.signatureHeading}
           </h4>
           <ul className="space-y-2">
@@ -105,7 +105,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <li key={item.id}>
                   <button
                     onClick={() => found && onSelectTool(found)}
-                    className="hover:text-blue-600 dark:hover:text-sky-400 transition-colors text-left cursor-pointer"
+                    className="hover:text-amber-300 transition-colors text-left cursor-pointer"
                   >
                     {item.name}
                   </button>
@@ -117,7 +117,7 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Col 3: PDF & Converters */}
         <div>
-          <h4 className={`text-slate-900 dark:text-white font-bold mb-3 uppercase tracking-wider text-[11px] ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
+          <h4 className={`text-white font-bold mb-3 uppercase tracking-wider text-[11px] ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
             {navT.pdfConvertersHeading}
           </h4>
           <ul className="space-y-2">
@@ -134,7 +134,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <li key={item.id}>
                   <button
                     onClick={() => found && onSelectTool(found)}
-                    className="hover:text-blue-600 dark:hover:text-sky-400 transition-colors text-left cursor-pointer"
+                    className="hover:text-amber-300 transition-colors text-left cursor-pointer"
                   >
                     {item.name}
                   </button>
@@ -146,14 +146,14 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Col 4: Trust & Policies */}
         <div>
-          <h4 className={`text-slate-900 dark:text-white font-bold mb-3 uppercase tracking-wider text-[11px] ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
+          <h4 className={`text-white font-bold mb-3 uppercase tracking-wider text-[11px] ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
             {navT.trustPolicies}
           </h4>
           <ul className="space-y-2">
             <li>
               <button
                 onClick={() => onNavigateCompanyPage('privacy-center')}
-                className="hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer text-left font-semibold text-emerald-700 dark:text-emerald-400"
+                className="hover:text-amber-300 transition-colors cursor-pointer text-left font-semibold text-emerald-300"
               >
                 Privacy Center
               </button>
@@ -161,7 +161,7 @@ export const Footer: React.FC<FooterProps> = ({
             <li>
               <button
                 onClick={onNavigateMethodology}
-                className="hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer text-left"
+                className="hover:text-amber-300 transition-colors cursor-pointer text-left"
               >
                 Diagnostics &amp; Methodology
               </button>
@@ -173,7 +173,7 @@ export const Footer: React.FC<FooterProps> = ({
                   e.preventDefault();
                   onNavigateBlog();
                 }}
-                className="hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer text-left font-semibold"
+                className="hover:text-amber-300 transition-colors cursor-pointer text-left font-semibold"
               >
                 Blog &amp; Guides
               </a>
@@ -181,7 +181,7 @@ export const Footer: React.FC<FooterProps> = ({
             <li>
               <button
                 onClick={() => onNavigateCompanyPage('about')}
-                className="hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer text-left"
+                className="hover:text-amber-300 transition-colors cursor-pointer text-left"
               >
                 About fixpdf
               </button>
@@ -189,7 +189,7 @@ export const Footer: React.FC<FooterProps> = ({
             <li>
               <button
                 onClick={() => onNavigateCompanyPage('portfolio')}
-                className="hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer text-left"
+                className="hover:text-amber-300 transition-colors cursor-pointer text-left"
               >
                 Founder Portfolio
               </button>
@@ -197,7 +197,7 @@ export const Footer: React.FC<FooterProps> = ({
             <li>
               <button
                 onClick={() => onNavigateCompanyPage('privacy')}
-                className="hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer text-left"
+                className="hover:text-amber-300 transition-colors cursor-pointer text-left"
               >
                 Privacy Policy
               </button>
@@ -205,7 +205,7 @@ export const Footer: React.FC<FooterProps> = ({
             <li>
               <button
                 onClick={() => onNavigateCompanyPage('cookies')}
-                className="hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer text-left"
+                className="hover:text-amber-300 transition-colors cursor-pointer text-left"
               >
                 Cookie Policy
               </button>
@@ -213,7 +213,7 @@ export const Footer: React.FC<FooterProps> = ({
             <li>
               <button
                 onClick={() => onNavigateCompanyPage('disclaimer')}
-                className="hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer text-left"
+                className="hover:text-amber-300 transition-colors cursor-pointer text-left"
               >
                 Disclaimer
               </button>
@@ -221,7 +221,7 @@ export const Footer: React.FC<FooterProps> = ({
             <li>
               <button
                 onClick={() => onNavigateCompanyPage('terms')}
-                className="hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer text-left"
+                className="hover:text-amber-300 transition-colors cursor-pointer text-left"
               >
                 Terms of Service
               </button>
@@ -229,7 +229,7 @@ export const Footer: React.FC<FooterProps> = ({
             <li>
               <button
                 onClick={() => onNavigateCompanyPage('contact')}
-                className="hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer text-left"
+                className="hover:text-amber-300 transition-colors cursor-pointer text-left"
               >
                 Contact Support
               </button>
@@ -237,7 +237,7 @@ export const Footer: React.FC<FooterProps> = ({
             <li>
               <button
                 onClick={() => onNavigateCompanyPage('sitemap')}
-                className="hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer text-left"
+                className="hover:text-amber-300 transition-colors cursor-pointer text-left"
               >
                 HTML Sitemap
               </button>
@@ -247,7 +247,7 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Col 5: Global Languages */}
         <div className="col-span-2 md:col-span-1">
-          <h4 className={`text-slate-900 dark:text-white font-bold mb-3 uppercase tracking-wider text-[11px] ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
+          <h4 className={`text-white font-bold mb-3 uppercase tracking-wider text-[11px] ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
             {navT.languages}
           </h4>
           <ul className="space-y-1.5 grid grid-cols-2 gap-x-2">
@@ -255,8 +255,8 @@ export const Footer: React.FC<FooterProps> = ({
               <li key={l.code}>
                 <button
                   onClick={() => onSelectLang(l.code)}
-                  className={`hover:text-blue-600 dark:hover:text-sky-400 transition-colors text-left cursor-pointer notranslate ${
-                    normLang === l.code ? 'text-blue-600 dark:text-sky-400 font-bold' : ''
+                  className={`hover:text-amber-300 transition-colors text-left cursor-pointer notranslate ${
+                    normLang === l.code ? 'text-amber-300 font-bold' : ''
                   }`}
                   translate="no"
                 >
@@ -269,44 +269,44 @@ export const Footer: React.FC<FooterProps> = ({
       </div>
 
       {/* Bottom Bar */}
-      <div className="max-w-7xl mx-auto pt-8 border-t border-[#b99954] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#3a2e1d]">
+      <div className="max-w-7xl mx-auto pt-8 border-t border-[#2c6e58] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-emerald-100/80">
         <div>
           © {new Date().getFullYear()} fixpdf (fixpdf.org). Free Online File &amp; Image Tools.
         </div>
         <div className="flex flex-wrap items-center gap-4">
           <button
             onClick={() => onNavigateCompanyPage('privacy')}
-            className="hover:text-blue-600 dark:hover:text-sky-400 underline cursor-pointer"
+            className="hover:text-amber-300 underline cursor-pointer"
           >
             Privacy Policy
           </button>
           <span>·</span>
           <button
             onClick={() => onNavigateCompanyPage('disclaimer')}
-            className="hover:text-blue-600 dark:hover:text-sky-400 underline cursor-pointer"
+            className="hover:text-amber-300 underline cursor-pointer"
           >
             Disclaimer
           </button>
           <span>·</span>
           <button
             onClick={() => onNavigateCompanyPage('terms')}
-            className="hover:text-blue-600 dark:hover:text-sky-400 underline cursor-pointer"
+            className="hover:text-amber-300 underline cursor-pointer"
           >
             Terms
           </button>
           <span>·</span>
           <button
             onClick={onOpenCookieSettings}
-            className="hover:text-blue-600 dark:hover:text-sky-400 underline cursor-pointer"
+            className="hover:text-amber-300 underline cursor-pointer"
           >
             Cookie Settings
           </button>
           <span>·</span>
-          <a href="/sitemap.xml" target="_blank" rel="noreferrer" className="hover:text-blue-600 dark:hover:text-sky-400 underline">
+          <a href="/sitemap.xml" target="_blank" rel="noreferrer" className="hover:text-amber-300 underline">
             XML Sitemap
           </a>
           <span>·</span>
-          <a href="/ads.txt" target="_blank" rel="noreferrer" className="hover:text-blue-600 dark:hover:text-sky-400 underline">
+          <a href="/ads.txt" target="_blank" rel="noreferrer" className="hover:text-amber-300 underline">
             ads.txt
           </a>
         </div>

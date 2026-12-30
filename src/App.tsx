@@ -131,13 +131,13 @@ const RouteLoadingFallback: React.FC = () => (
     data-route-loading="true"
     className="max-w-4xl mx-auto px-4 py-14 space-y-6 text-left"
   >
-    <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border border-[#064e3b]/30 bg-[#f4e7c6]/95 text-xs font-mono text-[#064e3b] font-semibold">
-      <span className="w-2 h-2 rounded-full bg-[#064e3b] animate-pulse" />
+    <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border border-emerald-400/40 bg-[#0b2f24]/95 text-xs font-mono text-emerald-300 font-semibold">
+      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
       <span>Preparing fixpdf browser workspace...</span>
     </div>
-    <div className="rounded-2xl border border-[#c2a25e] bg-[#f4e7c6]/95 p-6 space-y-3 shadow-sm">
-      <h2 className="text-lg font-bold text-[#16120c]">fixpdf Browser-Local File &amp; PDF Engineering Suite</h2>
-      <p className="text-xs sm:text-sm text-[#2f2618] leading-relaxed">
+    <div className="rounded-2xl border border-[#2c6e58] bg-[#0b2f24]/95 p-6 space-y-3 shadow-md">
+      <h2 className="text-lg font-bold text-white">fixpdf Browser-Local File &amp; PDF Engineering Suite</h2>
+      <p className="text-xs sm:text-sm text-emerald-100 leading-relaxed">
         Every core conversion utility on fixpdf.org runs directly inside device RAM using HTML5 Canvas 2D, pdfjs-dist WebAssembly, pdf-lib, and background Web Workers so confidential PDFs, photos, and structured datasets stay private without external storage uploads.
       </p>
     </div>
@@ -712,8 +712,8 @@ export default function App() {
     : null;
 
   return (
-    <div className="min-h-screen bg-[#e5cb8f] text-[#16120c] relative selection:bg-[#701a75]/25 selection:text-[#061a52]">
-      {/* Sparkling Multi-Color Rain on Light Champagne Gold */}
+    <div className="min-h-screen bg-[#0f3d2e] text-slate-100 relative selection:bg-amber-400/30 selection:text-amber-100">
+      {/* Sparkling Multi-Color Rain on Vert Sapin Pine Green */}
       <MatrixBackground />
 
       <div className="relative z-10 flex flex-col min-h-screen">

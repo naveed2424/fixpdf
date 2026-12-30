@@ -28,8 +28,8 @@ export const MatrixBackground: React.FC = () => {
     let isScrolling = false;
     let needsTimeReset = false;
 
-    // Rich warm golden champagne canvas background
-    const BG_HEX = '#e5cb8f';
+    // Classic deep "vert sapin" (pine / fir green) canvas background
+    const BG_HEX = '#0f3d2e';
 
     const detectTier = () => {
       const w = window.innerWidth;
@@ -45,7 +45,7 @@ export const MatrixBackground: React.FC = () => {
           idleInterval: 1000 / 8,
           scrollInterval: 0,
           maxColumns: 15,
-          fadeFill: 'rgba(229, 203, 143, 0.15)',
+          fadeFill: 'rgba(15, 61, 46, 0.16)',
           speedMin: 0.25,
           speedSpread: 0.3,
           sparkleChance: 0.26
@@ -60,7 +60,7 @@ export const MatrixBackground: React.FC = () => {
           idleInterval: 1000 / 12,
           scrollInterval: 1000 / 4,
           maxColumns: 32,
-          fadeFill: 'rgba(229, 203, 143, 0.13)',
+          fadeFill: 'rgba(15, 61, 46, 0.14)',
           speedMin: 0.25,
           speedSpread: 0.32,
           sparkleChance: 0.28
@@ -74,7 +74,7 @@ export const MatrixBackground: React.FC = () => {
         idleInterval: 1000 / 18,
         scrollInterval: 1000 / 8,
         maxColumns: 68,
-        fadeFill: 'rgba(229, 203, 143, 0.1)',
+        fadeFill: 'rgba(15, 61, 46, 0.11)',
         speedMin: 0.24,
         speedSpread: 0.34,
         sparkleChance: 0.3
@@ -89,24 +89,24 @@ export const MatrixBackground: React.FC = () => {
     const chars = '0123456789ABCDEFXYZｦｱｳｴｵｶｷｹｺｻｼｽｾｿﾀﾂﾃﾅﾆﾇﾈﾊﾋﾎﾏﾐﾑﾒﾓﾔﾕﾗﾘﾜ';
     const toolKeywords = ['FIXPDF', 'WEBP', 'AVIF', 'PDF', 'PNG', 'SVG', 'OCR'];
 
-    // High-contrast jewel-tone palette crafted to POP clearly on warm golden champagne (#e5cb8f).
-    // No pale yellow or white text that washes out; shifts smoothly every 1 second (1000 ms).
+    // Luminous high-contrast palette crafted to sparkle vividly on vert sapin (#0f3d2e).
+    // Cycles smoothly every 1 second (1000 ms) across electric blue, gold, fuchsia, crisp silver, emerald, and jewel accents.
     const rainThemes: {
       base: string;
       secondary: string;
       sparkle: string;
       glint: string;
     }[] = [
-      { base: '#061a52', secondary: '#0f3380', sparkle: '#1d4ed8', glint: '#fde047' }, // Dark Blue
-      { base: '#78350f', secondary: '#a16207', sparkle: '#b45309', glint: '#0b256b' }, // Deep Gold-Yellow
-      { base: '#701a75', secondary: '#a21caf', sparkle: '#c026d3', glint: '#111827' }, // Rich Fuchsia
-      { base: '#050505', secondary: '#1f2937', sparkle: '#374151', glint: '#d97706' }, // Jet Black
-      { base: '#064e3b', secondary: '#047857', sparkle: '#059669', glint: '#fde047' }, // Sparkling Green
-      { base: '#172554', secondary: '#1e40af', sparkle: '#2563eb', glint: '#e11d48' }, // Royal Sapphire
-      { base: '#831843', secondary: '#be185d', sparkle: '#db2777', glint: '#064e3b' }, // Vivid Magenta
-      { base: '#713f12', secondary: '#92400e', sparkle: '#ca8a04', glint: '#701a75' }, // Burnished Amber Gold
-      { base: '#134e4a', secondary: '#0f766e', sparkle: '#0d9488', glint: '#be185d' }, // Deep Emerald Teal
-      { base: '#881337', secondary: '#9f1239', sparkle: '#be123c', glint: '#1e3a8a' }  // Ruby Berry
+      { base: '#38bdf8', secondary: '#60a5fa', sparkle: '#bae6fd', glint: '#fde047' }, // Electric Blue
+      { base: '#facc15', secondary: '#eab308', sparkle: '#fef08a', glint: '#f0abfc' }, // Luminous Gold Yellow
+      { base: '#e879f9', secondary: '#d946ef', sparkle: '#f5d0fe', glint: '#fde047' }, // Vivid Fuchsia
+      { base: '#cbd5e1', secondary: '#94a3b8', sparkle: '#f8fafc', glint: '#34d399' }, // Crisp Silver & Obsidian Spark
+      { base: '#34d399', secondary: '#10b981', sparkle: '#a7f3d0', glint: '#fde047' }, // Sparkling Emerald Green
+      { base: '#818cf8', secondary: '#6366f1', sparkle: '#c7d2fe', glint: '#fb7185' }, // Royal Sapphire Glow
+      { base: '#f472b6', secondary: '#ec4899', sparkle: '#fbcfe8', glint: '#34d399' }, // Hot Magenta
+      { base: '#fbbf24', secondary: '#f59e0b', sparkle: '#fde68a', glint: '#e879f9' }, // Warm Champagne Gold
+      { base: '#2dd4bf', secondary: '#14b8a6', sparkle: '#99f6e4', glint: '#f472b6' }, // Luminous Teal
+      { base: '#fb7185', secondary: '#f43f5e', sparkle: '#fecdd3', glint: '#7dd3fc' }  // Coral Rose
     ];
 
     interface ColumnState {

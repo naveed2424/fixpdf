@@ -614,7 +614,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         key={tool.id}
                         type="button"
                         onClick={() => handleToolClick(tool.slug)}
-                        className="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-left hover:bg-[#ecd6a2] cursor-pointer"
+                        className="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-left hover:bg-emerald-100 cursor-pointer"
                       >
                         <span className="font-semibold text-[#1f1b16] truncate">{localized.name}</span>
                         <span className="font-mono text-[11px] text-emerald-700 shrink-0">

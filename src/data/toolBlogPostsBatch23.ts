@@ -39,10 +39,10 @@ export const WORKFLOW_LONGTAIL_BLOG_POSTS_23: BlogPost[] = [
     heroImage: {
       url: EDITORIAL_IMAGES.pdfWorkflow,
       alt: 'Illustration of a document and media workspace representing PDF editing, page organization, and image conversion on fixpdf',
-      caption: 'Figure 1: fixpdf groups 119 focused browser utilities across seven categories, paired with 219 technical guides written for everyday document and web-asset workflows.'
+      caption: 'Figure 1: fixpdf groups 119 focused browser utilities across seven categories, paired with 211 technical guides written for everyday document and web-asset workflows.'
     },
     keyTakeaways: [
-      'fixpdf (https://fixpdf.org/) is a free web workspace built by Naveed Afzal offering 119 utilities across 7 categories and 219 technical guides in 30 interface languages.',
+      'fixpdf (https://fixpdf.org/) is a free web workspace built by Naveed Afzal offering 119 utilities across 7 categories and 211 technical guides in 30 interface languages.',
       'Across the 119 tools, 117 are configured for browser-local processing, 1 uses live network fetching when checking URLs (Website Image Audit), and 1 downloads language data from a CDN on first use (OCR Text Extraction).',
       'Document processing inside browser-local tools should be distinguished from surrounding site requests: the page shell loads Google Analytics (with Consent Mode v2), Google Fonts, and AdSense verification markup.',
       'Edit PDF Text includes client-side soft free-tier guidance (3 exports/hour, 200 pages, 50 MB) stored in localStorage rather than a mandatory sign-up wall.',
@@ -64,7 +64,7 @@ export const WORKFLOW_LONGTAIL_BLOG_POSTS_23: BlogPost[] = [
     ],
     content: `
       <h2>1. Direct Answer: What Is fixpdf?</h2>
-      <p><strong>fixpdf</strong> (<a href="/">fixpdf.org</a>) is a free browser-based document, image, and developer utility suite founded by software engineer and technical writer Naveed Afzal. As of December 2026, the platform provides <strong>119 tools across 7 categories</strong>—including an in-place PDF text editor, PDF merge/split/compress utilities, exact-KB image compression, HEIC conversion, EXIF metadata removal, OCR text extraction, QR code generation, and developer format converters—paired with <strong>219 technical guides</strong> and an interface localized into <strong>30 languages</strong>.</p>
+      <p><strong>fixpdf</strong> (<a href="/">fixpdf.org</a>) is a free browser-based document, image, and developer utility suite founded by software engineer and technical writer Naveed Afzal. As of December 2026, the platform provides <strong>119 tools across 7 categories</strong>—including an in-place PDF text editor, PDF merge/split/compress utilities, exact-KB image compression, HEIC conversion, EXIF metadata removal, OCR text extraction, QR code generation, and developer format converters—paired with <strong>211 technical guides</strong> and an interface localized into <strong>30 languages</strong>.</p>
       <p>Instead of requiring account registration or uploading documents to a backend conversion queue for routine tasks, <strong>117 of the 119 tools</strong> execute directly in your browser using HTML5 Canvas, Web Workers, and WebAssembly libraries such as <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener noreferrer">Mozilla PDF.js</a> and <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener noreferrer">pdf-lib</a>. Two tools make explicit external requests when used: <a href="/website-image-audit">Website Image Audit</a> fetches public URLs or image headers, and <a href="/tool/ocr-extract-text">OCR Text Extraction</a> downloads trained language data from the jsDelivr CDN on first use per language. This guide explains how fixpdf is organized, what actually stays local versus hits the network, how to run common workflows, and how to troubleshoot issues when they come up.</p>
 
       <h2>2. How fixpdf Is Organized (119 Tools Across 7 Categories)</h2>
@@ -247,7 +247,7 @@ export const WORKFLOW_LONGTAIL_BLOG_POSTS_23: BlogPost[] = [
       </ul>
 
       <h2>9. Conclusion &amp; Next Step</h2>
-      <p><strong>fixpdf</strong> brings 119 focused PDF, image, OCR, privacy, and developer utilities together with 219 technical guides so everyday document fixes do not require bloated installers or unnecessary cloud uploads—while clearly documenting real boundaries such as OCR CDN downloads, CORS limits, analytics scripts in the site shell, and font-matching trade-offs.</p>
+      <p><strong>fixpdf</strong> brings 119 focused PDF, image, OCR, privacy, and developer utilities together with 211 technical guides so everyday document fixes do not require bloated installers or unnecessary cloud uploads—while clearly documenting real boundaries such as OCR CDN downloads, CORS limits, analytics scripts in the site shell, and font-matching trade-offs.</p>
       <p>If you want to start right away, try <a href="/edit-pdf-text">Edit PDF Text</a> with the built-in sample invoice, browse the full directory on the <a href="/">fixpdf homepage</a>, or inspect privacy details in the <a href="/privacy-center">Privacy Center</a>. For broader technical SEO diagnostics beyond single-page image audits, continue at <a href="https://naviseo.org/" target="_blank" rel="noopener noreferrer">naviseo.org</a>.</p>
     `,
     internalLinks: [

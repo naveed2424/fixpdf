@@ -5,20 +5,20 @@
   :root {
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
-    --fixpdf-bg: #e5cb8f;
-    --fixpdf-surface: #f4e7c6;
-    --fixpdf-border: #c2a25e;
-    --fixpdf-text: #16120c;
-    --fixpdf-muted: #3f3422;
-    --fixpdf-accent: #064e3b;
+    --fixpdf-bg: #0f3d2e;
+    --fixpdf-surface: #154c3a;
+    --fixpdf-border: #2c6e58;
+    --fixpdf-text: #f1f5f3;
+    --fixpdf-muted: #b8d3c9;
+    --fixpdf-accent: #fbbf24;
     color-scheme: light;
   }
 
   html,
   body {
     font-family: var(--font-sans);
-    background-color: #e5cb8f;
-    color: #16120c;
+    background-color: #0f3d2e;
+    color: #f1f5f3;
     overflow-x: hidden;
     top: 0px !important;
     position: static !important;
@@ -38,14 +38,14 @@
     height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #dbc07f;
+    background: #0a2a20;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(6, 26, 82, 0.45);
+    background: rgba(52, 211, 153, 0.45);
     border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(112, 26, 117, 0.65);
+    background: rgba(251, 191, 36, 0.65);
   }
 }
 
