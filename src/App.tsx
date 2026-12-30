@@ -864,8 +864,8 @@ export default function App() {
                   activeCategory === 'all' && !isToolsDirectoryRoute ? (
                     <Suspense
                       fallback={
-                        <div className="rounded-2xl border border-[#dccba8] bg-[#f6efe2] p-10 text-center text-xs font-mono text-emerald-800 shadow-2xl shadow-black/35">
-                          Loading browser-local PDF Text Editor...
+                        <div className="rounded-2xl border border-[#2c6e58] bg-[#132922]/90 p-10 text-center text-xs font-mono text-emerald-200 shadow-2xl shadow-black/35">
+                          Loading browser-local PDF Editor...
                         </div>
                       }
                     >

@@ -83,11 +83,25 @@ export interface RenderedPdfPageData {
   textRuns: ExtractedTextRun[];
 }
 
-export type EditorOverlayKind = 'text' | 'image' | 'highlight' | 'whiteout';
+export type EditorOverlayKind =
+  | 'text'
+  | 'image'
+  | 'highlight'
+  | 'whiteout'
+  | 'rect'
+  | 'circle'
+  | 'line'
+  | 'link'
+  | 'check'
+  | 'cross'
+  | 'dot'
+  | 'strikethrough'
+  | 'underline';
 
 export interface EditorOverlayItem {
   id: string;
-  pageNumber: number;
+  pageNumber: number; // matches source pageNumber (or negative / blank pageKey via pageKey)
+  pageKey?: string;
   kind: EditorOverlayKind;
   xPercent: number;
   yPercent: number;
@@ -99,7 +113,21 @@ export interface EditorOverlayItem {
   bold?: boolean;
   italic?: boolean;
   colorHex?: string;
+  strokeColorHex?: string;
+  fillColorHex?: string;
+  strokeWidth?: number;
+  linkUrl?: string;
   imageDataUrl?: string;
+}
+
+export interface EditorPageDescriptor {
+  key: string;
+  kind: 'source' | 'blank';
+  sourcePageNumber?: number; // 1-indexed original PDF page number
+  rotationDeltaDeg: number; // 0, 90, 180, 270
+  widthPt: number;
+  heightPt: number;
+  deleted?: boolean;
 }
 
 export interface ExportTextEditResult {
@@ -108,6 +136,9 @@ export interface ExportTextEditResult {
   editedRunsCount: number;
   deletedRunsCount: number;
   addedOverlaysCount: number;
+  insertedPagesCount: number;
+  deletedPagesCount: number;
+  rotatedPagesCount: number;
   overflowWarnings: string[];
   nonWinAnsiCharacters: number;
 }
@@ -693,16 +724,91 @@ export async function openPdfTextSession(
 export async function exportEditedPdfDocument(
   sourceFile: File,
   textRuns: ExtractedTextRun[],
-  overlays: EditorOverlayItem[]
+  overlays: EditorOverlayItem[],
+  pageOps?: EditorPageDescriptor[]
 ): Promise<ExportTextEditResult> {
-  const { PDFDocument, rgb, degrees, StandardFonts } = await import('pdf-lib');
+  const { PDFDocument, PDFName, PDFString, rgb, degrees, StandardFonts } = await import('pdf-lib');
   const hexToPdfRgb = (hex: string) => {
     const [r, g, b] = hexToPdfRgbTuple(hex);
     return rgb(r, g, b);
   };
   const sourceBytes = await sourceFile.arrayBuffer();
-  const pdfDoc = await PDFDocument.load(sourceBytes, { ignoreEncryption: true });
-  const pdfPages = pdfDoc.getPages();
+  const srcDoc = await PDFDocument.load(sourceBytes, { ignoreEncryption: true });
+
+  // Use a fresh target document when page insertions/deletions/reorders exist so structure is clean
+  const hasPageStructureChanges = Boolean(
+    pageOps &&
+      pageOps.length > 0 &&
+      (pageOps.some((p) => p.kind === 'blank' || p.deleted || p.rotationDeltaDeg % 360 !== 0) ||
+        pageOps.length !== srcDoc.getPageCount())
+  );
+
+  let pdfDoc = srcDoc;
+  let insertedPagesCount = 0;
+  let deletedPagesCount = 0;
+  let rotatedPagesCount = 0;
+  const pageBySourceNumber = new Map<number, any>();
+  const pageByKey = new Map<string, any>();
+
+  if (hasPageStructureChanges && pageOps) {
+    pdfDoc = await PDFDocument.create();
+    const activeOps = pageOps.filter((p) => !p.deleted);
+    deletedPagesCount = pageOps.filter((p) => p.deleted && p.kind === 'source').length;
+
+    const sourceIndicesToCopy = activeOps
+      .filter((p) => p.kind === 'source' && typeof p.sourcePageNumber === 'number')
+      .map((p) => (p.sourcePageNumber as number) - 1);
+
+    const copiedPages =
+      sourceIndicesToCopy.length > 0 ? await pdfDoc.copyPages(srcDoc, sourceIndicesToCopy) : [];
+    let copyCursor = 0;
+
+    for (const op of activeOps) {
+      let targetPage: any;
+      if (op.kind === 'blank') {
+        targetPage = pdfDoc.addPage([op.widthPt || 612, op.heightPt || 792]);
+        insertedPagesCount += 1;
+      } else {
+        targetPage = copiedPages[copyCursor++];
+        pdfDoc.addPage(targetPage);
+        if (typeof op.sourcePageNumber === 'number') {
+          pageBySourceNumber.set(op.sourcePageNumber, targetPage);
+        }
+      }
+      if (op.rotationDeltaDeg % 360 !== 0) {
+        const baseRot = targetPage.getRotation?.()?.angle || 0;
+        const nextRot = ((baseRot + op.rotationDeltaDeg) % 360 + 360) % 360;
+        targetPage.setRotation(degrees(nextRot));
+        rotatedPagesCount += 1;
+      }
+      pageByKey.set(op.key, targetPage);
+    }
+
+    // Preserve any source pages beyond pageOps list (e.g. PDFs > maxPagesFree loaded)
+    const trackedSourceNums = new Set(
+      pageOps
+        .filter((p) => p.kind === 'source' && typeof p.sourcePageNumber === 'number')
+        .map((p) => p.sourcePageNumber as number)
+    );
+    const totalSrc = srcDoc.getPageCount();
+    const extraIndices: number[] = [];
+    for (let i = 1; i <= totalSrc; i++) {
+      if (!trackedSourceNums.has(i)) extraIndices.push(i - 1);
+    }
+    if (extraIndices.length > 0) {
+      const extraCopied = await pdfDoc.copyPages(srcDoc, extraIndices);
+      extraCopied.forEach((pg, idx) => {
+        pdfDoc.addPage(pg);
+        pageBySourceNumber.set(extraIndices[idx] + 1, pg);
+      });
+    }
+  } else {
+    const srcPages = pdfDoc.getPages();
+    srcPages.forEach((pg, idx) => {
+      pageBySourceNumber.set(idx + 1, pg);
+      pageByKey.set(`src-${idx + 1}`, pg);
+    });
+  }
 
   const fontCache = new Map<keyof typeof StandardFonts, PDFFont>();
   const getFont = async (key: keyof typeof StandardFonts) => {
@@ -720,7 +826,7 @@ export async function exportEditedPdfDocument(
 
   for (const run of textRuns) {
     if (!isRunModified(run)) continue;
-    const page = pdfPages[run.pageNumber - 1];
+    const page = pageBySourceNumber.get(run.pageNumber);
     if (!page) continue;
 
     // 1. Cover original text tightly using sampled background fill
@@ -788,10 +894,10 @@ export async function exportEditedPdfDocument(
     editedRunsCount += 1;
   }
 
-  // 4. Write user-added overlay annotations (text, images, signatures, highlights, whiteout)
+  // 4. Write user-added overlay annotations (text, images, signatures, highlights, whiteout, shapes, links, form marks)
   let addedOverlaysCount = 0;
   for (const ov of overlays) {
-    const page = pdfPages[ov.pageNumber - 1];
+    const page = (ov.pageKey && pageByKey.get(ov.pageKey)) || pageBySourceNumber.get(ov.pageNumber);
     if (!page) continue;
     const { width: pW, height: pH } = page.getSize();
     const boxX = (ov.xPercent / 100) * pW;
@@ -800,7 +906,13 @@ export async function exportEditedPdfDocument(
     const boxY = pH - (ov.yPercent / 100) * pH - boxH;
 
     if (ov.kind === 'whiteout') {
-      page.drawRectangle({ x: boxX, y: boxY, width: boxW, height: boxH, color: rgb(1, 1, 1) });
+      page.drawRectangle({
+        x: boxX,
+        y: boxY,
+        width: boxW,
+        height: boxH,
+        color: hexToPdfRgb(ov.fillColorHex || ov.colorHex || '#ffffff')
+      });
       addedOverlaysCount += 1;
     } else if (ov.kind === 'highlight') {
       page.drawRectangle({
@@ -811,6 +923,123 @@ export async function exportEditedPdfDocument(
         color: hexToPdfRgb(ov.colorHex || '#facc15'),
         opacity: 0.36
       });
+      addedOverlaysCount += 1;
+    } else if (ov.kind === 'underline') {
+      page.drawLine({
+        start: { x: boxX, y: boxY + 2 },
+        end: { x: boxX + boxW, y: boxY + 2 },
+        thickness: Math.max(1.5, ov.strokeWidth || 2),
+        color: hexToPdfRgb(ov.colorHex || '#0f766e')
+      });
+      addedOverlaysCount += 1;
+    } else if (ov.kind === 'strikethrough') {
+      page.drawLine({
+        start: { x: boxX, y: boxY + boxH / 2 },
+        end: { x: boxX + boxW, y: boxY + boxH / 2 },
+        thickness: Math.max(1.5, ov.strokeWidth || 2),
+        color: hexToPdfRgb(ov.colorHex || '#e11d48')
+      });
+      addedOverlaysCount += 1;
+    } else if (ov.kind === 'rect') {
+      page.drawRectangle({
+        x: boxX,
+        y: boxY,
+        width: boxW,
+        height: boxH,
+        borderColor: hexToPdfRgb(ov.strokeColorHex || ov.colorHex || '#0f172a'),
+        borderWidth: Math.max(1, ov.strokeWidth || 2),
+        color: ov.fillColorHex ? hexToPdfRgb(ov.fillColorHex) : undefined,
+        opacity: ov.fillColorHex ? 0.18 : undefined
+      });
+      addedOverlaysCount += 1;
+    } else if (ov.kind === 'circle') {
+      page.drawEllipse({
+        x: boxX + boxW / 2,
+        y: boxY + boxH / 2,
+        xScale: Math.max(4, boxW / 2),
+        yScale: Math.max(4, boxH / 2),
+        borderColor: hexToPdfRgb(ov.strokeColorHex || ov.colorHex || '#0f172a'),
+        borderWidth: Math.max(1, ov.strokeWidth || 2),
+        color: ov.fillColorHex ? hexToPdfRgb(ov.fillColorHex) : undefined,
+        opacity: ov.fillColorHex ? 0.18 : undefined
+      });
+      addedOverlaysCount += 1;
+    } else if (ov.kind === 'line') {
+      page.drawLine({
+        start: { x: boxX, y: boxY + boxH / 2 },
+        end: { x: boxX + boxW, y: boxY + boxH / 2 },
+        thickness: Math.max(1, ov.strokeWidth || 2.5),
+        color: hexToPdfRgb(ov.strokeColorHex || ov.colorHex || '#0f172a')
+      });
+      addedOverlaysCount += 1;
+    } else if (ov.kind === 'check') {
+      const c = hexToPdfRgb(ov.colorHex || '#0f172a');
+      page.drawLine({
+        start: { x: boxX + boxW * 0.16, y: boxY + boxH * 0.48 },
+        end: { x: boxX + boxW * 0.42, y: boxY + boxH * 0.2 },
+        thickness: 2.2,
+        color: c
+      });
+      page.drawLine({
+        start: { x: boxX + boxW * 0.42, y: boxY + boxH * 0.2 },
+        end: { x: boxX + boxW * 0.85, y: boxY + boxH * 0.8 },
+        thickness: 2.2,
+        color: c
+      });
+      addedOverlaysCount += 1;
+    } else if (ov.kind === 'cross') {
+      const c = hexToPdfRgb(ov.colorHex || '#0f172a');
+      page.drawLine({
+        start: { x: boxX + boxW * 0.2, y: boxY + boxH * 0.2 },
+        end: { x: boxX + boxW * 0.8, y: boxY + boxH * 0.8 },
+        thickness: 2.2,
+        color: c
+      });
+      page.drawLine({
+        start: { x: boxX + boxW * 0.2, y: boxY + boxH * 0.8 },
+        end: { x: boxX + boxW * 0.8, y: boxY + boxH * 0.2 },
+        thickness: 2.2,
+        color: c
+      });
+      addedOverlaysCount += 1;
+    } else if (ov.kind === 'dot') {
+      page.drawEllipse({
+        x: boxX + boxW / 2,
+        y: boxY + boxH / 2,
+        xScale: Math.max(3, Math.min(boxW, boxH) * 0.34),
+        yScale: Math.max(3, Math.min(boxW, boxH) * 0.34),
+        color: hexToPdfRgb(ov.colorHex || '#0f172a')
+      });
+      addedOverlaysCount += 1;
+    } else if (ov.kind === 'link' && ov.linkUrl) {
+      const safeUrl = /^https?:\/\//i.test(ov.linkUrl.trim()) || /^mailto:/i.test(ov.linkUrl.trim())
+        ? ov.linkUrl.trim()
+        : `https://${ov.linkUrl.trim()}`;
+      const linkAnnot = pdfDoc.context.obj({
+        Type: PDFName.of('Annot'),
+        Subtype: PDFName.of('Link'),
+        Rect: [boxX, boxY, boxX + boxW, boxY + boxH],
+        Border: [0, 0, 0],
+        A: pdfDoc.context.obj({
+          Type: PDFName.of('Action'),
+          S: PDFName.of('URI'),
+          URI: PDFString.of(safeUrl)
+        })
+      });
+      page.node.addAnnot(pdfDoc.context.register(linkAnnot));
+      if (ov.text) {
+        const font = await getFont('Helvetica');
+        const sanitized = sanitizeForWinAnsi(ov.text);
+        nonWinAnsiCharacters += sanitized.unsupportedCount;
+        const size = Math.max(8, ov.fontSize || 12);
+        page.drawText(sanitized.text, {
+          x: boxX + 2,
+          y: boxY + Math.max(2, (boxH - size) / 2),
+          size,
+          font,
+          color: hexToPdfRgb(ov.colorHex || '#0369a1')
+        });
+      }
       addedOverlaysCount += 1;
     } else if (ov.kind === 'text' && ov.text) {
       const fontKey = resolveStandardFontKey(
@@ -859,6 +1088,9 @@ export async function exportEditedPdfDocument(
     editedRunsCount,
     deletedRunsCount,
     addedOverlaysCount,
+    insertedPagesCount,
+    deletedPagesCount,
+    rotatedPagesCount,
     overflowWarnings,
     nonWinAnsiCharacters
   };
