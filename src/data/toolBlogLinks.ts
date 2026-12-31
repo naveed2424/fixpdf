@@ -175,10 +175,10 @@ export const TOOL_PRIMARY_BLOG_MAP: Record<string, ToolLinkedBlogMeta> = {
     "guideCount": 21
   },
   "pdf-flatten": {
-    "slug": "how-to-fix-a-pdf-that-wont-open-on-iphone-or-safari",
-    "title": "How to Fix a PDF That Won't Open on iPhone, iPad, or Safari (Free, Works in Browser)",
+    "slug": "flatten-pdf-form-fields-online-free-acroform-lock-guide",
+    "title": "How to Flatten PDF Form Fields Online Free: Lock Fillable Forms Without Blurring Text",
     "readTime": "9 min read",
-    "guideCount": 20
+    "guideCount": 21
   },
   "pdf-grayscale": {
     "slug": "pdf-grayscale-converter-black-and-white-print-ink-saver-guide",

@@ -144,9 +144,11 @@ import { WORKFLOW_LONGTAIL_BLOG_POSTS_24 } from './toolBlogPostsBatch24';
 import { WORKFLOW_LONGTAIL_BLOG_POSTS_25 } from './toolBlogPostsBatch25';
 import { WORKFLOW_LONGTAIL_BLOG_POSTS_26 } from './toolBlogPostsBatch26';
 import { WORKFLOW_LONGTAIL_BLOG_POSTS_27 } from './toolBlogPostsBatch27';
+import { WORKFLOW_LONGTAIL_BLOG_POSTS_28 } from './toolBlogPostsBatch28';
 import { PNG_TO_ICO_TARGETED_BLOG_POST } from './pngToIcoSeoPost';
 
 export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
+  ...WORKFLOW_LONGTAIL_BLOG_POSTS_28,
   ...WORKFLOW_LONGTAIL_BLOG_POSTS_27,
   ...WORKFLOW_LONGTAIL_BLOG_POSTS_26,
   ...WORKFLOW_LONGTAIL_BLOG_POSTS_25,

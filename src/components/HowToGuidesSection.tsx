@@ -36,8 +36,8 @@ export const HowToGuidesSection: React.FC<HowToGuidesSectionProps> = ({
     },
     {
       workflow: 'Platform Catalog & Localization',
-      measuredResult: '119 tools · 211 guides · 30 languages',
-      runtimeScope: 'Authored by Naveed Afzal · Updated 2026-12-30'
+      measuredResult: '119 tools · 212 guides · 30 languages',
+      runtimeScope: 'Authored by Naveed Afzal · Updated 2026-12-31'
     }
   ];
 
@@ -50,7 +50,7 @@ export const HowToGuidesSection: React.FC<HowToGuidesSectionProps> = ({
     {
       question: 'How many free browser tools and technical guides are included on fixpdf.org?',
       answer:
-        'fixpdf provides 119 individual file, PDF, image, OCR, SVG, and privacy utilities alongside 211 technical guides with format benchmarks, comparison tables, and step-by-step walkthroughs.'
+        'fixpdf provides 119 individual file, PDF, image, OCR, SVG, and privacy utilities alongside 212 technical guides with format benchmarks, comparison tables, and step-by-step walkthroughs.'
     },
     {
       question: 'Is fixpdf free to use without sign-ups, daily limits, or watermarks?',
