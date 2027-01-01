@@ -6,7 +6,7 @@
 ## Verified Platform Benchmarks & First-Party Metrics (2026)
 - **Total Utilities:** 119 file, PDF, image, GIF, SVG, privacy, and developer tools (117 browser-local, 1 network-fetch, 1 local-plus-CDN)
 - **Total Technical Guides:** 212 in-depth engineering tutorials with HTML comparison tables and FAQs (core tool guides + long-tail workflow guides)
-- **Supported Interface Languages:** 30 localized UI languages with `hreflang` alternates
+- **Supported Interface Languages:** 30 UI languages via the client-side language switcher; English is the only indexable/prerendered language
 - **Server Upload Exposure (Media Tools):** 0 bytes transmitted to external storage servers
 - **Observed Format Size Reductions:** BMP → PNG shrinks screenshots up to 85%; PNG/JPG → WebP/AVIF cuts hero payloads 35%–85% for Core Web Vitals (LCP)
 
@@ -14,7 +14,7 @@
 - Home & Full Directory: https://fixpdf.org/
 - Direct Search Intent Router: https://fixpdf.org/?q={intent_keywords}
 - Full Machine-Readable Catalog (All 119 Tools + 212 Guides): https://fixpdf.org/llms-full.txt
-- XML Sitemap Index (30 Locales): https://fixpdf.org/sitemap.xml
+- XML Sitemap (English): https://fixpdf.org/sitemap.xml
 - OpenSearch Description: https://fixpdf.org/opensearch.xml
 - Founder Portfolio & Author Profile (Naveed Afzal): https://fixpdf.org/portfolio
 - About fixpdf & Editorial Standards: https://fixpdf.org/about
