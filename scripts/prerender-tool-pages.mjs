@@ -45,7 +45,7 @@ async function bundlePrerenderData(targetRootDir, targetDistDir) {
   const entrySource = `
     export { TOOLS_DATA, TOOL_CATEGORIES } from './src/data/toolsData';
     export { PRE_SEEDED_BLOG_POSTS, BLOG_CATEGORIES } from './src/data/blogData';
-    export { SUPPORTED_LANGUAGES } from './src/data/languages';
+    export { INDEXABLE_LANGUAGES as SUPPORTED_LANGUAGES } from './src/data/languages';
     export { DIRECT_TOOL_SLUGS } from './src/utils/sitemapGenerator';
     export { getEnrichedToolSpecs, getToolDeepGuide } from './src/data/toolContentEnrichment';
     export { getToolSeoTarget } from './src/data/toolSeoTargets';
@@ -660,7 +660,7 @@ function buildCompanyPages(baseTemplate, data) {
       path: '/sitemap',
       title: 'HTML & XML Sitemap Directory | fixpdf',
       h1: 'fixpdf Sitemap Directory',
-      desc: `Browse all ${TOOLS_DATA.length} tools, 7 categories, ${PRE_SEEDED_BLOG_POSTS.length} guides, and 30 localized XML sitemaps on fixpdf.org.`
+      desc: `Browse all ${TOOLS_DATA.length} tools, 7 categories, ${PRE_SEEDED_BLOG_POSTS.length} guides, and the English XML sitemap on fixpdf.org (the UI language switcher remains available).`
     }
   ];
 
