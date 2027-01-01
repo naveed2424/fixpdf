@@ -757,7 +757,21 @@ export async function prerenderToolPages(targetRootDir = rootDir, targetDistDir 
     written += 1;
   }
 
-  // 5. Explicit noindex 404.html (never inherits homepage canonical)
+  // 5. Private admin shell (noindex) so direct /admin still loads with real-404 handling
+  fs.writeFileSync(
+    path.join(targetDistDir, 'admin.html'),
+      applyTemplate(baseTemplate, {
+      title: 'Admin Panel & AI Growth Center | fixpdf',
+      description: 'Private administration workspace for fixpdf.',
+      robots: 'noindex, nofollow',
+      omitCanonical: true,
+      jsonLd: null,
+      bodyHtml: '<div id="root"></div>'
+      }),
+    'utf8'
+  );
+
+  // 6. Explicit noindex 404.html (never inherits homepage canonical)
   fs.writeFileSync(path.join(targetDistDir, '404.html'), buildNotFoundHtml(baseTemplate), 'utf8');
 
   return { written, toolCount: tools.length, blogCount: posts.length, categoryCount: categories.length };
