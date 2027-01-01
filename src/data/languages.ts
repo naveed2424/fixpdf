@@ -39,6 +39,15 @@ export const SUPPORTED_LANGUAGES: Language[] = [
   { code: 'sw', name: 'Swahili', nativeName: 'Kiswahili', flag: '🇰🇪' }
 ];
 
+/**
+ * Languages with genuinely localized, prerendered/indexable pages.
+ * The language switcher still supports every language in SUPPORTED_LANGUAGES;
+ * only add a locale here once it is genuinely localized server-side.
+ */
+export const INDEXABLE_LANGUAGES: Language[] = SUPPORTED_LANGUAGES.filter(
+  (language) => language.code === 'en'
+);
+
 export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
   en: {
     appTitle: 'fixpdf',
