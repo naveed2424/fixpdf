@@ -1,7 +1,7 @@
 /**
  * Dynamic SEO, OpenGraph, Hreflang, Canonical URL & Schema.org Structured Data Manager for fixpdf
  */
-import { SUPPORTED_LANGUAGES } from '../data/languages';
+import { INDEXABLE_LANGUAGES } from '../data/languages';
 
 export interface PageSeoMetadata {
   title: string;
@@ -59,7 +59,7 @@ function syncHreflangLinks(baseCanonicalUrl: string, noindex?: boolean) {
   };
 
   appendAlternate('x-default', baseCanonicalUrl);
-  for (const lang of SUPPORTED_LANGUAGES) {
+  for (const lang of INDEXABLE_LANGUAGES) {
     const href = lang.code === 'en' ? baseCanonicalUrl : `${baseCanonicalUrl}?lang=${encodeURIComponent(lang.code)}`;
     appendAlternate(lang.code, href);
   }
@@ -70,20 +70,11 @@ export function updatePageSeo(meta: PageSeoMetadata) {
   const cleanPath = meta.canonicalPath.startsWith('/') ? meta.canonicalPath : `/${meta.canonicalPath}`;
   const baseCanonicalUrl = `${SITE_ORIGIN}${cleanPath === '/' ? '/' : cleanPath}`;
 
-  let activeUrlLocale: string | null = null;
-  try {
-    const paramLang = new URLSearchParams(window.location.search).get('lang')?.trim().toLowerCase();
-    if (paramLang && paramLang !== 'en' && SUPPORTED_LANGUAGES.some((l) => l.code === paramLang)) {
-      activeUrlLocale = paramLang;
-    }
-  } catch {
-    // ignore URL search parse errors
-  }
 
-  const canonicalUrl = activeUrlLocale
-    ? `${baseCanonicalUrl}?lang=${encodeURIComponent(activeUrlLocale)}`
-    : baseCanonicalUrl;
-  const socialImage = meta.ogImage || DEFAULT_OG_IMAGE;
+    // The UI language switcher is client-side only, so ?lang= variants
+      // consolidate to the English canonical URL until locales are prerendered.
+      const canonicalUrl = baseCanonicalUrl;
+      const socialImage = meta.ogImage || DEFAULT_OG_IMAGE;
 
   document.title = fullTitle;
   setMetaTag(
