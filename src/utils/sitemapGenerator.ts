@@ -1,6 +1,6 @@
 import { TOOLS_DATA, TOOL_CATEGORIES } from '../data/toolsData';
 import { PRE_SEEDED_BLOG_POSTS } from '../data/blogData';
-import { SUPPORTED_LANGUAGES, Language } from '../data/languages';
+import { INDEXABLE_LANGUAGES, Language } from '../data/languages';
 import { getToolClosestMedia, resolveAbsoluteMediaUrl } from './toolMediaMapper';
 
 export const DEFAULT_SITE_URL = 'https://fixpdf.org';
@@ -347,7 +347,7 @@ export function generateDynamicSitemap(options: SitemapOptions = {}): GeneratedS
         ? `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(
             buildLocalizedUrl(baseUrl, entry.path, 'en')
           )}" />` +
-          SUPPORTED_LANGUAGES.map(
+          INDEXABLE_LANGUAGES.map(
             (lang) =>
               `\n    <xhtml:link rel="alternate" hreflang="${escapeXml(lang.code)}" href="${escapeXml(
                 buildLocalizedUrl(baseUrl, entry.path, lang.code)
@@ -385,7 +385,7 @@ export function generateDynamicSitemap(options: SitemapOptions = {}): GeneratedS
 }
 
 /**
- * Generate separate per-language XML sitemaps for every locale in SUPPORTED_LANGUAGES
+ * Generate separate per-language XML sitemaps for every locale in INDEXABLE_LANGUAGES
  * plus the master XML <sitemapindex> linking all localized sitemaps.
  */
 export function generateMultiLocaleSitemaps(options: Omit<SitemapOptions, 'locale'> = {}): MultiLocaleSitemapBundle {
@@ -393,7 +393,7 @@ export function generateMultiLocaleSitemaps(options: Omit<SitemapOptions, 'local
   const fallbackDate = parseDateToIso(options.defaultLastMod) || '2026-12-30';
   const includeLastMod = options.includeLastMod !== false;
 
-  const locales: LocaleSitemapBundle[] = SUPPORTED_LANGUAGES.map((lang) => {
+  const locales: LocaleSitemapBundle[] = INDEXABLE_LANGUAGES.map((lang) => {
     const result = generateDynamicSitemap({
       ...options,
       baseUrl,
